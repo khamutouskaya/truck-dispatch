@@ -14,14 +14,9 @@ import org.springframework.web.method.annotation.MethodArgumentTypeMismatchExcep
 
 import java.util.List;
 
-/**
- * Przechwytuje wyjątki ze wszystkich kontrolerów i zamienia je
- * na jednolity format odpowiedzi ProblemDetail (RFC 9457, application/problem+json)
- */
 @RestControllerAdvice
 public class GlobalExceptionHandler {
 
-    // Pojedynczy błąd walidacji: które pole i co jest z nim nie tak
     public record FieldViolation(String field, String message) {
     }
 
@@ -35,7 +30,6 @@ public class GlobalExceptionHandler {
         return problem(HttpStatus.UNAUTHORIZED, "Authentication failed", ex.getMessage());
     }
 
-    // Z filtrów Spring Security (przez SecurityProblemHandler): brak tokenu lub token nieważny
     @ExceptionHandler(AuthenticationException.class)
     public ProblemDetail handleUnauthenticated(AuthenticationException ex) {
         String detail = ex instanceof OAuth2AuthenticationException
@@ -44,7 +38,6 @@ public class GlobalExceptionHandler {
         return problem(HttpStatus.UNAUTHORIZED, "Unauthorized", detail);
     }
 
-    // Token poprawny, ale rola nie ma dostępu do tego adresu
     @ExceptionHandler(AccessDeniedException.class)
     public ProblemDetail handleAccessDenied(AccessDeniedException ex) {
         return problem(HttpStatus.FORBIDDEN, "Forbidden", "Your role has no access to this resource");
@@ -58,7 +51,6 @@ public class GlobalExceptionHandler {
         return problem;
     }
 
-    // Ciało z @Valid @RequestBody nie przeszło walidacji
     @ExceptionHandler(MethodArgumentNotValidException.class)
     public ProblemDetail handleValidation(MethodArgumentNotValidException ex) {
         List<FieldViolation> errors = ex.getBindingResult().getFieldErrors().stream()
@@ -71,21 +63,18 @@ public class GlobalExceptionHandler {
         return problem;
     }
 
-    // Nie udało się odczytać ciała: uszkodzony JSON, nieznana wartość enum, błędny format daty
     @ExceptionHandler(HttpMessageNotReadableException.class)
     public ProblemDetail handleUnreadable(HttpMessageNotReadableException ex) {
         return problem(HttpStatus.BAD_REQUEST, "Malformed request",
                 "Request body is not valid JSON or contains values of the wrong type");
     }
 
-    // Parametr w adresie ma błędny typ: /api/drivers/abc lub ?status=UNKNOWN
     @ExceptionHandler(MethodArgumentTypeMismatchException.class)
     public ProblemDetail handleTypeMismatch(MethodArgumentTypeMismatchException ex) {
         return problem(HttpStatus.BAD_REQUEST, "Malformed request",
                 "Parameter '" + ex.getName() + "' has invalid value: " + ex.getValue());
     }
 
-    // Brak wymaganego parametru w adresie, np. GET /api/routes bez vehicleId
     @ExceptionHandler(MissingServletRequestParameterException.class)
     public ProblemDetail handleMissingParameter(MissingServletRequestParameterException ex) {
         return problem(HttpStatus.BAD_REQUEST, "Malformed request",

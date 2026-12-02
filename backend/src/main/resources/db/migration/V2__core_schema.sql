@@ -1,7 +1,5 @@
--- Заглушка из V1 больше не нужна
 DROP TABLE app_info;
 
--- Пункты на карте: города и развязки (узлы графа дорог)
 CREATE TABLE road_node (
                            id                   BIGINT GENERATED ALWAYS AS IDENTITY PRIMARY KEY,
                            name                 VARCHAR(100)     NOT NULL UNIQUE,

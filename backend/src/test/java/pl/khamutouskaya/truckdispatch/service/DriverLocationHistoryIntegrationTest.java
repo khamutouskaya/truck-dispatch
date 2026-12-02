@@ -13,7 +13,6 @@ import java.util.List;
 
 import static org.assertj.core.api.Assertions.assertThat;
 
-// Ręczna zmiana położenia kierowcy zapisuje punkt w historii driver_location (migracja V8)
 @SpringBootTest
 @Transactional
 class DriverLocationHistoryIntegrationTest {
@@ -25,7 +24,7 @@ class DriverLocationHistoryIntegrationTest {
     void manualLocationUpdateIsRecordedInHistory() {
         long before = driverLocationRepository.count();
 
-        driverService.updateLocation(1L, new DriverLocationRequest(51.7592, 19.4560)); // Łódź
+        driverService.updateLocation(1L, new DriverLocationRequest(51.7592, 19.4560));
 
         List<DriverLocation> all = driverLocationRepository.findAll();
         assertThat(all).hasSize((int) before + 1);

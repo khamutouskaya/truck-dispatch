@@ -39,18 +39,6 @@ import java.util.stream.Collectors;
 import static org.assertj.core.api.Assertions.assertThat;
 import static org.assertj.core.api.Assertions.within;
 
-/**
- * Eksperyment do pracy dyplomowej: jak samouczenie delayFactor poprawia prognozę czasu przyjazdu (ETA).
- * <p>
- * Warunki kontrolowane: 20 razy ta sama podróż Warszawa → Ostróda (S7, jedna krawędź, ~2,8 h — bez przerw),
- * kierowca 1 za każdym razem wypoczęty w Warszawie, załadunek i rozładunek 0 min — w ETA jest tylko jazda.
- * Ukryty korek na S7: × 1,333 (wtedy pierwsza prognoza myli się o (1,333 − 1) / 1,333 = 25%), szum ±10%, seed 42.
- * Szum podróży zależy od (seed, id zlecenia), a id pochodzi z sekwencji bazy — konkretne liczby różnią się
- * między uruchomieniami, tendencja (≈ 25% → poziom szumu) jest stała.
- * <p>
- * Błąd ETA podróży n = |prognoza − fakt| / fakt, gdzie prognoza = koniec z decyzji przydziału − chwila decyzji,
- * fakt = czas między pierwszym a ostatnim punktem GPS (próbka co 1 min → fakt zawyżony o ≤ 1 min, ≤ 0,6%).
- */
 @Tag("experiment")
 @SpringBootTest
 @Transactional
@@ -103,7 +91,6 @@ class LearningExperimentIntegrationTest {
         List<TripResult> results = new ArrayList<>();
 
         for (int trip = 1; trip <= TRIPS; trip++) {
-            // Warunki kontrolowane: kierowca wypoczęty, w Warszawie
             driver.setCurrentLat(warszawa.getLat());
             driver.setCurrentLon(warszawa.getLon());
             driver.setDrivingTimeTodayMin(0);
@@ -130,17 +117,11 @@ class LearningExperimentIntegrationTest {
         String routeAfter = describeRoute("Warszawa", "Gdańsk");
         report(results, s7.getDelayFactor(), routeBefore, routeAfter);
 
-        // Szum zależy od id zlecenia (sekwencja w bazie) — liczby różnią się między uruchomieniami, trend nie.
-        // Dlatego progi są statystyczne, z zapasem ~3σ, żeby test nie był niestabilny.
-
-        // Pierwsza podróż: system nie zna korka → błąd = 1 − 1 / (1,333 · (1 ± 0,1)) ∈ [16,7%; 31,8%]
         assertThat(results.getFirst().errorPct()).isBetween(15.0, 35.0);
-        // Ostatnie 5 podróży: zostaje głównie szum ±10% → średnio ~5% (próg 10% ≈ 3,5σ)
         double first3 = results.subList(0, 3).stream().mapToDouble(TripResult::errorPct).average().orElseThrow();
         double last5 = results.subList(TRIPS - 5, TRIPS).stream().mapToDouble(TripResult::errorPct).average().orElseThrow();
         assertThat(last5).isLessThan(10.0);
         assertThat(last5).isLessThan(first3 / 2);
-        // delayFactor blisko prawdziwego korka (wygładzanie α = 0,2 przy szumie ±10% → σ ≈ 0,026)
         assertThat(s7.getDelayFactor()).isCloseTo(TRUE_FACTOR, within(0.08));
     }
 
@@ -159,7 +140,6 @@ class LearningExperimentIntegrationTest {
         return transportOrderRepository.saveAndFlush(order);
     }
 
-    // Najszybsza trasa dla pustej ciężarówki 4,0 m według bieżącego grafu: węzły i czas
     private String describeRoute(String from, String to) {
         RoadGraph graph = roadGraphService.graph();
         Route route = routeService.routeBetweenNodes(node(from).getId(), node(to).getId(),
@@ -185,7 +165,6 @@ class LearningExperimentIntegrationTest {
                 .append("Route Warszawa → Gdańsk after:  ").append(routeAfter).append('\n');
         System.out.println(table);
 
-        // Katalog ustawia surefire (pom.xml); domyślnie względem backend/ — np. przy uruchomieniu z IDE
         Path dir = Path.of(System.getProperty("experiments.results.dir", "../experiments/results"));
         Files.createDirectories(dir);
         Files.writeString(dir.resolve("eta-learning.csv"), csv, StandardCharsets.UTF_8);

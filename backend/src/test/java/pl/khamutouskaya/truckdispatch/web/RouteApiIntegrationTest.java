@@ -26,10 +26,6 @@ import static org.springframework.test.web.servlet.request.MockMvcRequestBuilder
 import static org.springframework.test.web.servlet.result.MockMvcResultMatchers.jsonPath;
 import static org.springframework.test.web.servlet.result.MockMvcResultMatchers.status;
 
-/**
- * GET /api/routes na prawdziwym grafie z bazy.
- * Wiadukt Piła ↔ Bydgoszcz (max 3,8 m, V5): niski pojazd LU 89012 (3,4 m) przejeżdża, WX 12345 (4,0 m) — nie.
- */
 @SpringBootTest
 @Transactional
 class RouteApiIntegrationTest {
@@ -45,13 +41,11 @@ class RouteApiIntegrationTest {
     @Autowired private VehicleRepository vehicleRepository;
     @Autowired private RoadGraphService roadGraphService;
 
-    // Wszystkie żądania w tym teście — jako dyspozytor (API wymaga tokenu)
     @BeforeEach
     void authenticateAsDispatcher() {
         mockMvc = TestAuth.mockMvcAs(context, TestAuth.dispatcher());
     }
 
-    // Test 409 zmienia ograniczenia krawędzi i przeładowuje graf; po wycofaniu transakcji — graf z czystej bazy
     @AfterTransaction
     void reloadGraphFromCleanDatabase() {
         roadGraphService.reload();
@@ -88,10 +82,9 @@ class RouteApiIntegrationTest {
         JsonNode route = route("Warszawa", "Gdańsk", HIGH_VEHICLE, "ASTAR");
 
         assertThat(route.get("algorithm").asString()).isEqualTo("ASTAR");
-        assertThat(route.get("loaded").asBoolean()).isTrue(); // domyślnie
+        assertThat(route.get("loaded").asBoolean()).isTrue();
         assertThat(nodeNames(route)).containsExactly("Warszawa", "Ostróda", "Elbląg", "Gdańsk");
 
-        // Krawędzie łączą kolejne węzły; suma km i minut = wartości całej trasy
         JsonNode nodes = route.get("nodes");
         JsonNode edges = route.get("edges");
         assertThat(edges.size()).isEqualTo(nodes.size() - 1);
@@ -109,7 +102,6 @@ class RouteApiIntegrationTest {
         assertThat(route.get("totalDistanceKm").asDouble()).isCloseTo(km, within(1e-6));
         assertThat(route.get("totalTimeMin").asDouble()).isCloseTo(min, within(1e-6));
 
-        // Geometria [lat, lon]: zaczyna się przy Warszawie, kończy przy Gdańsku, punktów więcej niż węzłów
         JsonNode line = route.get("geometryLatLon");
         assertThat(line.size()).isGreaterThan(nodes.size());
         RoadNode warszawa = node("Warszawa");
@@ -143,7 +135,6 @@ class RouteApiIntegrationTest {
 
     @Test
     void noRouteForHighVehicleIs409() throws Exception {
-        // Wszystkie drogi do Piły dostają wiadukt 3,8 m — pojazd 4,0 m nie ma jak dojechać
         long pilaId = node("Piła").getId();
         roadEdgeRepository.findAll().stream()
                 .filter(e -> e.getToNode().getId().equals(pilaId))
@@ -159,7 +150,6 @@ class RouteApiIntegrationTest {
                 .andExpect(jsonPath("$.title").value("Business rule violation"))
                 .andExpect(jsonPath("$.detail").value(org.hamcrest.Matchers.containsString("Piła")));
 
-        // Niski pojazd nadal dojeżdża
         route("Poznań", "Piła", LOW_VEHICLE, "ASTAR");
     }
 

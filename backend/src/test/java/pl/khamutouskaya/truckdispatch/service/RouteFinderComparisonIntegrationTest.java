@@ -16,7 +16,6 @@ import java.util.Optional;
 import static org.assertj.core.api.Assertions.assertThat;
 import static org.assertj.core.api.Assertions.within;
 
-// Porównanie Dijkstra vs A* na prawdziwym grafie z migracji V5: wszystkie pary węzłów (42 × 41)
 @SpringBootTest
 class RouteFinderComparisonIntegrationTest {
 
@@ -29,8 +28,8 @@ class RouteFinderComparisonIntegrationTest {
         DijkstraRouteFinder dijkstra = new DijkstraRouteFinder();
         AStarRouteFinder aStar = new AStarRouteFinder();
         List<VehicleProfile> vehicles = List.of(
-                VehicleProfile.empty(4.0, 14000),            // wysoka, pusta — omija wiadukt 3,8 m
-                VehicleProfile.loaded(3.4, 7500, 5000));     // niska, załadowana
+                VehicleProfile.empty(4.0, 14000),
+                VehicleProfile.loaded(3.4, 7500, 5000));
 
         for (VehicleProfile vehicle : vehicles) {
             long dijkstraSettled = 0, aStarSettled = 0;

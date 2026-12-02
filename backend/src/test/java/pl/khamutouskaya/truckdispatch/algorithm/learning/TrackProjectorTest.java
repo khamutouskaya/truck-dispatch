@@ -15,10 +15,6 @@ import java.util.Random;
 import static org.assertj.core.api.Assertions.assertThat;
 import static org.assertj.core.api.Assertions.within;
 
-/**
- * Ślad GPS generuje prawdziwy TripTimeline (próbka co 1 min), a projektor ma odtworzyć czasy krawędzi.
- * Trasa: A(52°N, 20°E) → B(21°E) [krawędź 0, 60 min], załadunek 30 min, B → C(22°E) [krawędź 1, 240 min].
- */
 class TrackProjectorTest {
 
     private static final GeoPoint A = new GeoPoint(52.0, 20.0);
@@ -27,7 +23,6 @@ class TrackProjectorTest {
     private static final PlannedEdge AB = new PlannedEdge(0, 101, 60, List.of(A, B));
     private static final PlannedEdge BC = new PlannedEdge(1, 102, 240, List.of(B, C));
 
-    // Tolerancja: postój zaczynający się między próbkami liczy się jako jazda do końca próbki (≤ 1 min)
     private static final double SAMPLING_TOLERANCE_MIN = 1.0;
 
     private static List<TrackPoint> sample(TripTimeline trip, double stepMin) {
@@ -44,7 +39,6 @@ class TrackProjectorTest {
 
     @Test
     void recoversDrivingTimesAndIgnoresLoadingAndBreak() {
-        // Na krawędzi 1 jest przerwa 45 min — w czasie jazdy jej nie ma: 240, nie 285
         Map<Integer, Double> times = TrackProjector.drivingTimeByEdge(List.of(AB, BC),
                 sample(trip(A, TrafficModel.ideal()), 1));
 
@@ -54,7 +48,6 @@ class TrackProjectorTest {
 
     @Test
     void detectsHiddenCongestionFromGpsOnly() {
-        // Prawdziwy korek × 1,5 na A→B — projektor nie zna TrafficModel, widzi tylko punkty
         TrafficModel traffic = new TrafficModel(Map.of(101L, 1.5), 0, new Random(1));
 
         Map<Integer, Double> times = TrackProjector.drivingTimeByEdge(List.of(AB, BC), sample(trip(A, traffic), 1));
@@ -65,7 +58,6 @@ class TrackProjectorTest {
 
     @Test
     void firstMileFarFromRouteIsIgnored() {
-        // Start 0,1° na północ od A (11 km): pierwsza mila jest poza korytarzem 5 km i nie psuje czasu krawędzi 0
         Map<Integer, Double> times = TrackProjector.drivingTimeByEdge(List.of(AB, BC),
                 sample(trip(new GeoPoint(52.1, 20.0), TrafficModel.ideal()), 1));
 
@@ -74,7 +66,6 @@ class TrackProjectorTest {
 
     @Test
     void routeReturningOnTheSameRoadIsNotConfused() {
-        // A→B pusty, potem B→A z ładunkiem — ta sama droga w drugą stronę (geometria odwrócona)
         PlannedEdge back = new PlannedEdge(1, 103, 75, List.of(B, A));
         TripTimeline trip = TripTimeline.build(A, List.of(AB), B, 30, List.of(back), A, 30,
                 DriverWorkState.rested(), TrafficModel.ideal());
@@ -87,7 +78,6 @@ class TrackProjectorTest {
 
     @Test
     void partiallyCoveredEdgeIsNotMeasured() {
-        // Ślad urywa się w połowie krawędzi 1 (np. brak GPS) — nie wiemy, ile trwała, więc jej nie uczymy
         List<TrackPoint> track = sample(trip(A, TrafficModel.ideal()), 1).stream()
                 .filter(p -> p.tMin() <= 200).toList();
 

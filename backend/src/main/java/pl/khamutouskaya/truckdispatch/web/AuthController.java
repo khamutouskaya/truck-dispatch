@@ -21,8 +21,7 @@ public class AuthController {
 
     private final AuthService authService;
 
-    // 200, nie 201: logowanie nie tworzy zasobu (token nie jest zapisywany w bazie)
-    @SecurityRequirements // bez tokenu (puste wymaganie zastępuje globalne z OpenApiConfig)
+    @SecurityRequirements
     @PostMapping("/login")
     @Operation(summary = "Log in and get a JWT access token (401 on wrong username or password)")
     public LoginResponse login(@Valid @RequestBody LoginRequest request) {

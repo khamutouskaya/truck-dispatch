@@ -2,18 +2,8 @@ package pl.khamutouskaya.truckdispatch.algorithm.assignment;
 
 import java.util.Arrays;
 
-/**
- * Normalizacja min-max do przedziału [0, 1] względem zbioru kandydatów:
- * <ul>
- *   <li>„większa lepsza”: (x − min) / (max − min);</li>
- *   <li>„mniejsza lepsza”: (max − x) / (max − min);</li>
- *   <li>max = min (kryterium nikogo nie różnicuje): wszyscy dostają 1.</li>
- * </ul>
- * Najlepszy kandydat w danym kryterium dostaje 1, najgorszy 0.
- */
 public final class MinMaxNormalizer {
 
-    // Tolerancja: różnice mniejsze uznajemy za równość (szum liczb zmiennoprzecinkowych)
     private static final double EPS = 1e-9;
 
     private MinMaxNormalizer() {

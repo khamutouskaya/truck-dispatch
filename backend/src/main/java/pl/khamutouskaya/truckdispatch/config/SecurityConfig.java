@@ -31,15 +31,10 @@ import java.nio.charset.StandardCharsets;
 import java.time.Duration;
 import java.util.List;
 
-/**
- * Spring Security: hasła (BCrypt) i tokeny JWT podpisane HMAC-SHA256 jednym kluczem tajnym —
- * ta sama aplikacja wydaje tokeny (logowanie) i je sprawdza (każde żądanie), więc wystarcza klucz symetryczny.
- */
 @Configuration
 @EnableConfigurationProperties({JwtProperties.class, CorsProperties.class})
 public class SecurityConfig {
 
-    // Skróty haseł w app_user (V9) są w formacie BCrypt
     @Bean
     public PasswordEncoder passwordEncoder() {
         return new BCryptPasswordEncoder();
@@ -50,23 +45,16 @@ public class SecurityConfig {
         return new SecretKeySpec(properties.secret().getBytes(StandardCharsets.UTF_8), "HmacSHA256");
     }
 
-    // Wydawanie tokenów przy logowaniu
     @Bean
     public JwtEncoder jwtEncoder(SecretKey jwtSecretKey) {
         return new NimbusJwtEncoder(new ImmutableSecret<>(jwtSecretKey));
     }
 
-    // Sprawdzanie tokenów w nagłówku Authorization: Bearer … — podpis i termin ważności (exp)
     @Bean
     public JwtDecoder jwtDecoder(SecretKey jwtSecretKey) {
         return NimbusJwtDecoder.withSecretKey(jwtSecretKey).macAlgorithm(MacAlgorithm.HS256).build();
     }
 
-    /**
-     * CORS: React działa pod innym adresem (Vite, port 5173) niż API (8080), więc przeglądarka najpierw pyta
-     * serwer (żądanie OPTIONS, tzw. preflight), czy wolno. Odpowiadamy „tak” tylko dla adresów z konfiguracji.
-     * Ciasteczka nie są potrzebne — token idzie w nagłówku Authorization.
-     */
     @Bean
     public CorsConfigurationSource corsConfigurationSource(CorsProperties properties) {
         CorsConfiguration cors = new CorsConfiguration();
@@ -80,10 +68,6 @@ public class SecurityConfig {
         return source;
     }
 
-    /**
-     * Rola z tokenu → uprawnienie Springa: claim "role": "DRIVER" → ROLE_DRIVER.
-     * Na tej podstawie działają reguły hasRole(...) poniżej.
-     */
     @Bean
     public JwtAuthenticationConverter jwtAuthenticationConverter() {
         JwtGrantedAuthoritiesConverter authorities = new JwtGrantedAuthoritiesConverter();
@@ -94,18 +78,12 @@ public class SecurityConfig {
         return converter;
     }
 
-    /**
-     * Reguły dostępu: wygrywa pierwsza pasująca, wszystko niewymienione jest zabronione.
-     * /api/me/** tylko DRIVER — dyspozytor nie ma własnego kierowcy. Brak tokenu → 401, zła rola → 403.
-     */
     @Bean
     public SecurityFilterChain securityFilterChain(HttpSecurity http, SecurityProblemHandler problemHandler,
                                                    JwtAuthenticationConverter jwtAuthenticationConverter)
             throws Exception {
         return http
-                // REST z tokenem w nagłówku, bez ciasteczek sesji — CSRF nie dotyczy
                 .csrf(csrf -> csrf.disable())
-                // CORS przed uwierzytelnieniem: preflight OPTIONS nie niesie tokenu
                 .cors(Customizer.withDefaults())
                 .sessionManagement(session -> session.sessionCreationPolicy(SessionCreationPolicy.STATELESS))
                 .authorizeHttpRequests(auth -> auth

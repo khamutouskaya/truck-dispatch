@@ -1,13 +1,10 @@
 package pl.khamutouskaya.truckdispatch.algorithm.simulation;
 
-/**
- * Co kierowca robi w danej chwili
- */
 public enum Activity {
     DRIVING,
-    BREAK,      // przerwa 45 min (561/2006)
-    REST,       // odpoczynek dobowy 11 h (561/2006)
+    BREAK,
+    REST,
     LOADING,
     UNLOADING,
-    FINISHED    // po rozładunku
+    FINISHED
 }

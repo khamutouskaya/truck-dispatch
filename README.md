@@ -3,16 +3,33 @@
 System for automatic assignment of transport orders to truck drivers with an authorial multi-criteria algorithm
 (engineering thesis).
 
-## Running
+## Running the whole application (Docker only)
 
-Requirements: Java 25, Docker.
+Requirements: Docker Desktop. Nothing else needs to be installed.
 
 ```bash
-docker compose up -d          # PostgreSQL 16 (required by the application and integration tests)
+docker compose --profile app up -d --build   # database + backend + frontend
+```
+
+- Application: http://localhost:3000 (nginx serves the React build and forwards `/api` to the backend)
+- API and Swagger UI: http://localhost:8080/swagger-ui.html
+- Stop: `docker compose --profile app down` (data stays in the `dbdata` volume)
+
+Ports 3000, 8080 and 5432 must be free — stop the backend started from the IDE first.
+
+## Development
+
+Requirements: Java 25, Node 24+, Docker.
+
+```bash
+docker compose up -d          # PostgreSQL 16 only (the app profile is not started)
 cd backend
 ./mvnw spring-boot:run        # API on http://localhost:8080, Swagger UI: http://localhost:8080/swagger-ui.html
-./mvnw test                   # all tests except the long experiment
+./mvnw test                   # all tests except the long experiment; a separate database starts via Testcontainers
 ./mvnw test -Pexperiment      # ETA learning experiment only (~30 s), CSV in experiments/results/
+cd ../frontend
+npm install
+npm run dev                   # http://localhost:5173
 ```
 
 ### Road graph generator

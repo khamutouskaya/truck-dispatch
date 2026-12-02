@@ -13,22 +13,8 @@ import java.util.LinkedHashMap;
 import java.util.List;
 import java.util.Map;
 
-/**
- * Rzeczywisty przebieg zlecenia w symulacji, liczony raz przy starcie:
- * pierwsza mila → krawędzie EMPTY → załadunek → krawędzie LOADED → rozładunek,
- * z przerwami i odpoczynkami z {@link DrivingClock} w miejscu, gdzie wypadły (także w środku krawędzi).
- * <p>
- * Czas przejazdu każdej krawędzi pochodzi z {@link TrafficModel} („prawdziwy świat”), a nie z prognozy.
- * Potem {@link #stateAt(double)} mówi, gdzie jest kierowca w dowolnej chwili — symulator tylko odpytuje oś czasu.
- */
 public final class TripTimeline {
 
-    /**
-     * Fragment osi czasu.
-     *
-     * @param path         łamana, po której się jedzie (dla postoju — jeden punkt)
-     * @param fromFraction / toFraction część łamanej przejechana na początku / końcu fragmentu (jazda w środku krawędzi)
-     */
     private record Segment(Activity activity, double startMin, double endMin, List<GeoPoint> path,
                            double fromFraction, double toFraction, Integer edgeSeq) {
     }
@@ -49,7 +35,6 @@ public final class TripTimeline {
                                      double unloadingMin, DriverWorkState state, TrafficModel traffic) {
         TripTimeline timeline = new TripTimeline(state, unloadingPoint);
 
-        // Pierwsza mila w linii prostej do pierwszego węzła trasy (albo od razu do załadunku)
         GeoPoint firstNode = emptyEdges.isEmpty() ? loadingPoint : emptyEdges.getFirst().geometry().getFirst();
         double firstMileMin = FirstMile.timeMin(Polyline.distanceKm(driverPosition, firstNode));
         timeline.drive(List.of(driverPosition, firstNode), firstMileMin, null);
@@ -72,10 +57,9 @@ public final class TripTimeline {
         drive(edge.geometry(), actualMin, edge.seq());
     }
 
-    // Jazda po łamanej; postoje dzielą ją na kawałki, a sam postój stoi w punkcie, w którym wypadł
     private void drive(List<GeoPoint> path, double durationMin, Integer edgeSeq) {
         if (durationMin <= 0) {
-            return; // np. kierowca stoi dokładnie w pierwszym węźle
+            return;
         }
         double start = clock.timeMin();
         List<Stop> stops = clock.drive(durationMin);
@@ -104,14 +88,11 @@ public final class TripTimeline {
         segments.add(new Segment(activity, start, clock.timeMin(), List.of(point), 0, 0, null));
     }
 
-    /**
-     * Gdzie jest kierowca i co robi w chwili t [min od startu zlecenia].
-     */
     public TripState stateAt(double tMin) {
         for (Segment s : segments) {
             if (tMin < s.endMin()) {
                 if (tMin < s.startMin()) {
-                    tMin = s.startMin(); // t < 0 — jeszcze na starcie
+                    tMin = s.startMin();
                 }
                 if (s.activity() != Activity.DRIVING) {
                     return new TripState(s.path().getFirst(), s.activity(), s.edgeSeq());
@@ -124,22 +105,18 @@ public final class TripTimeline {
         return new TripState(unloadingPoint, Activity.FINISHED, null);
     }
 
-    // Początek załadunku [min] — od tej chwili zlecenie jest IN_PROGRESS
     public double loadingStartMin() {
         return loadingStartMin;
     }
 
-    // Koniec rozładunku [min] — zlecenie DONE
     public double finishMin() {
         return clock.timeMin();
     }
 
-    // Rzeczywisty czas jazdy każdej krawędzi (seq → min), bez postojów — „prawda” do sprawdzenia samouczenia w testach
     public Map<Integer, Double> actualEdgeTimeMin() {
         return Collections.unmodifiableMap(actualEdgeTimeMin);
     }
 
-    // Liczniki czasu pracy kierowcy po zakończeniu zlecenia
     public DriverWorkState endState() {
         return clock.state();
     }

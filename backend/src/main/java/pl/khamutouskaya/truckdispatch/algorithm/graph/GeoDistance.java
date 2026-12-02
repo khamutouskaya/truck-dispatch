@@ -1,8 +1,5 @@
 package pl.khamutouskaya.truckdispatch.algorithm.graph;
 
-/**
- * Odległość po powierzchni Ziemi (wzór haversine). Ziemia przybliżona kulą o promieniu 6371 km.
- */
 public final class GeoDistance {
 
     public static final double EARTH_RADIUS_KM = 6371.0;
@@ -10,7 +7,6 @@ public final class GeoDistance {
     private GeoDistance() {
     }
 
-    // Odległość w linii prostej (po łuku koła wielkiego) między dwoma punktami [km]
     public static double haversineKm(double lat1, double lon1, double lat2, double lon2) {
         double dLat = Math.toRadians(lat2 - lat1);
         double dLon = Math.toRadians(lon2 - lon1);

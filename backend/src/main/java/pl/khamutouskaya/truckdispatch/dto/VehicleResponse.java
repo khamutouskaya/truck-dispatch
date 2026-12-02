@@ -4,6 +4,8 @@ import pl.khamutouskaya.truckdispatch.domain.Driver;
 import pl.khamutouskaya.truckdispatch.domain.Vehicle;
 import pl.khamutouskaya.truckdispatch.domain.VehicleType;
 
+import java.time.LocalDate;
+
 public record VehicleResponse(
         Long id,
         String registrationNumber,
@@ -13,9 +15,18 @@ public record VehicleResponse(
         double heightM,
         int emptyWeightKg,
         Long driverId,
-        String driverName
+        String driverName,
+        String vin,
+        String brand,
+        String model,
+        Integer productionYear,
+        LocalDate inspectionValidUntil,
+        LocalDate insuranceValidUntil,
+        LocalDate tachographValidUntil,
+        Integer mileageKm,
+        LocalDate nextServiceDate,
+        String notes
 ) {
-    // Wywoływać wewnątrz transakcji: driver to relacja LAZY
     public static VehicleResponse from(Vehicle vehicle) {
         Driver driver = vehicle.getDriver();
         return new VehicleResponse(
@@ -27,7 +38,17 @@ public record VehicleResponse(
                 vehicle.getHeightM(),
                 vehicle.getEmptyWeightKg(),
                 driver == null ? null : driver.getId(),
-                driver == null ? null : driver.getFullName()
+                driver == null ? null : driver.getFullName(),
+                vehicle.getVin(),
+                vehicle.getBrand(),
+                vehicle.getModel(),
+                vehicle.getProductionYear(),
+                vehicle.getInspectionValidUntil(),
+                vehicle.getInsuranceValidUntil(),
+                vehicle.getTachographValidUntil(),
+                vehicle.getMileageKm(),
+                vehicle.getNextServiceDate(),
+                vehicle.getNotes()
         );
     }
 }

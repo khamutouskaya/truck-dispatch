@@ -26,11 +26,6 @@ import static org.springframework.test.web.servlet.request.MockMvcRequestBuilder
 import static org.springframework.test.web.servlet.result.MockMvcResultMatchers.jsonPath;
 import static org.springframework.test.web.servlet.result.MockMvcResultMatchers.status;
 
-/**
- * Panel kierowcy /api/me: id kierowcy z tokenu. Plus zakaz ręcznej zmiany położenia w trakcie zlecenia
- * (kierowca i dyspozytor). Jan Kowalski (id 1), Piotr Nowak (id 2).
- * W danych V3 nikt nie ma zleceń — test tworzy zlecenie jako dyspozytor (automatycznie trafia do Jana).
- */
 @SpringBootTest
 @AutoConfigureMockMvc
 @Transactional
@@ -49,7 +44,6 @@ class DriverPanelApiIntegrationTest {
                 .map(RoadNode::getId).findFirst().orElseThrow();
     }
 
-    // Warszawa → Gdańsk, TILT: algorytm przydziela Jana (test AssignmentApiIntegrationTest)
     private long createOrderAssignedToJan() throws Exception {
         LocalDateTime now = LocalDateTime.now().withNano(0);
         String body = """
@@ -77,7 +71,6 @@ class DriverPanelApiIntegrationTest {
                 .andExpect(jsonPath("$.driver.lastName").value("Kowalski"))
                 .andExpect(jsonPath("$.vehicle.registrationNumber").value("WX 12345"));
 
-        // Ten sam adres, inny token — inne dane: id jest brane z tokenu
         mockMvc.perform(get("/api/me").with(TestAuth.driver(PIOTR_ID, "piotr.nowak")))
                 .andExpect(status().isOk())
                 .andExpect(jsonPath("$.driver.id").value(PIOTR_ID))
@@ -109,7 +102,6 @@ class DriverPanelApiIntegrationTest {
                 .andExpect(jsonPath("$.currentLon").value(19.0238))
                 .andExpect(jsonPath("$.locationSource").value("MANUAL"));
 
-        // Punkt trafił do historii położeń, bez zlecenia
         List<DriverLocation> history = driverLocationRepository.findAll().stream()
                 .filter(l -> l.getDriver().getId() == PIOTR_ID).toList();
         assertThat(history).hasSize(1);
@@ -126,7 +118,6 @@ class DriverPanelApiIntegrationTest {
                 .andExpect(status().isConflict())
                 .andExpect(jsonPath("$.title").value("Business rule violation"));
 
-        // Położenie się nie zmieniło (nadal Warszawa z V3)
         mockMvc.perform(get("/api/me").with(TestAuth.driver(JAN_ID, "jan.kowalski")))
                 .andExpect(jsonPath("$.driver.currentLat").value(52.2297));
     }
@@ -135,13 +126,11 @@ class DriverPanelApiIntegrationTest {
     void dispatcherCannotMoveDriverDuringActiveOrderEither() throws Exception {
         createOrderAssignedToJan();
 
-        // Ta sama zasada dla dyspozytora: PATCH /api/drivers/{id}/location
         mockMvc.perform(patch("/api/drivers/{id}/location", JAN_ID).with(TestAuth.dispatcher())
                         .contentType(MediaType.APPLICATION_JSON).content(location(52.0, 20.0)))
                 .andExpect(status().isConflict())
                 .andExpect(jsonPath("$.title").value("Business rule violation"));
 
-        // Kierowca bez zlecenia — dyspozytor może zmienić położenie
         mockMvc.perform(patch("/api/drivers/{id}/location", PIOTR_ID).with(TestAuth.dispatcher())
                         .contentType(MediaType.APPLICATION_JSON).content(location(50.2649, 19.0238)))
                 .andExpect(status().isOk())
@@ -167,7 +156,6 @@ class DriverPanelApiIntegrationTest {
 
     @Test
     void driverTokenWithoutDriverIdIsForbidden() throws Exception {
-        // Rola DRIVER, ale bez claim driverId — nie wiadomo, czyje to dane
         mockMvc.perform(get("/api/me").with(jwt()
                         .jwt(t -> t.subject("x").claim("role", "DRIVER"))
                         .authorities(new SimpleGrantedAuthority("ROLE_DRIVER"))))

@@ -28,14 +28,6 @@ import static org.springframework.test.web.servlet.request.MockMvcRequestBuilder
 import static org.springframework.test.web.servlet.request.MockMvcRequestBuilders.post;
 import static org.springframework.test.web.servlet.result.MockMvcResultMatchers.status;
 
-/**
- * Scenariusze algorytmu przydziału na prawdziwym grafie i danych testowych (V3):
- * najbliższy kierowca NIE zawsze wygrywa — filtry twarde odrzucają go z konkretnym powodem.
- * <p>
- * Kierowcy z plandeką (TILT): Jan Kowalski (Warszawa, 24 t), Paweł Kamiński (Gdańsk, 12 t),
- * Michał Zieliński (Lublin, 8 t, w tym tygodniu już 3100 z 3360 min jazdy).
- * Załadunek w Lublinie — Michał stoi na miejscu, więc jest najbliższy.
- */
 @SpringBootTest
 @Transactional
 class AssignmentScenarioIntegrationTest {
@@ -50,7 +42,6 @@ class AssignmentScenarioIntegrationTest {
     @Autowired private DriverRepository driverRepository;
     @Autowired private VehicleRepository vehicleRepository;
 
-    // Wszystkie żądania w tym teście — jako dyspozytor (API wymaga tokenu)
     @BeforeEach
     void authenticateAsDispatcher() {
         mockMvc = TestAuth.mockMvcAs(context, TestAuth.dispatcher());
@@ -60,7 +51,6 @@ class AssignmentScenarioIntegrationTest {
         return roadNodeRepository.findAll().stream().filter(n -> n.getName().equals(name)).findFirst().orElseThrow();
     }
 
-    // Zlecenie TILT z terminami z zapasem: liczą się tylko pojemność i czas pracy, nie pośpiech
     private long createOrder(String from, String to, int cargoWeightKg) throws Exception {
         LocalDateTime now = LocalDateTime.now().withNano(0);
         String body = """
@@ -97,7 +87,6 @@ class AssignmentScenarioIntegrationTest {
         return first;
     }
 
-    // Warunek wstępny: Michał jest najbliższym dostępnym kierowcą TILT do Lublina
     private void assertMichalIsNearestTiltDriverTo(String loading) {
         RoadNode target = node(loading);
         List<Driver> tilt = driverRepository.findAll().stream()
@@ -114,7 +103,6 @@ class AssignmentScenarioIntegrationTest {
     void nearestDriverWithTooSmallVehicleIsRejectedForCapacity() throws Exception {
         assertMichalIsNearestTiltDriverTo("Lublin");
 
-        // 10 t ładunku: pojazd Michała ma 8 t ładowności
         long orderId = createOrder("Lublin", "Kraków", 10_000);
 
         JsonNode decision = decision(orderId);
@@ -122,7 +110,6 @@ class AssignmentScenarioIntegrationTest {
         JsonNode winner = winner(decision);
         assertThat(winner.get("driverId").asLong()).isEqualTo(JAN_ID);
         assertThat(decision.get("assignedDriverId").asLong()).isEqualTo(JAN_ID);
-        // Zwycięzca jedzie do załadunku z daleka (Warszawa → Lublin), a nie stoi na miejscu
         assertThat(winner.get("values").get("distanceToLoadingKm").get("raw").asDouble()).isGreaterThan(100);
     }
 
@@ -130,10 +117,8 @@ class AssignmentScenarioIntegrationTest {
     void nearestDriverWithoutWeeklyDrivingTimeIsRejected() throws Exception {
         assertMichalIsNearestTiltDriverTo("Lublin");
         Driver michal = driverRepository.findById(MICHAL_ID).orElseThrow();
-        // 3360 − 3100 = 260 min jazdy do końca tygodnia (UE 561/2006: 56 h)
         assertThat(michal.getDrivingTimeWeekMin()).isEqualTo(3100);
 
-        // 5 t — pojemność wystarcza; ale Lublin → Gdańsk to dużo więcej niż 260 min jazdy
         long orderId = createOrder("Lublin", "Gdańsk", 5_000);
 
         JsonNode decision = decision(orderId);

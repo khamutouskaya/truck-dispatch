@@ -17,22 +17,17 @@ import java.time.LocalDateTime;
 import java.util.List;
 import java.util.Optional;
 
-/**
- * Wagi K1–K5 dla algorytmu przydziału: ostatnio zapisane przez dyspozytora albo domyślne z application.yaml.
- */
 @Service
 @RequiredArgsConstructor
 @Transactional(readOnly = true)
 public class AssignmentWeightsService {
 
-    // Wagi z suwaków mają krok 0.05 — porównanie z tolerancją na zaokrąglenia double
     private static final double EQUALITY_TOLERANCE = 1e-9;
 
     private final AssignmentWeightsRepository assignmentWeightsRepository;
     private final AssignmentWeightsProperties defaults;
     private final Clock clock;
 
-    // Dla AssignmentService: kryteria K1–K5 z obowiązującymi wagami
     public List<WeightedCriterion> currentCriteria() {
         Weights w = toResponse(assignmentWeightsRepository.findFirstByOrderByIdDesc()).current();
         return DefaultCriteria.withWeights(w.distanceToLoading(), w.timeToLoading(), w.remainingDrivingToday(),
@@ -43,14 +38,12 @@ public class AssignmentWeightsService {
         return toResponse(assignmentWeightsRepository.findFirstByOrderByIdDesc());
     }
 
-    // Nowy wiersz zamiast nadpisywania — zostaje historia zmian wag
     @Transactional
     public AssignmentWeightsResponse update(AssignmentWeightsRequest request) {
         return save(new Weights(request.distanceToLoading(), request.timeToLoading(),
                 request.remainingDrivingToday(), request.stopCount(), request.vehicleUtilization()));
     }
 
-    // Przywrócenie wag z application.yaml — też jako nowy wiersz historii
     @Transactional
     public AssignmentWeightsResponse resetToDefaults() {
         return save(defaultWeights());

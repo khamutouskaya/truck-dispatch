@@ -10,7 +10,6 @@ import java.util.List;
 import static org.assertj.core.api.Assertions.assertThat;
 import static org.assertj.core.api.Assertions.assertThatThrownBy;
 
-// Test jednostkowy na małym grafie ze znaną odpowiedzią, bez bazy i bez Springa
 class RoadGraphTest {
 
     private static final long A = 1, B = 2, C = 3, D = 4;
@@ -21,7 +20,6 @@ class RoadGraphTest {
             new GraphNode(C, "C", 51.0, 20.0),
             new GraphNode(D, "D", 51.0, 21.0));
 
-    // A <-> B <-> C <-> D: każda droga w obie strony
     private static final List<GraphEdge> TWO_WAY_EDGES = List.of(
             edge(10, A, B), edge(11, B, A),
             edge(12, B, C), edge(13, C, B),
@@ -48,7 +46,6 @@ class RoadGraphTest {
 
     @Test
     void oneWayEdgeBreaksStrongConnectivity() {
-        // C -> D tylko w jedną stronę: do D da się dojechać, ale z D — nigdzie
         RoadGraph graph = new RoadGraph(NODES, List.of(
                 edge(10, A, B), edge(11, B, A),
                 edge(12, B, C), edge(13, C, B),
@@ -63,7 +60,6 @@ class RoadGraphTest {
 
     @Test
     void isolatedNodeIsNotReachable() {
-        // D nie ma żadnych dróg
         RoadGraph graph = new RoadGraph(NODES, List.of(
                 edge(10, A, B), edge(11, B, A),
                 edge(12, B, C), edge(13, C, B)));

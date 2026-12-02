@@ -18,7 +18,6 @@ import java.util.List;
 import static org.assertj.core.api.Assertions.assertThat;
 import static org.assertj.core.api.Assertions.assertThatThrownBy;
 
-// Test na prawdziwej bazie (migracja V7). @Transactional — każdy test wycofuje swoje zmiany.
 @SpringBootTest
 @Transactional
 class AssignmentResultRepositoryIntegrationTest {
@@ -48,8 +47,8 @@ class AssignmentResultRepositoryIntegrationTest {
         Driver driver = driverRepository.findAll().getFirst();
         LocalDateTime now = LocalDateTime.of(2026, 11, 11, 8, 0);
 
-        assignmentResultRepository.saveAndFlush(result(order, null, null, now));            // nikt nie przeszedł
-        assignmentResultRepository.saveAndFlush(result(order, driver, 0.85, now.plusHours(1))); // ponowne uruchomienie
+        assignmentResultRepository.saveAndFlush(result(order, null, null, now));
+        assignmentResultRepository.saveAndFlush(result(order, driver, 0.85, now.plusHours(1)));
 
         List<AssignmentResult> history = assignmentResultRepository.findByOrderIdOrderByCreatedAtDescIdDesc(order.getId());
 
@@ -57,7 +56,6 @@ class AssignmentResultRepositoryIntegrationTest {
         assertThat(history.get(0).getDriver().getId()).isEqualTo(driver.getId());
         assertThat(history.get(0).getScore()).isEqualTo(0.85);
         assertThat(history.get(1).getDriver()).isNull();
-        // JSONB zachowuje treść (PostgreSQL może zmienić odstępy i kolejność kluczy)
         assertThat(history.get(0).getDetails()).contains("\"reason\"").contains("TYPE");
     }
 

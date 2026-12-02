@@ -27,10 +27,6 @@ import java.util.Map;
 import java.util.function.Function;
 import java.util.stream.Collectors;
 
-/**
- * Podgląd trasy między dwoma węzłami dla wybranego pojazdu (GET /api/routes) — mapa w React
- * i porównanie Dijkstra / A*. Liczy na grafie w pamięci; z bazy czyta tylko pojazd i geometrię krawędzi.
- */
 @Service
 @RequiredArgsConstructor
 @Transactional(readOnly = true)
@@ -41,10 +37,6 @@ public class RouteQueryService {
     private final RoadEdgeRepository roadEdgeRepository;
     private final EdgeGeometryReader edgeGeometryReader;
 
-    /**
-     * @param loaded true — pojazd z pełnym ładunkiem (masa = masa własna + ładowność): najcięższy przypadek,
-     *               więc trasa jest dozwolona dla każdego ładunku tego pojazdu; false — pojazd pusty
-     */
     public RouteResponse findRoute(long fromNodeId, long toNodeId, long vehicleId, boolean loaded,
                                    RouteAlgorithm algorithm) {
         RoadGraph graph = roadGraphService.graph();
@@ -87,7 +79,6 @@ public class RouteQueryService {
                 route.settledNodeCount(), nodes, edges, geometry(graph, route));
     }
 
-    // Geometrie krawędzi sklejone w jedną linię; punkt styku krawędzi występuje raz
     private List<double[]> geometry(RoadGraph graph, Route route) {
         if (route.edges().isEmpty()) {
             GraphNode only = graph.node(route.startNodeId());

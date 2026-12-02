@@ -12,7 +12,6 @@ import pl.khamutouskaya.truckdispatch.repository.AppUserRepository;
 import static org.assertj.core.api.Assertions.assertThat;
 import static org.assertj.core.api.Assertions.assertThatThrownBy;
 
-// Test na prawdziwej bazie (migracja V9): konta demonstracyjne i ograniczenie rola ↔ kierowca.
 @SpringBootTest
 @Transactional
 class AppUserRepositoryIntegrationTest {

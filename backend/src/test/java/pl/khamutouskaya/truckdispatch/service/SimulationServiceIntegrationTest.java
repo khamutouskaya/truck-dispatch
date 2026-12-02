@@ -5,6 +5,8 @@ import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.boot.test.context.SpringBootTest;
 import org.springframework.test.context.transaction.AfterTransaction;
 import org.springframework.transaction.annotation.Transactional;
+import pl.khamutouskaya.truckdispatch.algorithm.simulation.GeoPoint;
+import pl.khamutouskaya.truckdispatch.algorithm.simulation.Polyline;
 import pl.khamutouskaya.truckdispatch.domain.Driver;
 import pl.khamutouskaya.truckdispatch.domain.DriverLocation;
 import pl.khamutouskaya.truckdispatch.domain.DriverStatus;
@@ -27,10 +29,6 @@ import java.util.List;
 import static org.assertj.core.api.Assertions.assertThat;
 import static org.assertj.core.api.Assertions.within;
 
-/**
- * Pełna podróż w symulatorze na prawdziwym grafie: Warszawa → Gdańsk, kierowca 1 (stoi w Warszawie).
- * Konfiguracja testowa (src/test/resources/config/application.yaml): bez korków i bez szumu → rzeczywistość = prognoza.
- */
 @SpringBootTest
 @Transactional
 class SimulationServiceIntegrationTest {
@@ -46,8 +44,6 @@ class SimulationServiceIntegrationTest {
     @Autowired private OrderRouteEdgeRepository orderRouteEdgeRepository;
     @Autowired private RoadGraphService roadGraphService;
 
-    // Po DONE samouczenie przeładowuje graf w pamięci; po wycofaniu transakcji testu wracamy do grafu z bazy,
-    // żeby „wyuczone” delayFactor nie przeciekły do innych testów w tym samym kontekście Springa
     @AfterTransaction
     void reloadGraphFromCleanDatabase() {
         roadGraphService.reload();
@@ -75,12 +71,11 @@ class SimulationServiceIntegrationTest {
         return order;
     }
 
-    // Tick, aż zlecenie będzie DONE; zwraca liczbę ticków
     private int runUntilDone(TransportOrder order, Integer forgetAtTick) {
         for (int tick = 1; tick <= 500; tick++) {
             simulationService.advance(STEP_MIN);
             if (forgetAtTick != null && tick == forgetAtTick) {
-                simulationService.forgetTimelines(); // jak restart aplikacji
+                simulationService.forgetTimelines();
             }
             if (order.getStatus() == OrderStatus.DONE) {
                 return tick;
@@ -96,7 +91,6 @@ class SimulationServiceIntegrationTest {
         double plannedDrivingMin = orderRouteEdgeRepository.findByOrderIdOrderBySeq(order.getId()).stream()
                 .mapToDouble(OrderRouteEdge::getBaseTimeMin).sum();
 
-        // Tick 1: punkt startowy, jeszcze ASSIGNED; tick 2: kierowca stoi w miejscu załadunku → IN_PROGRESS
         simulationService.advance(STEP_MIN);
         assertThat(order.getStatus()).isEqualTo(OrderStatus.ASSIGNED);
         simulationService.advance(STEP_MIN);
@@ -104,18 +98,15 @@ class SimulationServiceIntegrationTest {
 
         runUntilDone(order, null);
 
-        // Kierowca wolny w Gdańsku
         RoadNode gdansk = node("Gdańsk");
         assertThat(driver.getStatus()).isEqualTo(DriverStatus.AVAILABLE);
         assertThat(driver.getCurrentLat()).isCloseTo(gdansk.getLat(), within(1e-9));
         assertThat(driver.getCurrentLon()).isCloseTo(gdansk.getLon(), within(1e-9));
         assertThat(driver.getLocationSource()).isEqualTo(LocationSource.SIMULATION);
 
-        // Liczniki: ~280 min jazdy (bez korków i szumu = prognoza); > 270 → była jedna przerwa, licznik od przerwy
         assertThat(driver.getDrivingTimeTodayMin()).isEqualTo((int) Math.round(plannedDrivingMin));
         assertThat(driver.getContinuousDrivingMin()).isEqualTo((int) Math.round(plannedDrivingMin - 270));
 
-        // Historia GPS: co 10 min symulacji, źródło SIMULATION, kierowca zmierza na północ
         List<DriverLocation> track = driverLocationRepository.findByOrderIdOrderByRecordedAtAscIdAsc(order.getId());
         assertThat(track).allSatisfy(p -> assertThat(p.getSource()).isEqualTo(LocationSource.SIMULATION));
         for (int i = 1; i < track.size(); i++) {
@@ -124,17 +115,22 @@ class SimulationServiceIntegrationTest {
         }
         assertThat(track.getFirst().getLat()).isCloseTo(node("Warszawa").getLat(), within(1e-9));
         assertThat(track.getLast().getLat()).isGreaterThan(54.0);
+
+        assertThat(order.getStartedAt()).isEqualTo(track.getFirst().getRecordedAt());
+        assertThat(order.getFinishedAt()).isEqualTo(track.getLast().getRecordedAt());
+        double trackKm = Polyline.lengthKm(track.stream().map(p -> new GeoPoint(p.getLat(), p.getLon())).toList());
+        assertThat(order.getActualDistanceKm()).isCloseTo(trackKm, within(1e-9)).isGreaterThan(250.0);
+        assertThat(order.getBreakCount()).isEqualTo(1);
+        assertThat(order.getRestCount()).isZero();
     }
 
     @Test
     void tripContinuesIdenticallyAfterRestart() {
-        // Ta sama podróż dwa razy: raz bez przerwy, raz z „restartem” w połowie — wynik musi być identyczny
         TransportOrder first = assignedOrder();
         int ticksWithoutRestart = runUntilDone(first, null);
         Driver driver = driverRepository.findById(1L).orElseThrow();
         int drivingWithoutRestart = driver.getDrivingTimeTodayMin();
 
-        // Przywracamy stan kierowcy sprzed podróży i wysyłamy go ponownie z Warszawy
         driver.setDrivingTimeTodayMin(0);
         driver.setDrivingTimeWeekMin(1200);
         driver.setContinuousDrivingMin(0);
@@ -151,7 +147,7 @@ class SimulationServiceIntegrationTest {
     void ordersWithoutDriverOrFinishedAreIgnored() {
         long before = driverLocationRepository.count();
 
-        simulationService.advance(STEP_MIN); // zlecenia z V3 są NEW — nic do symulowania
+        simulationService.advance(STEP_MIN);
 
         assertThat(driverLocationRepository.count()).isEqualTo(before);
     }

@@ -7,7 +7,7 @@ import org.springframework.web.bind.annotation.RestController;
 @RestController
 public class PingController {
 
-    @SecurityRequirements // bez tokenu (puste wymaganie zastępuje globalne z OpenApiConfig)
+    @SecurityRequirements
     @GetMapping("/api/ping")
     public String ping() {
         return "pong";

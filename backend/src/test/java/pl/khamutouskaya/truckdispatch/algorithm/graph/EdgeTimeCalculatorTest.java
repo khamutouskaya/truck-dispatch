@@ -11,18 +11,15 @@ import static org.assertj.core.api.Assertions.assertThat;
 import static org.assertj.core.api.Assertions.assertThatThrownBy;
 import static org.assertj.core.api.Assertions.within;
 
-// Wartości oczekiwane policzone ręcznie ze wzoru
 class EdgeTimeCalculatorTest {
 
     private static final double EPS = 1e-9;
 
-    // Ciągnik 4,0 m, masa własna 14 t, ładunek 18 t
     private static final VehicleProfile EMPTY_TRUCK = VehicleProfile.empty(4.0, 14000);
     private static final VehicleProfile LOADED_TRUCK = VehicleProfile.loaded(4.0, 14000, 18000);
 
     @Test
     void motorwayExampleFromDocumentation() {
-        // Warszawa → Łódź, A2: 135 km, v = 80 × 1 × 1 = 80 km/h, t = 135 / 80 h = 1,6875 h = 101,25 min
         GraphEdge a2 = edge(135, RoadType.MOTORWAY, SurfaceQuality.GOOD, Terrain.FLAT, 1.0);
 
         assertThat(EdgeTimeCalculator.effectiveSpeedKmh(a2, EMPTY_TRUCK)).isCloseTo(80.0, within(EPS));
@@ -30,8 +27,15 @@ class EdgeTimeCalculatorTest {
     }
 
     @Test
+    void baseTimeFromEdgeAttributesForEmptyAndLoadedTruck() {
+        assertThat(EdgeTimeCalculator.baseTravelTimeMin(80, RoadType.MOTORWAY, SurfaceQuality.GOOD, Terrain.MOUNTAIN, false))
+                .isCloseTo(80.0, within(EPS));
+        assertThat(EdgeTimeCalculator.baseTravelTimeMin(80, RoadType.MOTORWAY, SurfaceQuality.GOOD, Terrain.MOUNTAIN, true))
+                .isCloseTo(80 / (80 * 0.65) * 60, within(EPS));
+    }
+
+    @Test
     void nationalRoadWithAverageSurface() {
-        // 70 km, v = 65 × 0,85 = 55,25 km/h, t = 70 / 55,25 × 60 = 76,0181 min (≈ 1,27 h)
         GraphEdge national = edge(70, RoadType.NATIONAL, SurfaceQuality.AVERAGE, Terrain.FLAT, 1.0);
 
         assertThat(EdgeTimeCalculator.effectiveSpeedKmh(national, EMPTY_TRUCK)).isCloseTo(55.25, within(EPS));
@@ -43,10 +47,8 @@ class EdgeTimeCalculatorTest {
         GraphEdge mountain = edge(65, RoadType.NATIONAL, SurfaceQuality.GOOD, Terrain.MOUNTAIN, 1.0);
         GraphEdge flat = edge(65, RoadType.NATIONAL, SurfaceQuality.GOOD, Terrain.FLAT, 1.0);
 
-        // pusty: 65 × 0,75 = 48,75 km/h → 80 min; załadowany: 65 × 0,65 = 42,25 km/h → 92,3077 min
         assertThat(EdgeTimeCalculator.travelTimeMin(mountain, EMPTY_TRUCK)).isCloseTo(80.0, within(EPS));
         assertThat(EdgeTimeCalculator.travelTimeMin(mountain, LOADED_TRUCK)).isCloseTo(65 / 42.25 * 60, within(EPS));
-        // na płaskim teren nie zależy od załadunku: 60 min w obu przypadkach
         assertThat(EdgeTimeCalculator.travelTimeMin(flat, EMPTY_TRUCK)).isCloseTo(60.0, within(EPS));
         assertThat(EdgeTimeCalculator.travelTimeMin(flat, LOADED_TRUCK)).isCloseTo(60.0, within(EPS));
     }
@@ -55,9 +57,7 @@ class EdgeTimeCalculatorTest {
     void delayFactorScalesTime() {
         GraphEdge slow = edge(135, RoadType.MOTORWAY, SurfaceQuality.GOOD, Terrain.FLAT, 1.2);
 
-        // 101,25 × 1,2 = 121,5 min
         assertThat(EdgeTimeCalculator.travelTimeMin(slow, EMPTY_TRUCK)).isCloseTo(121.5, within(EPS));
-        // Czas bazowy (do samouczenia) — bez poprawki delayFactor
         assertThat(EdgeTimeCalculator.baseTravelTimeMin(slow, EMPTY_TRUCK)).isCloseTo(101.25, within(EPS));
     }
 
@@ -99,7 +99,6 @@ class EdgeTimeCalculatorTest {
     void weightLimitUsesTotalWeightSoEmptyTruckPassesButLoadedDoesNot() {
         GraphEdge bridge = limitedEdge(20.0, null);
 
-        // pusty: 14 t ≤ 20 t; załadowany: 14 + 18 = 32 t > 20 t
         assertThat(EdgeTimeCalculator.isClosedFor(bridge, EMPTY_TRUCK)).isFalse();
         assertThat(EdgeTimeCalculator.isClosedFor(bridge, LOADED_TRUCK)).isTrue();
     }

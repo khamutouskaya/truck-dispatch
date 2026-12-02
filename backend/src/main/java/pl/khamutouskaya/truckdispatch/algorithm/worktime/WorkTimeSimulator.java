@@ -2,11 +2,6 @@ package pl.khamutouskaya.truckdispatch.algorithm.worktime;
 
 import java.time.LocalDateTime;
 
-/**
- * Prognoza zlecenia w czasie: jazda pusta → załadunek → jazda z ładunkiem → rozładunek,
- * z przerwami i odpoczynkami wstawianymi dokładnie w chwili osiągnięcia limitu (także w środku odcinka drogi).
- * Same reguły 561/2006 są w {@link DrivingClock}.
- */
 public final class WorkTimeSimulator {
 
     private WorkTimeSimulator() {

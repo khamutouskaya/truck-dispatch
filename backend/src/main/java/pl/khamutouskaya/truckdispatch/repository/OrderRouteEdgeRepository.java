@@ -8,7 +8,6 @@ import java.util.List;
 
 public interface OrderRouteEdgeRepository extends JpaRepository<OrderRouteEdge, Long> {
 
-    // Trasa zlecenia w kolejności jazdy; krawędź z węzłami jednym zapytaniem (współrzędne, geometria)
     @EntityGraph(attributePaths = {"edge", "edge.fromNode", "edge.toNode"})
     List<OrderRouteEdge> findByOrderIdOrderBySeq(Long orderId);
 }

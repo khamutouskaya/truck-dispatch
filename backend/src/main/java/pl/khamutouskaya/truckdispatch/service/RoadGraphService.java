@@ -19,9 +19,6 @@ import java.util.List;
 import java.util.Set;
 import java.util.stream.Collectors;
 
-/**
- * Spring-owa obudowa RoadGraph: ładuje graf z bazy do pamięci i udostępnia go algorytmom
- */
 @Slf4j
 @Service
 @RequiredArgsConstructor
@@ -31,12 +28,8 @@ public class RoadGraphService {
     private final RoadNodeRepository roadNodeRepository;
     private final RoadEdgeRepository roadEdgeRepository;
 
-    // volatile: po reload() inne wątki (żądania HTTP) od razu widzą nowy graf.
-    // Sam RoadGraph jest niezmienny, więc podmiana jednej referencji jest bezpieczna.
     private volatile RoadGraph graph;
 
-    // Wywoływane raz po starcie aplikacji (przez proxy Springa, więc działa @Transactional).
-    // Wyjątek tutaj zatrzymuje start aplikacji: lepiej nie wystartować niż szukać tras w niespójnym grafie.
     @EventListener(ApplicationReadyEvent.class)
     public void reload() {
         List<GraphNode> nodes = roadNodeRepository.findAll().stream()
@@ -63,8 +56,6 @@ public class RoadGraphService {
         return current;
     }
 
-    // Węzły spoza największej silnie spójnej składowej. Punkt odniesienia nie może być „pierwszy z brzegu”:
-    // kolejność graph.nodes() jest dowolna, a gdyby trafił się węzeł odizolowany, za problem uznalibyśmy resztę grafu.
     private static String problemNodeNames(RoadGraph graph) {
         Set<Long> ok = Set.of();
         for (GraphNode node : graph.nodes()) {

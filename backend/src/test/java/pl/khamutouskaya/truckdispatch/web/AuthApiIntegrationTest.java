@@ -22,9 +22,6 @@ import static org.springframework.test.web.servlet.request.MockMvcRequestBuilder
 import static org.springframework.test.web.servlet.result.MockMvcResultMatchers.jsonPath;
 import static org.springframework.test.web.servlet.result.MockMvcResultMatchers.status;
 
-/**
- * POST /api/auth/login na prawdziwej bazie: konta demonstracyjne z V9 (hasło haslo123 dla wszystkich).
- */
 @SpringBootTest
 @AutoConfigureMockMvc
 class AuthApiIntegrationTest {
@@ -41,7 +38,6 @@ class AuthApiIntegrationTest {
     private record LoginBody(String username, String password) {
     }
 
-    // Każde konto z V9 loguje się hasłem haslo123 — przy okazji: skróty $2y$ z htpasswd pasują do BCryptPasswordEncoder
     @ParameterizedTest
     @CsvSource(nullValues = "null", value = {
             "dyspozytor,         DISPATCHER, null",
@@ -64,7 +60,6 @@ class AuthApiIntegrationTest {
             assertThat(response.get("driverId").asLong()).isEqualTo(driverId);
         }
 
-        // Token przechodzi weryfikację podpisu i ma właściwą zawartość
         Jwt jwt = jwtDecoder.decode(response.get("accessToken").asString());
         assertThat(jwt.getSubject()).isEqualTo(username);
         assertThat(jwt.getClaimAsString("iss")).isEqualTo("truckdispatch");
@@ -74,7 +69,6 @@ class AuthApiIntegrationTest {
         } else {
             assertThat(((Number) jwt.getClaim("driverId")).longValue()).isEqualTo(driverId);
         }
-        // Ważny 8 h od wydania; expiresAt w odpowiedzi = exp w tokenie
         assertThat(Duration.between(jwt.getIssuedAt(), jwt.getExpiresAt())).isEqualTo(Duration.ofHours(8));
         assertThat(jwt.getIssuedAt()).isAfterOrEqualTo(before.minusSeconds(1));
         assertThat(Instant.parse(response.get("expiresAt").asString())).isEqualTo(jwt.getExpiresAt());
@@ -86,7 +80,6 @@ class AuthApiIntegrationTest {
                 .andExpect(status().isUnauthorized())
                 .andExpect(jsonPath("$.title").value("Authentication failed"))
                 .andExpect(jsonPath("$.detail").value("Invalid username or password"));
-        // Ta sama odpowiedź dla nieistniejącego konta — nie da się sprawdzić, czy login istnieje
         login("nie.istnieje", "haslo123")
                 .andExpect(status().isUnauthorized())
                 .andExpect(jsonPath("$.detail").value("Invalid username or password"));

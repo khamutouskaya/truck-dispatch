@@ -17,9 +17,6 @@ import lombok.Setter;
 
 import java.time.LocalDateTime;
 
-/**
- * Zlecenie transportowe (Order to słowo zastrzeżone w SQL, dlatego TransportOrder)
- */
 @Entity
 @Table(name = "transport_order")
 @Getter
@@ -55,7 +52,6 @@ public class TransportOrder {
     @Column(name = "delivery_deadline", nullable = false)
     private LocalDateTime deliveryDeadline;
 
-    // Jeśli nie podano — przyjmowany jest default_handling_min z RoadNode
     @Column(name = "estimated_loading_min")
     private Integer estimatedLoadingMin;
 
@@ -66,7 +62,6 @@ public class TransportOrder {
     @Column(name = "status", nullable = false, length = 20)
     private OrderStatus status = OrderStatus.NEW;
 
-    // Dopóki zlecenie ma status NEW — nie ma kierowcy
     @ManyToOne(fetch = FetchType.LAZY)
     @JoinColumn(name = "assigned_driver_id")
     private Driver assignedDriver;
@@ -74,13 +69,25 @@ public class TransportOrder {
     @Column(name = "created_at", nullable = false, updatable = false)
     private LocalDateTime createdAt = LocalDateTime.now();
 
-    // Czas załadunku [min]: podany w zleceniu albo domyślny dla miejsca załadunku.
-    // JPA mapuje pola (@Id na polu), więc te metody nie są kolumnami.
+    @Column(name = "started_at")
+    private LocalDateTime startedAt;
+
+    @Column(name = "finished_at")
+    private LocalDateTime finishedAt;
+
+    @Column(name = "actual_distance_km")
+    private Double actualDistanceKm;
+
+    @Column(name = "break_count")
+    private Integer breakCount;
+
+    @Column(name = "rest_count")
+    private Integer restCount;
+
     public int getLoadingMin() {
         return estimatedLoadingMin != null ? estimatedLoadingMin : loadingNode.getDefaultHandlingMin();
     }
 
-    // Czas rozładunku [min]: podany w zleceniu albo domyślny dla miejsca rozładunku
     public int getUnloadingMin() {
         return estimatedUnloadingMin != null ? estimatedUnloadingMin : unloadingNode.getDefaultHandlingMin();
     }

@@ -12,19 +12,10 @@ import java.util.Queue;
 import java.util.Set;
 import java.util.function.Function;
 
-/**
- * Graf dróg w pamięci w postaci listy sąsiedztwa: dla każdego węzła lista krawędzi wychodzących.
- * <p>
- * Graf jest rzadki (węzeł ma zwykle 1–6 sąsiadów), dlatego lista sąsiedztwa zajmuje O(V + E) pamięci,
- * a macierz sąsiedztwa zajmowałaby O(V²), w większości zera.
- * <p>
- * Obiekt jest niezmienny: po zmianie danych w bazie (np. delayFactor) tworzy się nowy graf.
- */
 public final class RoadGraph {
 
     private final Map<Long, GraphNode> nodes;
     private final Map<Long, List<GraphEdge>> outgoing;
-    // Krawędzie wchodzące — potrzebne do sprawdzenia silnej spójności (BFS po odwróconym grafie)
     private final Map<Long, List<GraphEdge>> incoming;
     private final int edgeCount;
 
@@ -72,9 +63,8 @@ public final class RoadGraph {
         return nodes.values();
     }
 
-    // Krawędzie wychodzące z węzła (pusta lista, jeśli z węzła nie wychodzi żadna droga)
     public List<GraphEdge> outgoingEdges(long nodeId) {
-        node(nodeId); // sprawdza, czy węzeł istnieje
+        node(nodeId);
         return outgoing.get(nodeId);
     }
 
@@ -86,22 +76,14 @@ public final class RoadGraph {
         return edgeCount;
     }
 
-    // Węzły, do których da się dojechać z węzła start (BFS po krawędziach wychodzących)
     public Set<Long> reachableFrom(long startId) {
         return bfs(startId, outgoing, GraphEdge::toId);
     }
 
-    // Węzły, z których da się dojechać do węzła target (BFS po krawędziach odwróconych)
     public Set<Long> canReach(long targetId) {
         return bfs(targetId, incoming, GraphEdge::fromId);
     }
 
-    /**
-     * Graf skierowany jest silnie spójny, jeśli z każdego węzła da się dojechać do każdego innego.
-     * Wystarczą dwa przejścia BFS z dowolnego węzła s: jeśli s osiąga wszystkie węzły
-     * i wszystkie węzły osiągają s, to każde u dojedzie do każdego v przez s (u → s → v).
-     * Złożoność O(V + E).
-     */
     public boolean isStronglyConnected() {
         if (nodes.isEmpty()) {
             return true;
@@ -111,7 +93,6 @@ public final class RoadGraph {
                 && canReach(start).size() == nodes.size();
     }
 
-    // Przeszukiwanie wszerz (kolejka FIFO); next wskazuje, w którą stronę idziemy po krawędzi
     private Set<Long> bfs(long startId, Map<Long, List<GraphEdge>> adjacency, Function<GraphEdge, Long> next) {
         node(startId);
         Set<Long> visited = new HashSet<>();

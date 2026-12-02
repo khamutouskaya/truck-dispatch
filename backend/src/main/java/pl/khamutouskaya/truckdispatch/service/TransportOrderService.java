@@ -44,12 +44,10 @@ public class TransportOrderService {
     private final AssignmentService assignmentService;
     private final DriverLocationRepository driverLocationRepository;
 
-    // status == null → wszystkie zlecenia
     public List<TransportOrderResponse> findAll(OrderStatus status) {
         List<TransportOrder> orders = status == null
                 ? transportOrderRepository.findAll(BY_LOADING_DEADLINE)
                 : transportOrderRepository.findByStatus(status, BY_LOADING_DEADLINE);
-        // Jedno zapytanie o pojazdy dla całej listy zamiast osobnego dla każdego zlecenia
         Map<Long, String> registrationByDriverId = vehicleRepository.findAll().stream()
                 .filter(vehicle -> vehicle.getDriver() != null)
                 .collect(Collectors.toMap(vehicle -> vehicle.getDriver().getId(), Vehicle::getRegistrationNumber));
@@ -62,8 +60,6 @@ public class TransportOrderService {
         return toResponse(getOrder(id));
     }
 
-    // Nowe zlecenie powstaje jako NEW i od razu uruchamiany jest algorytm przydziału — w tej samej transakcji.
-    // Wynik widać w odpowiedzi: ASSIGNED z kierowcą albo NEW (nikt nie przeszedł filtrów, powody — GET .../assignment)
     @Transactional
     public TransportOrderResponse create(TransportOrderRequest request) {
         TransportOrder order = new TransportOrder();
@@ -85,7 +81,6 @@ public class TransportOrderService {
         return toResponse(order);
     }
 
-    // Zlecenia nie są usuwane fizycznie: anulowanie zachowuje historię
     @Transactional
     public TransportOrderResponse cancel(Long id) {
         TransportOrder order = getOrder(id);
@@ -99,11 +94,6 @@ public class TransportOrderService {
         return toResponse(order);
     }
 
-    /**
-     * Przydział ustawił kierowcę na ON_ROUTE — po anulowaniu wraca do AVAILABLE i może dostać kolejne zlecenie.
-     * Kierowca zostaje w zleceniu (historia: komu je przydzielono). Status zmieniamy tylko, gdy kierowca nie ma
-     * innego aktywnego zlecenia i wciąż jest ON_ROUTE (RESTING / OFF_DUTY ustawione ręcznie zostają).
-     */
     private void releaseDriver(Driver driver, Long cancelledOrderId) {
         if (driver == null || driver.getStatus() != DriverStatus.ON_ROUTE) {
             return;
@@ -115,7 +105,6 @@ public class TransportOrderService {
         }
     }
 
-    // Ślad GPS zlecenia w kolejności czasu (mapa: faktycznie przejechana trasa)
     public OrderTrackResponse findTrack(Long id) {
         TransportOrder order = getOrder(id);
         List<OrderTrackResponse.TrackPoint> points = driverLocationRepository.findByOrderIdOrderByRecordedAtAscIdAsc(id)
@@ -131,7 +120,6 @@ public class TransportOrderService {
                 .orElseThrow(() -> new NotFoundException("Order", id));
     }
 
-    // Zlecenie nie przechowuje pojazdu: pokazujemy obecny pojazd przydzielonego kierowcy
     private TransportOrderResponse toResponse(TransportOrder order) {
         Driver driver = order.getAssignedDriver();
         String registration = driver == null
@@ -177,8 +165,6 @@ public class TransportOrderService {
             throw new ConflictException(ErrorCode.DELIVERY_NOT_AFTER_LOADING,
                     "Delivery deadline must be after loading deadline");
         }
-        // Na razie sprawdzamy tylko, czy taki pojazd w ogóle jest we flocie;
-        // czy jest wolny i czy zdąży — decyduje algorytm przydzielania
         boolean vehicleExists = vehicleRepository.existsByTypeAndCapacityKgGreaterThanEqualAndVolumeM3GreaterThanEqual(
                 request.requiredVehicleType(), request.cargoWeightKg(), request.cargoVolumeM3());
         if (!vehicleExists) {

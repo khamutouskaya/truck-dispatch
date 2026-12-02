@@ -28,10 +28,6 @@ import static org.springframework.test.web.servlet.request.MockMvcRequestBuilder
 import static org.springframework.test.web.servlet.result.MockMvcResultMatchers.jsonPath;
 import static org.springframework.test.web.servlet.result.MockMvcResultMatchers.status;
 
-/**
- * Reguły dostępu według ról — na prawdziwych tokenach z logowania (sprawdza też zamianę claim "role" → ROLE_…).
- * @Transactional: żądania, które przejdą (dyspozytor), nie zostawią śladu w bazie.
- */
 @SpringBootTest
 @AutoConfigureMockMvc
 @Transactional
@@ -62,7 +58,6 @@ class RoleAccessIntegrationTest {
         return "Bearer " + token;
     }
 
-    // Kierowca: odczyt mapy dozwolony
     @ParameterizedTest
     @CsvSource({
             "/api/nodes",
@@ -73,7 +68,6 @@ class RoleAccessIntegrationTest {
                 .andExpect(status().isOk());
     }
 
-    // Kierowca: wszystko, co należy do dyspozytora — 403 (także dane o sobie przez /api/drivers/1)
     @ParameterizedTest
     @CsvSource({
             "GET,    /api/drivers",
@@ -102,14 +96,12 @@ class RoleAccessIntegrationTest {
                 .andExpect(status().isOk());
         mockMvc.perform(get("/api/nodes").header(HttpHeaders.AUTHORIZATION, bearer(dispatcherToken)))
                 .andExpect(status().isOk());
-        // /api/me/** — „moje dane kierowcy”; dyspozytor nie jest kierowcą
         mockMvc.perform(get("/api/me").header(HttpHeaders.AUTHORIZATION, bearer(dispatcherToken)))
                 .andExpect(status().isForbidden());
     }
 
     @Test
     void validTokenWithoutRoleIsForbiddenEverywhere() throws Exception {
-        // Podpis poprawny, ale brak claim "role" → brak uprawnień → domyślnie zabronione
         JwtClaimsSet claims = JwtClaimsSet.builder().issuer("truckdispatch").subject("ktos")
                 .issuedAt(Instant.now()).expiresAt(Instant.now().plus(Duration.ofHours(1))).build();
         String noRole = jwtEncoder.encode(JwtEncoderParameters.from(JwsHeader.with(MacAlgorithm.HS256).build(), claims))

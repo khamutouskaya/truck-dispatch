@@ -19,9 +19,6 @@ import static org.assertj.core.api.Assertions.within;
 import static org.springframework.test.web.servlet.request.MockMvcRequestBuilders.get;
 import static org.springframework.test.web.servlet.result.MockMvcResultMatchers.status;
 
-/**
- * GET /api/edges: cała sieć dróg z geometrią dla mapy (V4–V5: 54 drogi = 108 krawędzi).
- */
 @SpringBootTest
 @AutoConfigureMockMvc
 class RoadEdgeApiIntegrationTest {
@@ -46,13 +43,18 @@ class RoadEdgeApiIntegrationTest {
         assertThat(edges.size()).isEqualTo(108);
         long previousId = 0;
         for (JsonNode e : edges) {
-            assertThat(e.get("id").asLong()).isGreaterThan(previousId); // posortowane po id
+            assertThat(e.get("id").asLong()).isGreaterThan(previousId);
             previousId = e.get("id").asLong();
             assertThat(e.get("roadType").asString()).isNotBlank();
             assertThat(e.get("delayFactor").asDouble()).isEqualTo(1.0);
             assertThat(e.get("distanceKm").asDouble()).isPositive();
+            assertThat(e.get("surfaceQuality").asString()).isIn("GOOD", "AVERAGE", "POOR");
+            assertThat(e.get("terrain").asString()).isIn("FLAT", "HILLY", "MOUNTAIN");
+            assertThat(e.has("maxWeightT")).isTrue();
+            assertThat(e.has("maxHeightM")).isTrue();
+            assertThat(e.get("baseTimeEmptyMin").asDouble()).isPositive();
+            assertThat(e.get("baseTimeLoadedMin").asDouble()).isGreaterThanOrEqualTo(e.get("baseTimeEmptyMin").asDouble());
 
-            // [lat, lon]: linia zaczyna się przy węźle from i kończy przy węźle to (gdyby było [lon, lat] — ~30° obok)
             JsonNode line = e.get("geometryLatLon");
             assertThat(line.size()).isGreaterThanOrEqualTo(2);
             RoadNode from = nodes.get(e.get("fromNodeId").asLong());

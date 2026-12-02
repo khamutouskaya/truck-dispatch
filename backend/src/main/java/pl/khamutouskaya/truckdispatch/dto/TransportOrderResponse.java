@@ -26,12 +26,6 @@ public record TransportOrderResponse(
         String assignedVehicleRegistration,
         LocalDateTime createdAt
 ) {
-    /**
-     * Wywoływać wewnątrz transakcji: punkty i kierowca to relacje LAZY.
-     *
-     * @param assignedVehicleRegistration numer pojazdu przydzielonego kierowcy albo null (brak kierowcy lub pojazdu);
-     *                                    zlecenie nie przechowuje pojazdu, więc podaje go serwis
-     */
     public static TransportOrderResponse from(TransportOrder order, String assignedVehicleRegistration) {
         Driver driver = order.getAssignedDriver();
         return new TransportOrderResponse(

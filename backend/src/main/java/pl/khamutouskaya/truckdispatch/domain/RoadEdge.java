@@ -17,9 +17,6 @@ import lombok.Setter;
 import org.hibernate.annotations.JdbcTypeCode;
 import org.hibernate.type.SqlTypes;
 
-/**
- * Krawędź grafu dróg: odcinek w jednym kierunku (jedna droga = dwie krawędzie)
- */
 @Entity
 @Table(name = "road_edge")
 @Getter
@@ -54,7 +51,6 @@ public class RoadEdge {
     @Column(name = "terrain", nullable = false, length = 20)
     private Terrain terrain = Terrain.FLAT;
 
-    // null = brak ograniczenia
     @Column(name = "max_weight_t")
     private Double maxWeightT;
 
@@ -64,7 +60,6 @@ public class RoadEdge {
     @Column(name = "delay_factor", nullable = false)
     private double delayFactor = 1.0;
 
-    // Tekst JSON: [[lon, lat], ...] (kolejność GeoJSON); API zwraca [lat, lon]
     @JdbcTypeCode(SqlTypes.JSON)
     @Column(name = "geometry", columnDefinition = "jsonb")
     private String geometry;

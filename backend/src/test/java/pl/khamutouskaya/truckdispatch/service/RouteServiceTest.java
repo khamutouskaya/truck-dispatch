@@ -21,7 +21,6 @@ import static org.assertj.core.api.Assertions.assertThat;
 import static org.assertj.core.api.Assertions.within;
 import static org.mockito.Mockito.when;
 
-// RoadGraphService zastąpiony mockiem: mały graf z ręcznie policzoną odpowiedzią
 @ExtendWith(MockitoExtension.class)
 class RouteServiceTest {
 
@@ -36,8 +35,6 @@ class RouteServiceTest {
 
     @BeforeEach
     void setUp() {
-        // A i B blisko siebie (11,12 km), T daleko na północ.
-        // A→T: 60 km drogi lokalnej (45 km/h) → 80 min; B→T: 50 km autostrady (80 km/h) → 37,5 min
         RoadGraph graph = new RoadGraph(
                 List.of(new GraphNode(A, "A", 52.0, 20.0),
                         new GraphNode(B, "B", 52.1, 20.0),
@@ -53,14 +50,13 @@ class RouteServiceTest {
 
     @Test
     void driverStandingInADrivesToBBecauseMotorwayFromBIsFaster() {
-        // Kierowca stoi w A: przez A = 0 + 80 = 80 min; przez B = 17,346 (pierwsza mila 11,12 km × 1,56) + 37,5 = 54,846 min
         Route route = routeService.routeFromPosition(52.0, 20.0, T, TRUCK).orElseThrow();
 
         assertThat(route.startNodeId()).isEqualTo(B);
         assertThat(route.startOffsetMin()).isCloseTo(17.346, within(1e-3));
         assertThat(route.totalTimeMin()).isCloseTo(54.846, within(1e-3));
         assertThat(route.edges()).extracting(GraphEdge::id).containsExactly(11L);
-        assertThat(route.distanceKm()).isEqualTo(50.0); // po grafie, bez pierwszej mili
+        assertThat(route.distanceKm()).isEqualTo(50.0);
     }
 
     @Test
@@ -73,7 +69,6 @@ class RouteServiceTest {
 
     @Test
     void returnsEmptyWhenTargetIsUnreachable() {
-        // Z T nie wychodzi żadna krawędź
         assertThat(routeService.routeBetweenNodes(T, A, TRUCK)).isEmpty();
     }
 }

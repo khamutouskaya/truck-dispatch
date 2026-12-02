@@ -13,9 +13,6 @@ import static org.springframework.test.web.servlet.result.MockMvcResultMatchers.
 import static org.springframework.test.web.servlet.result.MockMvcResultMatchers.jsonPath;
 import static org.springframework.test.web.servlet.result.MockMvcResultMatchers.status;
 
-/**
- * CORS dla Reacta (http://localhost:5173) i przycisk „Authorize” w Swaggerze.
- */
 @SpringBootTest
 @AutoConfigureMockMvc
 class CorsAndOpenApiIntegrationTest {
@@ -26,7 +23,6 @@ class CorsAndOpenApiIntegrationTest {
 
     @Test
     void preflightFromReactIsAllowedWithoutToken() throws Exception {
-        // Przeglądarka przed POST z nagłówkiem Authorization pyta OPTIONS — bez tokenu
         mockMvc.perform(options("/api/orders")
                         .header(HttpHeaders.ORIGIN, REACT)
                         .header(HttpHeaders.ACCESS_CONTROL_REQUEST_METHOD, "POST")
@@ -48,7 +44,6 @@ class CorsAndOpenApiIntegrationTest {
 
     @Test
     void reactResponseCarriesCorsHeaderEvenOn401() throws Exception {
-        // Bez nagłówka CORS przeglądarka ukryłaby przed Reactem nawet kod 401 (nie wiedziałby, że trzeba się zalogować)
         mockMvc.perform(get("/api/orders").header(HttpHeaders.ORIGIN, REACT))
                 .andExpect(status().isUnauthorized())
                 .andExpect(header().string(HttpHeaders.ACCESS_CONTROL_ALLOW_ORIGIN, REACT));
@@ -62,7 +57,6 @@ class CorsAndOpenApiIntegrationTest {
                 .andExpect(jsonPath("$.components.securitySchemes.bearerAuth.scheme").value("bearer"))
                 .andExpect(jsonPath("$.components.securitySchemes.bearerAuth.bearerFormat").value("JWT"))
                 .andExpect(jsonPath("$.security[0].bearerAuth").isArray())
-                // Puste wymaganie = endpoint bez kłódki w Swaggerze
                 .andExpect(jsonPath("$.paths['/api/auth/login'].post.security").isEmpty())
                 .andExpect(jsonPath("$.paths['/api/ping'].get.security").isEmpty())
                 .andExpect(jsonPath("$.paths['/api/orders'].get.security").doesNotExist());

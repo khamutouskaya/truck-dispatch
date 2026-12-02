@@ -16,10 +16,6 @@ import java.time.LocalDateTime;
 import static org.assertj.core.api.Assertions.assertThat;
 import static org.assertj.core.api.Assertions.within;
 
-/**
- * Przykład policzony ręcznie: zlecenie Łódź → Kraków, 18 t, plandeka (TILT),
- * termin załadunku 12:00, termin dostawy 20:00, start 08:00.
- */
 class CandidateFilterTest {
 
     private static final LocalDateTime EIGHT = LocalDateTime.of(2026, 11, 11, 8, 0);
@@ -60,19 +56,15 @@ class CandidateFilterTest {
 
     private static final Vehicle TILT_24T = vehicle(VehicleType.TILT, 24_000, 90);
 
-    // --- Szybki odsiew ---
-
     @Test
     void driverAFromWarsawPassesQuickCheck() {
         assertThat(CandidateFilter.quickCheck(driverAt(WARSZAWA_LAT, WARSZAWA_LON), TILT_24T, order())).isEmpty();
-        // Warszawa — Łódź w linii prostej ≈ 119 km
         assertThat(CandidateFilter.straightDistanceToLoadingKm(driverAt(WARSZAWA_LAT, WARSZAWA_LON), order()))
                 .isCloseTo(119, within(1.0));
     }
 
     @Test
     void driverCStandingInLodzIsRejectedForRefrigerator() {
-        // Stoi dokładnie w miejscu załadunku, ale ma chłodnię zamiast plandeki
         Vehicle refrigerator = vehicle(VehicleType.REFRIGERATOR, 24_000, 90);
 
         assertThat(CandidateFilter.quickCheck(driverAt(LODZ_LAT, LODZ_LON), refrigerator, order()))
@@ -87,13 +79,11 @@ class CandidateFilterTest {
                 .contains(RejectionReason.CAPACITY);
         assertThat(CandidateFilter.quickCheck(driver, vehicle(VehicleType.TILT, 24_000, 40), order()))
                 .contains(RejectionReason.CAPACITY);
-        // Dokładnie tyle, ile ładunku — mieści się
         assertThat(CandidateFilter.quickCheck(driver, vehicle(VehicleType.TILT, 18_000, 60), order())).isEmpty();
     }
 
     @Test
     void driverFurtherThan800KmIsRejected() {
-        // Okolice Sankt Petersburga, ≈ 1200 km od Łodzi
         assertThat(CandidateFilter.quickCheck(driverAt(59.9, 30.3), TILT_24T, order()))
                 .contains(RejectionReason.TOO_FAR);
     }
@@ -116,15 +106,12 @@ class CandidateFilterTest {
                 .containsExactly(RejectionReason.TYPE, RejectionReason.CAPACITY, RejectionReason.TOO_FAR);
     }
 
-    // --- Filtr twardy po symulacji ---
-
     private static WorkTimeSimulation simulate(DriverWorkState state, double emptyDrivingMin) {
         return WorkTimeSimulator.simulate(EIGHT, state, new TripPlan(emptyDrivingMin, 60, 224, 60));
     }
 
     @Test
     void driverAMeetsBothDeadlines() {
-        // Na załadunku 09:41 ≤ 12:00, koniec 16:10 ≤ 20:00
         WorkTimeSimulation a = simulate(new DriverWorkState(120, 1800, 120), 101);
 
         assertThat(CandidateFilter.deadlineCheck(a, order())).isEmpty();
@@ -132,17 +119,15 @@ class CandidateFilterTest {
 
     @Test
     void driverBIsLateForLoadingBecauseOfDailyRest() {
-        // Najbliższy kierowca: 38 min jazdy, ale po 20 min odpoczynek 11 h → 19:38 > 12:00
         WorkTimeSimulation b = simulate(new DriverWorkState(520, 2400, 60), 38);
 
-        // Koniec rozładunku 01:22 następnego dnia > 20:00 — oba terminy przekroczone
         assertThat(CandidateFilter.deadlineCheck(b, order()))
                 .containsExactly(RejectionReason.LATE_LOADING, RejectionReason.LATE_DELIVERY);
     }
 
     @Test
     void lateDeliveryIsRejectedButExactlyOnTimeIsAccepted() {
-        WorkTimeSimulation a = simulate(new DriverWorkState(120, 1800, 120), 101); // koniec 16:10
+        WorkTimeSimulation a = simulate(new DriverWorkState(120, 1800, 120), 101);
         TransportOrder order = order();
 
         order.setDeliveryDeadline(EIGHT.withHour(16));
@@ -154,7 +139,6 @@ class CandidateFilterTest {
 
     @Test
     void exceedingWeeklyLimitIsRejectedEvenWhenOnTime() {
-        // Tydzień 54 h: 101 + 224 min jazdy → 59 h 25 min > 56 h, choć terminy są dotrzymane
         WorkTimeSimulation sim = simulate(new DriverWorkState(0, 54 * 60, 0), 101);
 
         assertThat(CandidateFilter.deadlineCheck(sim, order())).contains(RejectionReason.WEEKLY_LIMIT);

@@ -15,9 +15,6 @@ import lombok.Getter;
 import lombok.NoArgsConstructor;
 import lombok.Setter;
 
-/**
- * Jedna krawędź zaplanowanej trasy zlecenia (zapis w chwili przydziału).
- */
 @Entity
 @Table(name = "order_route_edge")
 @Getter
@@ -33,7 +30,6 @@ public class OrderRouteEdge {
     @JoinColumn(name = "order_id", nullable = false)
     private TransportOrder order;
 
-    // Kolejność w całej trasie (EMPTY, potem LOADED), od 0
     @Column(name = "seq", nullable = false)
     private int seq;
 
@@ -45,11 +41,18 @@ public class OrderRouteEdge {
     @JoinColumn(name = "edge_id", nullable = false)
     private RoadEdge edge;
 
-    // Prognoza z delayFactor z chwili przydziału [min]
     @Column(name = "planned_time_min", nullable = false)
     private double plannedTimeMin;
 
-    // Prognoza bez delayFactor [min] — do samouczenia
     @Column(name = "base_time_min", nullable = false)
     private double baseTimeMin;
+
+    @Column(name = "actual_time_min")
+    private Double actualTimeMin;
+
+    @Column(name = "delay_factor_before")
+    private Double delayFactorBefore;
+
+    @Column(name = "delay_factor_after")
+    private Double delayFactorAfter;
 }

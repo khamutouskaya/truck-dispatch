@@ -12,10 +12,6 @@ import java.util.LinkedHashMap;
 import java.util.List;
 import java.util.Map;
 
-/**
- * Zaplanowana trasa zlecenia z bazy (order_route_edge) w postaci dla algorytmów: krawędzie z geometrią.
- * Wspólne dla symulatora (po czym jechać) i samouczenia (na co rzutować ślad GPS).
- */
 @Component
 @RequiredArgsConstructor
 class PlannedRouteLoader {
@@ -23,9 +19,6 @@ class PlannedRouteLoader {
     private final OrderRouteEdgeRepository orderRouteEdgeRepository;
     private final EdgeGeometryReader edgeGeometryReader;
 
-    /**
-     * @param bySeq   encje trasy po seq — do zapisu wyników samouczenia
-     */
     record PlannedRoute(List<PlannedEdge> empty, List<PlannedEdge> loaded, Map<Integer, OrderRouteEdge> bySeq) {
 
         List<PlannedEdge> all() {

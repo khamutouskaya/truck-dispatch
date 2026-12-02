@@ -7,6 +7,5 @@ import java.util.Optional;
 
 public interface AssignmentWeightsRepository extends JpaRepository<AssignmentWeights, Long> {
 
-    // Obowiązujące wagi = ostatnio zapisane (id rośnie z każdym zapisem)
     Optional<AssignmentWeights> findFirstByOrderByIdDesc();
 }

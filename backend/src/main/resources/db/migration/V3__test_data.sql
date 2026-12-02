@@ -1,7 +1,3 @@
--- Демонстрационные данные. id не указываем: колонки GENERATED ALWAYS AS IDENTITY,
--- связи ставим подзапросами по уникальным полям (name, registration_number, имя водителя).
-
--- 15 городов Польши
 INSERT INTO road_node (name, lat, lon, default_handling_min)
 VALUES ('Warszawa',    52.2297, 21.0122, 90),
        ('Kraków',      50.0647, 19.9450, 75),
@@ -19,7 +15,6 @@ VALUES ('Warszawa',    52.2297, 21.0122, 90),
        ('Częstochowa', 50.8118, 19.1203, 30),
        ('Kielce',      50.8661, 20.6286, 30);
 
--- 12 водителей. Лимиты ЕС 561/2006: 540 мин/день, 3360 мин/неделю, 270 мин без перерыва.
 INSERT INTO driver (first_name, last_name, phone, status, current_lat, current_lon,
                     location_updated_at, location_source,
                     driving_time_today_min, driving_time_week_min, continuous_driving_min)
@@ -31,15 +26,11 @@ VALUES ('Jan',       'Kowalski',     '+48 501 234 567', 'AVAILABLE', 52.2297, 21
        ('Paweł',     'Kamiński',     '+48 506 789 012', 'AVAILABLE', 54.3520, 18.6466, now(), 'MANUAL', 300, 2900, 120),
        ('Marcin',    'Lewandowski',  '+48 507 890 123', 'AVAILABLE', 50.2649, 19.0238, now(), 'MANUAL',  90, 1500,  90),
        ('Michał',    'Zieliński',    '+48 508 901 234', 'AVAILABLE', 51.2465, 22.5684, now(), 'MANUAL', 180, 3100,  30),
-       -- в пути: точка на трассе между городами
        ('Grzegorz',  'Szymański',    '+48 509 012 345', 'ON_ROUTE',  52.0100, 20.2500, now(), 'MANUAL', 200, 2100, 150),
        ('Łukasz',    'Woźniak',      '+48 510 123 456', 'ON_ROUTE',  50.4500, 20.3000, now(), 'MANUAL', 330, 2700, 210),
-       -- отдыхает после почти полного дневного лимита
        ('Mariusz',   'Dąbrowski',    '+48 511 234 567', 'RESTING',   53.1235, 18.0084, now(), 'MANUAL', 520, 3000,   0),
-       -- не на смене: положение неизвестно
        ('Rafał',     'Kozłowski',    '+48 512 345 678', 'OFF_DUTY',  NULL,    NULL,    NULL,  NULL,       0,    0,   0);
 
--- 12 машин всех 5 типов, каждая привязана к одному водителю
 INSERT INTO vehicle (registration_number, type, capacity_kg, volume_m3, driver_id)
 VALUES ('WX 12345', 'TILT',         24000, 90, (SELECT id FROM driver WHERE first_name = 'Jan'       AND last_name = 'Kowalski')),
        ('KR 23456', 'REFRIGERATOR', 18000, 70, (SELECT id FROM driver WHERE first_name = 'Piotr'     AND last_name = 'Nowak')),
@@ -54,8 +45,6 @@ VALUES ('WX 12345', 'TILT',         24000, 90, (SELECT id FROM driver WHERE firs
        ('CB 13579', 'TANKER',       15000, 42, (SELECT id FROM driver WHERE first_name = 'Mariusz'   AND last_name = 'Dąbrowski')),
        ('BI 24680', 'CONTAINER',    20000, 86, (SELECT id FROM driver WHERE first_name = 'Rafał'     AND last_name = 'Kozłowski'));
 
--- 6 новых заказов. Для каждого есть хотя бы один свободный водитель с подходящей машиной.
--- Сроки считаются от момента применения миграции.
 INSERT INTO transport_order (loading_node_id, unloading_node_id, cargo_weight_kg, cargo_volume_m3,
                              required_vehicle_type, loading_deadline, delivery_deadline,
                              estimated_loading_min, estimated_unloading_min, status)

@@ -15,6 +15,8 @@ import lombok.Getter;
 import lombok.NoArgsConstructor;
 import lombok.Setter;
 
+import java.time.LocalDate;
+
 @Entity
 @Table(name = "vehicle")
 @Getter
@@ -39,16 +41,43 @@ public class Vehicle {
     @Column(name = "volume_m3", nullable = false)
     private double volumeM3;
 
-    // Do sprawdzania ograniczeń wysokości na krawędziach grafu
     @Column(name = "height_m", nullable = false)
     private double heightM;
 
-    // Masa własna; masa przy sprawdzaniu ograniczeń = masa własna + ładunek
     @Column(name = "empty_weight_kg", nullable = false)
     private int emptyWeightKg;
 
-    // Jeden kierowca — jeden pojazd; pojazd może nie mieć kierowcy
     @OneToOne(fetch = FetchType.LAZY)
     @JoinColumn(name = "driver_id", unique = true)
     private Driver driver;
+
+    @Column(name = "vin", length = 17)
+    private String vin;
+
+    @Column(name = "brand", length = 50)
+    private String brand;
+
+    @Column(name = "model", length = 50)
+    private String model;
+
+    @Column(name = "production_year")
+    private Integer productionYear;
+
+    @Column(name = "inspection_valid_until")
+    private LocalDate inspectionValidUntil;
+
+    @Column(name = "insurance_valid_until")
+    private LocalDate insuranceValidUntil;
+
+    @Column(name = "tachograph_valid_until")
+    private LocalDate tachographValidUntil;
+
+    @Column(name = "mileage_km")
+    private Integer mileageKm;
+
+    @Column(name = "next_service_date")
+    private LocalDate nextServiceDate;
+
+    @Column(name = "notes", length = 1000)
+    private String notes;
 }

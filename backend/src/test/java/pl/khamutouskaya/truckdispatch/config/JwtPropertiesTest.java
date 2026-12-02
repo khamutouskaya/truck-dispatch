@@ -7,7 +7,6 @@ import java.time.Duration;
 import static org.assertj.core.api.Assertions.assertThat;
 import static org.assertj.core.api.Assertions.assertThatThrownBy;
 
-// Zły klucz lub czas ważności zatrzymuje start aplikacji, zamiast dawać słabe tokeny
 class JwtPropertiesTest {
 
     private static final String KEY_32_BYTES = "0123456789abcdef0123456789abcdef";

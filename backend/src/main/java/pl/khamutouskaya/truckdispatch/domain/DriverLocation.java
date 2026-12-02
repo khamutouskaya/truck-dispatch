@@ -17,9 +17,6 @@ import lombok.Setter;
 
 import java.time.LocalDateTime;
 
-/**
- * Punkt historii położeń kierowcy.
- */
 @Entity
 @Table(name = "driver_location")
 @Getter
@@ -35,7 +32,6 @@ public class DriverLocation {
     @JoinColumn(name = "driver_id", nullable = false)
     private Driver driver;
 
-    // Zlecenie realizowane w chwili pomiaru; null — bez zlecenia
     @ManyToOne(fetch = FetchType.LAZY)
     @JoinColumn(name = "order_id")
     private TransportOrder order;

@@ -10,26 +10,13 @@ import pl.khamutouskaya.truckdispatch.domain.Vehicle;
 import java.util.ArrayList;
 import java.util.List;
 
-/**
- * Sprawdzenie kandydata. Każda metoda zwraca wszystkie niespełnione warunki swojego etapu (pusta lista = przechodzi):
- * <ol>
- *   <li>{@link #dataCheck} — brak pojazdu lub położenia; bez nich dalszych etapów nie da się policzyć;</li>
- *   <li>{@link #quickCheck} — nadwozie, ładowność, odległość w linii prostej;</li>
- *   <li>{@link #deadlineCheck} — po symulacji czasu pracy: terminy i limit tygodniowy.</li>
- * </ol>
- * Powód NO_ROUTE ustala serwis, gdy RouteFinder zwróci pustą trasę.
- */
 public final class CandidateFilter {
 
-    // Dalej niż 800 km w linii prostej: przy ~70 km/h to > 11 h jazdy, czyli co najmniej jeden odpoczynek 11 h
     public static final double MAX_STRAIGHT_DISTANCE_KM = 800;
 
     private CandidateFilter() {
     }
 
-    /**
-     * @param vehicle pojazd kierowcy albo null, jeśli kierowca go nie ma
-     */
     public static List<RejectionReason> dataCheck(Driver driver, Vehicle vehicle) {
         List<RejectionReason> reasons = new ArrayList<>();
         if (vehicle == null) {
@@ -41,9 +28,6 @@ public final class CandidateFilter {
         return reasons;
     }
 
-    /**
-     * Wywoływać dla kierowcy, który przeszedł {@link #dataCheck}.
-     */
     public static List<RejectionReason> quickCheck(Driver driver, Vehicle vehicle, TransportOrder order) {
         List<RejectionReason> reasons = new ArrayList<>();
         if (vehicle.getType() != order.getRequiredVehicleType()) {
@@ -58,9 +42,6 @@ public final class CandidateFilter {
         return reasons;
     }
 
-    /**
-     * Filtr twardy po symulacji. Termin spełniony także wtedy, gdy przyjazd jest dokładnie o czasie.
-     */
     public static List<RejectionReason> deadlineCheck(WorkTimeSimulation simulation, TransportOrder order) {
         List<RejectionReason> reasons = new ArrayList<>();
         if (simulation.arrivalAtLoading().isAfter(order.getLoadingDeadline())) {
@@ -75,7 +56,6 @@ public final class CandidateFilter {
         return reasons;
     }
 
-    // Odległość w linii prostej od kierowcy do miejsca załadunku [km]
     public static double straightDistanceToLoadingKm(Driver driver, TransportOrder order) {
         RoadNode loading = order.getLoadingNode();
         return GeoDistance.haversineKm(driver.getCurrentLat(), driver.getCurrentLon(), loading.getLat(), loading.getLon());

@@ -8,10 +8,6 @@ import pl.khamutouskaya.truckdispatch.algorithm.assignment.criterion.VehicleUtil
 
 import java.util.List;
 
-/**
- * Domyślny zestaw kryteriów K1–K5 z wagami eksperckimi (suma = 1).
- * Najwyższa waga dla K2 (czas do załadunku) — terminowość jest dla klienta najważniejsza.
- */
 public final class DefaultCriteria {
 
     public static final double K1_WEIGHT = 0.25;
@@ -27,7 +23,6 @@ public final class DefaultCriteria {
         return withWeights(K1_WEIGHT, K2_WEIGHT, K3_WEIGHT, K4_WEIGHT, K5_WEIGHT);
     }
 
-    // Te same kryteria z innymi wagami (np. z konfiguracji albo do analizy wrażliwości)
     public static List<WeightedCriterion> withWeights(double k1, double k2, double k3, double k4, double k5) {
         return List.of(
                 new WeightedCriterion(new DistanceToLoadingCriterion(), k1),

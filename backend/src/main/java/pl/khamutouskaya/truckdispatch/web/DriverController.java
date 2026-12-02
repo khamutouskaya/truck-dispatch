@@ -21,6 +21,8 @@ import pl.khamutouskaya.truckdispatch.dto.DriverLocationRequest;
 import pl.khamutouskaya.truckdispatch.dto.DriverRequest;
 import pl.khamutouskaya.truckdispatch.dto.DriverResponse;
 import pl.khamutouskaya.truckdispatch.dto.DriverStatusRequest;
+import pl.khamutouskaya.truckdispatch.dto.DriverVehicleRequest;
+import pl.khamutouskaya.truckdispatch.dto.DriverVehicleResponse;
 import pl.khamutouskaya.truckdispatch.service.DriverService;
 
 import java.util.List;
@@ -68,6 +70,12 @@ public class DriverController {
     @Operation(summary = "Change driver status")
     public DriverResponse updateStatus(@PathVariable Long id, @Valid @RequestBody DriverStatusRequest request) {
         return driverService.updateStatus(id, request);
+    }
+
+    @PutMapping("/{id}/vehicle")
+    @Operation(summary = "Assign a free vehicle to the driver or unlink it (vehicleId: null); not during an active order")
+    public DriverVehicleResponse assignVehicle(@PathVariable Long id, @RequestBody DriverVehicleRequest request) {
+        return driverService.assignVehicle(id, request);
     }
 
     @DeleteMapping("/{id}")

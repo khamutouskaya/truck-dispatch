@@ -14,10 +14,6 @@ import pl.khamutouskaya.truckdispatch.dto.AssignmentWeightsRequest;
 import pl.khamutouskaya.truckdispatch.dto.AssignmentWeightsResponse;
 import pl.khamutouskaya.truckdispatch.service.AssignmentWeightsService;
 
-/**
- * Wagi kryteriów algorytmu przydziału (tylko dyspozytor — reguła /api/** w SecurityConfig).
- * Nowe wagi działają od następnego przydziału; zapisane decyzje mają w JSON wagi, z którymi powstały.
- */
 @RestController
 @RequestMapping("/api/settings/weights")
 @RequiredArgsConstructor
@@ -38,7 +34,6 @@ public class AssignmentWeightsController {
         return assignmentWeightsService.update(request);
     }
 
-    // 200, nie 201: akcja na ustawieniach (jak PATCH .../cancel), nie nowy zasób dla klienta
     @PostMapping("/reset")
     @Operation(summary = "Restore default weights from application.yaml")
     public AssignmentWeightsResponse reset() {

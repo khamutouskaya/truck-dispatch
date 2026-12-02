@@ -4,11 +4,9 @@ import pl.khamutouskaya.truckdispatch.domain.Driver;
 import pl.khamutouskaya.truckdispatch.domain.DriverStatus;
 import pl.khamutouskaya.truckdispatch.domain.LocationSource;
 
+import java.time.LocalDate;
 import java.time.LocalDateTime;
 
-/**
- * currentLat, currentLon, locationUpdatedAt, locationSource mogą być null (np. OFF_DUTY)
- */
 public record DriverResponse(
         Long id,
         String firstName,
@@ -21,7 +19,25 @@ public record DriverResponse(
         LocationSource locationSource,
         int drivingTimeTodayMin,
         int drivingTimeWeekMin,
-        int continuousDrivingMin
+        int continuousDrivingMin,
+        LocalDate birthDate,
+        String pesel,
+        String idDocumentNumber,
+        String address,
+        String email,
+        String licenseNumber,
+        String licenseCategories,
+        LocalDate licenseValidUntil,
+        String driverCardNumber,
+        LocalDate driverCardValidUntil,
+        LocalDate medicalValidUntil,
+        LocalDate qualificationValidUntil,
+        boolean adr,
+        LocalDate adrValidUntil,
+        LocalDate hiredAt,
+        String emergencyContactName,
+        String emergencyContactPhone,
+        String notes
 ) {
     public static DriverResponse from(Driver driver) {
         return new DriverResponse(
@@ -36,7 +52,25 @@ public record DriverResponse(
                 driver.getLocationSource(),
                 driver.getDrivingTimeTodayMin(),
                 driver.getDrivingTimeWeekMin(),
-                driver.getContinuousDrivingMin()
+                driver.getContinuousDrivingMin(),
+                driver.getBirthDate(),
+                driver.getPesel(),
+                driver.getIdDocumentNumber(),
+                driver.getAddress(),
+                driver.getEmail(),
+                driver.getLicenseNumber(),
+                driver.getLicenseCategories(),
+                driver.getLicenseValidUntil(),
+                driver.getDriverCardNumber(),
+                driver.getDriverCardValidUntil(),
+                driver.getMedicalValidUntil(),
+                driver.getQualificationValidUntil(),
+                driver.isAdr(),
+                driver.getAdrValidUntil(),
+                driver.getHiredAt(),
+                driver.getEmergencyContactName(),
+                driver.getEmergencyContactPhone(),
+                driver.getNotes()
         );
     }
 }

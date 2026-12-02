@@ -21,10 +21,6 @@ import static org.springframework.test.web.servlet.request.MockMvcRequestBuilder
 import static org.springframework.test.web.servlet.result.MockMvcResultMatchers.jsonPath;
 import static org.springframework.test.web.servlet.result.MockMvcResultMatchers.status;
 
-/**
- * Pełna ścieżka HTTP na prawdziwej bazie: POST /api/orders z automatycznym przydziałem i nowe endpointy.
- * @Transactional — wszystko, co zapisze test (także przez HTTP w MockMvc), jest wycofywane.
- */
 @SpringBootTest
 @Transactional
 class AssignmentApiIntegrationTest {
@@ -34,7 +30,6 @@ class AssignmentApiIntegrationTest {
     @Autowired private JsonMapper jsonMapper;
     @Autowired private RoadNodeRepository roadNodeRepository;
 
-    // Wszystkie żądania w tym teście — jako dyspozytor (API wymaga tokenu)
     @BeforeEach
     void authenticateAsDispatcher() {
         mockMvc = TestAuth.mockMvcAs(context, TestAuth.dispatcher());
@@ -45,7 +40,6 @@ class AssignmentApiIntegrationTest {
                 .map(RoadNode::getId).findFirst().orElseThrow();
     }
 
-    // Tworzy zlecenie przez API i zwraca odpowiedź (TransportOrderResponse)
     private JsonNode createOrder(String from, String to, int loadingInMinutes) throws Exception {
         LocalDateTime now = LocalDateTime.now().withNano(0);
         String body = """
@@ -63,19 +57,15 @@ class AssignmentApiIntegrationTest {
     void createdOrderIsAssignedAutomaticallyAndDecisionIsReadable() throws Exception {
         JsonNode order = createOrder("Warszawa", "Gdańsk", 6 * 60);
 
-        // POST /api/orders: wynik algorytmu widać od razu w statusie
         assertThat(order.get("status").asString()).isEqualTo("ASSIGNED");
         assertThat(order.get("assignedDriverName").asString()).isEqualTo("Jan Kowalski");
-        // Pojazd kierowcy z danych testowych (V3) — do kolumny "Kierowca" na liście zleceń
         assertThat(order.get("assignedVehicleRegistration").asString()).isEqualTo("WX 12345");
         long id = order.get("id").asLong();
 
-        // Lista zleceń podaje ten sam numer (pojazdy wczytane jednym zapytaniem)
         mockMvc.perform(get("/api/orders"))
                 .andExpect(status().isOk())
                 .andExpect(jsonPath("$[?(@.id == %d)].assignedVehicleRegistration".formatted(id)).value("WX 12345"));
 
-        // Ekran „Szczegóły zlecenia”: ranking z powodami
         mockMvc.perform(get("/api/orders/{id}/assignment", id))
                 .andExpect(status().isOk())
                 .andExpect(jsonPath("$.assignedDriverId").value(1))
@@ -84,7 +74,6 @@ class AssignmentApiIntegrationTest {
                 .andExpect(jsonPath("$.ranking[0].values.distanceToLoadingKm.normalized").exists())
                 .andExpect(jsonPath("$.rejected[?(@.driverId == 6)].reason").value("LATE_LOADING"));
 
-        // Zlecenie już przydzielone — podgląd i ponowny przydział są zabronione
         mockMvc.perform(get("/api/orders/{id}/candidates", id)).andExpect(status().isConflict());
         mockMvc.perform(post("/api/orders/{id}/assign", id))
                 .andExpect(status().isConflict())
@@ -95,21 +84,18 @@ class AssignmentApiIntegrationTest {
 
     @Test
     void orderNobodyCanTakeStaysNewAndCanBeRetried() throws Exception {
-        // Załadunek w Krakowie za 30 min — żaden kierowca z plandeką nie zdąży
         JsonNode order = createOrder("Kraków", "Gdańsk", 30);
         long id = order.get("id").asLong();
 
         assertThat(order.get("status").asString()).isEqualTo("NEW");
         assertThat(order.get("assignedDriverId").isNull()).isTrue();
 
-        // Powody odrzucenia są zapisane
         mockMvc.perform(get("/api/orders/{id}/assignment", id))
                 .andExpect(status().isOk())
                 .andExpect(jsonPath("$.assignedDriverId").isEmpty())
                 .andExpect(jsonPath("$.ranking").isEmpty())
                 .andExpect(jsonPath("$.rejected[?(@.driverId == 1)].reason").value("LATE_LOADING"));
 
-        // Zlecenie NEW: można podejrzeć kandydatów i uruchomić algorytm ponownie (np. po zmianie danych)
         mockMvc.perform(get("/api/orders/{id}/candidates", id)).andExpect(status().isOk());
         mockMvc.perform(post("/api/orders/{id}/assign", id))
                 .andExpect(status().isOk())
@@ -125,7 +111,6 @@ class AssignmentApiIntegrationTest {
 
     @Test
     void orderFromTestDataWithoutDecisionGives404ForAssignment() throws Exception {
-        // Zlecenia z V3 powstały migracją, algorytm dla nich jeszcze nie działał
         mockMvc.perform(get("/api/orders/{id}/assignment", 1))
                 .andExpect(status().isNotFound())
                 .andExpect(jsonPath("$.detail").value("No assignment decision for order 1"));

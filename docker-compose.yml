@@ -10,5 +10,36 @@ services:
       - "5432:5432"
     volumes:
       - dbdata:/var/lib/postgresql/data
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U app -d truckdispatch"]
+      interval: 5s
+      timeout: 3s
+      retries: 10
+
+  backend:
+    profiles: ["app"]
+    build: ./backend
+    container_name: truckdispatch-backend
+    environment:
+      SPRING_DATASOURCE_URL: jdbc:postgresql://db:5432/truckdispatch
+      SPRING_DATASOURCE_USERNAME: app
+      SPRING_DATASOURCE_PASSWORD: app
+      CORS_ALLOWED_ORIGINS: http://localhost:3000
+      TZ: Europe/Warsaw
+    ports:
+      - "8080:8080"
+    depends_on:
+      db:
+        condition: service_healthy
+
+  frontend:
+    profiles: ["app"]
+    build: ./frontend
+    container_name: truckdispatch-frontend
+    ports:
+      - "3000:80"
+    depends_on:
+      - backend
+
 volumes:
   dbdata:

@@ -20,7 +20,6 @@ import static org.assertj.core.api.Assertions.assertThat;
 import static org.assertj.core.api.Assertions.assertThatThrownBy;
 import static org.mockito.Mockito.when;
 
-// Test jednostkowy: repozytoria zastąpione mockami, sprawdzamy mapowanie encji i kontrolę spójności
 @ExtendWith(MockitoExtension.class)
 class RoadGraphServiceTest {
 
@@ -62,7 +61,6 @@ class RoadGraphServiceTest {
 
     @Test
     void rejectsGraphThatIsNotStronglyConnected() {
-        // Kraków nie ma żadnych dróg
         when(roadNodeRepository.findAll()).thenReturn(List.of(warszawa, lodz, krakow));
         when(roadEdgeRepository.findAll()).thenReturn(List.of(edge(10L, warszawa, lodz), edge(11L, lodz, warszawa)));
 

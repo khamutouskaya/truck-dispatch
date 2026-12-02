@@ -16,9 +16,6 @@ import static org.springframework.test.web.servlet.request.MockMvcRequestBuilder
 import static org.springframework.test.web.servlet.result.MockMvcResultMatchers.jsonPath;
 import static org.springframework.test.web.servlet.result.MockMvcResultMatchers.status;
 
-/**
- * Strona „Wagi” przez HTTP na prawdziwej bazie. @Transactional — zapisane wagi są wycofywane po teście.
- */
 @SpringBootTest
 @Transactional
 class AssignmentWeightsApiIntegrationTest {
@@ -46,7 +43,6 @@ class AssignmentWeightsApiIntegrationTest {
                 .andExpect(status().isOk())
                 .andExpect(jsonPath("$.current.remainingDrivingToday").value(0.2));
 
-        // Algorytm bierze nowe wagi od następnego przydziału
         assertThat(assignmentWeightsService.currentCriteria().get(1).weight()).isEqualTo(0.5);
     }
 

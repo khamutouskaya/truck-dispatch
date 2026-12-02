@@ -8,7 +8,6 @@ class MinMaxNormalizerTest {
 
     @Test
     void lowerIsBetterGivesOneToMinimum() {
-        // K1 z przykładu: 135, 140, 200 km
         assertThat(MinMaxNormalizer.normalize(new double[]{135, 140, 200}, false))
                 .containsExactly(1.0, 60.0 / 65, 0.0);
     }

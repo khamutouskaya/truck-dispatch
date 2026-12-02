@@ -9,6 +9,7 @@ import pl.khamutouskaya.truckdispatch.algorithm.graph.GraphEdge;
 import pl.khamutouskaya.truckdispatch.algorithm.graph.RoadGraph;
 import pl.khamutouskaya.truckdispatch.algorithm.simulation.Activity;
 import pl.khamutouskaya.truckdispatch.algorithm.simulation.GeoPoint;
+import pl.khamutouskaya.truckdispatch.algorithm.simulation.Polyline;
 import pl.khamutouskaya.truckdispatch.algorithm.simulation.TrafficModel;
 import pl.khamutouskaya.truckdispatch.algorithm.simulation.TripState;
 import pl.khamutouskaya.truckdispatch.algorithm.simulation.TripTimeline;
@@ -28,22 +29,11 @@ import java.time.Clock;
 import java.time.Duration;
 import java.time.LocalDateTime;
 import java.util.HashMap;
+import java.util.List;
 import java.util.Map;
 import java.util.Set;
 import java.util.concurrent.ConcurrentHashMap;
 
-/**
- * Symulator ruchu: przesuwa kierowców zleceń ASSIGNED / IN_PROGRESS po zaplanowanych trasach.
- * <p>
- * Czas symulacji jest liczony osobno dla każdego zlecenia z historii GPS:
- * t = (czas ostatniego punktu − czas pierwszego punktu) + krok. Dzięki temu:
- * <ul>
- *   <li>przyspieszenie (speedup) nie zniekształca czasów — w historii są minuty symulacji;</li>
- *   <li>po restarcie aplikacji podróż jest kontynuowana: start (miejsce, chwila), trasa, liczniki kierowcy
- *       i ziarno szumu są w bazie, więc oś czasu odtwarza się identycznie.</li>
- * </ul>
- * Uproszczenie: znaczniki czasu w historii to czas symulacji, który przy speedup &gt; 1 wyprzedza zegar ścienny.
- */
 @Slf4j
 @Service
 @RequiredArgsConstructor
@@ -59,14 +49,8 @@ public class SimulationService {
     private final SimulatorProperties properties;
     private final Clock clock;
 
-    // Pamięć podręczna osi czasu (odtwarzalna z bazy) — żeby nie budować jej w każdym kroku
     private final Map<Long, TripTimeline> timelineByOrderId = new ConcurrentHashMap<>();
 
-    /**
-     * Jeden krok symulacji dla wszystkich aktywnych zleceń.
-     *
-     * @param stepMin o ile minut symulacji przesunąć każdą podróż
-     */
     @Transactional
     public void advance(double stepMin) {
         for (TransportOrder order : transportOrderRepository.findByStatusIn(ACTIVE_ORDER_STATUSES, Sort.by("id"))) {
@@ -80,7 +64,6 @@ public class SimulationService {
         Driver driver = order.getAssignedDriver();
         var first = driverLocationRepository.findFirstByOrderIdOrderByRecordedAtAscIdAsc(order.getId());
 
-        // Pierwszy krok zlecenia: punkt startowy = obecne położenie kierowcy, t = 0
         if (first.isEmpty()) {
             LocalDateTime start = LocalDateTime.now(clock);
             GeoPoint position = new GeoPoint(driver.getCurrentLat(), driver.getCurrentLon());
@@ -109,7 +92,6 @@ public class SimulationService {
         }
     }
 
-    // Koniec rozładunku: zlecenie DONE, kierowca wolny w miejscu rozładunku z licznikami po podróży
     private void finish(TransportOrder order, Driver driver, TripTimeline timeline) {
         order.setStatus(OrderStatus.DONE);
         driver.setStatus(DriverStatus.AVAILABLE);
@@ -117,15 +99,25 @@ public class SimulationService {
         driver.setDrivingTimeTodayMin((int) Math.round(end.drivingTodayMin()));
         driver.setDrivingTimeWeekMin((int) Math.round(end.drivingWeekMin()));
         driver.setContinuousDrivingMin((int) Math.round(end.continuousDrivingMin()));
+        recordExecution(order, timeline);
         timelineByOrderId.remove(order.getId());
         log.info("Simulation: order {} DONE, driver {} available (breaks {}, rests {})",
                 order.getId(), driver.getId(), timeline.breakCount(), timeline.restCount());
 
-        // Samouczenie: rzeczywiste czasy krawędzi z GPS → nowe delayFactor
         learningService.learnFromOrder(order.getId());
     }
 
-    // Punkt GPS do historii + bieżące położenie kierowcy
+    private void recordExecution(TransportOrder order, TripTimeline timeline) {
+        List<DriverLocation> track = driverLocationRepository.findByOrderIdOrderByRecordedAtAscIdAsc(order.getId());
+        order.setStartedAt(track.getFirst().getRecordedAt());
+        order.setFinishedAt(track.getLast().getRecordedAt());
+        order.setActualDistanceKm(Polyline.lengthKm(track.stream()
+                .map(l -> new GeoPoint(l.getLat(), l.getLon()))
+                .toList()));
+        order.setBreakCount(timeline.breakCount());
+        order.setRestCount(timeline.restCount());
+    }
+
     private void recordLocation(Driver driver, TransportOrder order, GeoPoint position, LocalDateTime at) {
         DriverLocation location = new DriverLocation();
         location.setDriver(driver);
@@ -142,14 +134,10 @@ public class SimulationService {
         driver.setLocationUpdatedAt(at);
     }
 
-    // --- Budowa osi czasu z danych w bazie ---
-
     private TripTimeline buildTimeline(TransportOrder order, Driver driver, GeoPoint start) {
         PlannedRouteLoader.PlannedRoute route = plannedRouteLoader.load(order.getId());
-        // Liczniki kierowcy w bazie zmieniają się dopiero po zakończeniu — więc to stan ze startu podróży
         DriverWorkState state = new DriverWorkState(driver.getDrivingTimeTodayMin(), driver.getDrivingTimeWeekMin(),
                 driver.getContinuousDrivingMin());
-        // Ziarno zależne od zlecenia: ta sama podróż po restarcie ma ten sam szum
         TrafficModel traffic = new TrafficModel(congestionByEdgeId(), properties.noise(),
                 TrafficModel.randomFor(properties.seed(), order.getId()));
 
@@ -161,7 +149,6 @@ public class SimulationService {
                 state, traffic);
     }
 
-    // Korki z konfiguracji (nazwy węzłów) → id krawędzi grafu
     private Map<Long, Double> congestionByEdgeId() {
         RoadGraph graph = roadGraphService.graph();
         Map<Long, Double> result = new HashMap<>();
@@ -182,7 +169,6 @@ public class SimulationService {
         return Duration.between(from, to).toMillis() / 60_000.0;
     }
 
-    // Dla testów: symulacja „restartu” — oś czasu zostanie odtworzona z bazy
     void forgetTimelines() {
         timelineByOrderId.clear();
     }

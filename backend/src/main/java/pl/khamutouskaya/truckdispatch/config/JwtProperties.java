@@ -5,12 +5,6 @@ import org.springframework.boot.context.properties.ConfigurationProperties;
 import java.nio.charset.StandardCharsets;
 import java.time.Duration;
 
-/**
- * Ustawienia tokenów JWT (application.yaml, jwt.*).
- *
- * @param secret klucz podpisu HMAC-SHA256; co najmniej 32 bajty (256 bitów) — wymóg algorytmu HS256
- * @param ttl    czas ważności tokenu
- */
 @ConfigurationProperties(prefix = "jwt")
 public record JwtProperties(String secret, Duration ttl) {
 

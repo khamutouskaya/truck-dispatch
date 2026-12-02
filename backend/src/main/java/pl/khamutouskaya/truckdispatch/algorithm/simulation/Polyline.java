@@ -4,9 +4,6 @@ import pl.khamutouskaya.truckdispatch.algorithm.graph.GeoDistance;
 
 import java.util.List;
 
-/**
- * Linia łamana (geometria krawędzi z openrouteservice): długość i punkt w danym ułamku długości.
- */
 public final class Polyline {
 
     private Polyline() {
@@ -20,10 +17,6 @@ public final class Polyline {
         return length;
     }
 
-    /**
-     * Punkt leżący w ułamku {@code fraction} długości łamanej (0 = początek, 1 = koniec).
-     * Między wierzchołkami — interpolacja liniowa współrzędnych (na odcinkach rzędu setek metrów wystarczy).
-     */
     public static GeoPoint pointAt(List<GeoPoint> points, double fraction) {
         if (points.isEmpty()) {
             throw new IllegalArgumentException("Polyline has no points");

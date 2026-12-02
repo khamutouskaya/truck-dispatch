@@ -7,12 +7,10 @@ import java.util.List;
 import static org.assertj.core.api.Assertions.assertThat;
 import static org.assertj.core.api.Assertions.within;
 
-// Reguły 561/2006 testuje WorkTimeSimulatorTest; tu — informacja o miejscu postojów (dla symulatora ruchu)
 class DrivingClockTest {
 
     @Test
     void reportsWhereInTheDrivingStopsHappened() {
-        // 10 h jazdy wypoczętego: przerwa po 270 min, odpoczynek po kolejnych 270 (razem 540 = 9 h)
         DrivingClock clock = new DrivingClock(DriverWorkState.rested());
 
         List<Stop> stops = clock.drive(600);
@@ -31,7 +29,7 @@ class DrivingClockTest {
         clock.drive(200);
         clock.work(60);
 
-        List<Stop> stops = clock.drive(100); // limit po 70 min tego odcinka
+        List<Stop> stops = clock.drive(100);
 
         assertThat(stops).hasSize(1);
         assertThat(stops.getFirst().drivenBeforeMin()).isCloseTo(70, within(1e-9));

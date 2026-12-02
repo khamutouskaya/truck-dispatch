@@ -16,16 +16,15 @@ import org.springframework.web.bind.annotation.RequestParam;
 import org.springframework.web.bind.annotation.ResponseStatus;
 import org.springframework.web.bind.annotation.RestController;
 import pl.khamutouskaya.truckdispatch.domain.OrderStatus;
+import pl.khamutouskaya.truckdispatch.dto.OrderRouteResponse;
 import pl.khamutouskaya.truckdispatch.dto.OrderTrackResponse;
 import pl.khamutouskaya.truckdispatch.dto.TransportOrderRequest;
 import pl.khamutouskaya.truckdispatch.dto.TransportOrderResponse;
+import pl.khamutouskaya.truckdispatch.service.OrderRouteService;
 import pl.khamutouskaya.truckdispatch.service.TransportOrderService;
 
 import java.util.List;
 
-/**
- * Celowo brak DELETE: zlecenia są przechowywane jako historia, zamiast usuwania — cancel
- */
 @RestController
 @RequestMapping("/api/orders")
 @RequiredArgsConstructor
@@ -33,6 +32,7 @@ import java.util.List;
 public class TransportOrderController {
 
     private final TransportOrderService transportOrderService;
+    private final OrderRouteService orderRouteService;
 
     @GetMapping
     @Operation(summary = "List orders, optionally filtered by status")
@@ -50,6 +50,12 @@ public class TransportOrderController {
     @Operation(summary = "GPS track of the order (points in time order; empty before the trip starts)")
     public OrderTrackResponse track(@PathVariable Long id) {
         return transportOrderService.findTrack(id);
+    }
+
+    @GetMapping("/{id}/route")
+    @Operation(summary = "Planned route edge by edge with learning results and actual execution (after DONE)")
+    public OrderRouteResponse route(@PathVariable Long id) {
+        return orderRouteService.findRoute(id);
     }
 
     @PostMapping

@@ -17,8 +17,6 @@ import java.util.Optional;
 @Transactional(readOnly = true)
 public class AuthService {
 
-    // Skrót losowego hasła: sprawdzany, gdy loginu nie ma, żeby odpowiedź trwała tyle samo co przy złym haśle
-    // (inaczej po czasie odpowiedzi dałoby się odgadnąć, które loginy istnieją)
     private static final String DUMMY_HASH = "$2y$10$idIofZFF0ycxGe9feKhklu1dv09ZFXSjqsUs5vFGToi2S4jExx0RG";
 
     private final AppUserRepository appUserRepository;

@@ -10,9 +10,6 @@ import pl.khamutouskaya.truckdispatch.repository.RoadNodeRepository;
 
 import java.util.List;
 
-/**
- * Punkty są tylko odczytywane: dodają je migracje Flyway
- */
 @Service
 @RequiredArgsConstructor
 @Transactional(readOnly = true)

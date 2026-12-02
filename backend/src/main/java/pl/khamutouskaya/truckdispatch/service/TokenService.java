@@ -14,15 +14,6 @@ import java.time.Clock;
 import java.time.Instant;
 import java.time.temporal.ChronoUnit;
 
-/**
- * Wydawanie tokenów JWT. Zawartość (claims):
- * <ul>
- *   <li>{@code iss} — "truckdispatch", {@code sub} — login, {@code iat}/{@code exp} — wydanie i koniec ważności;</li>
- *   <li>{@code role} — DISPATCHER / DRIVER (reguły dostępu);</li>
- *   <li>{@code driverId} — tylko dla kierowcy: „moje” dane bierzemy z tokenu, nie z adresu.</li>
- * </ul>
- * Token jest podpisany, ale NIE zaszyfrowany — nie wolno w nim trzymać tajemnic (np. hasła).
- */
 @Service
 @RequiredArgsConstructor
 public class TokenService {
@@ -39,7 +30,6 @@ public class TokenService {
     }
 
     public IssuedToken issue(AppUser user) {
-        // JWT zapisuje czas w pełnych sekundach — obcinamy, żeby expiresAt w odpowiedzi = exp w tokenie
         Instant now = clock.instant().truncatedTo(ChronoUnit.SECONDS);
         Instant expiresAt = now.plus(properties.ttl());
         JwtClaimsSet.Builder claims = JwtClaimsSet.builder()

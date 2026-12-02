@@ -17,9 +17,6 @@ import org.hibernate.type.SqlTypes;
 
 import java.time.LocalDateTime;
 
-/**
- * Zapis jednej decyzji algorytmu przydziału — do wyjaśnienia dyspozytorowi i do analizy w pracy.
- */
 @Entity
 @Table(name = "assignment_result")
 @Getter
@@ -35,16 +32,13 @@ public class AssignmentResult {
     @JoinColumn(name = "order_id", nullable = false)
     private TransportOrder order;
 
-    // null — żaden kierowca nie przeszedł filtrów
     @ManyToOne(fetch = FetchType.LAZY)
     @JoinColumn(name = "driver_id")
     private Driver driver;
 
-    // Ocena zwycięzcy 0..1; null razem z driver
     @Column(name = "score")
     private Double score;
 
-    // JSON z wagami, rankingiem kandydatów i powodami odrzucenia (struktura — dto/AssignmentDecision)
     @JdbcTypeCode(SqlTypes.JSON)
     @Column(name = "details", columnDefinition = "jsonb", nullable = false)
     private String details;

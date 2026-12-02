@@ -1,9 +1,5 @@
 package pl.khamutouskaya.truckdispatch.algorithm.worktime;
 
-/**
- * Plan zlecenia w czasie [min]: jazda pusta → załadunek → jazda z ładunkiem → rozładunek.
- * Czasy jazdy pochodzą z tras (Route.totalTimeMin), czasy załadunku/rozładunku — ze zlecenia.
- */
 public record TripPlan(double emptyDrivingMin, double loadingMin, double loadedDrivingMin, double unloadingMin) {
 
     public TripPlan {

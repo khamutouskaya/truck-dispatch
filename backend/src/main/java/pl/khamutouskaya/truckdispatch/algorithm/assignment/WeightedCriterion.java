@@ -1,8 +1,5 @@
 package pl.khamutouskaya.truckdispatch.algorithm.assignment;
 
-/**
- * Kryterium z wagą w ocenie końcowej: score = Σ waga · wartość znormalizowana.
- */
 public record WeightedCriterion(Criterion criterion, double weight) {
 
     public WeightedCriterion {

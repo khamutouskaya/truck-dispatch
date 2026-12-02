@@ -12,9 +12,6 @@ import lombok.Setter;
 
 import java.time.LocalDateTime;
 
-/**
- * Wagi kryteriów K1–K5 zapisane przez dyspozytora. Wiersze tylko dopisujemy (historia), obowiązuje najnowszy.
- */
 @Entity
 @Table(name = "assignment_weights")
 @Getter
@@ -27,19 +24,19 @@ public class AssignmentWeights {
     private Long id;
 
     @Column(name = "distance_to_loading", nullable = false)
-    private double distanceToLoading;          // K1
+    private double distanceToLoading;
 
     @Column(name = "time_to_loading", nullable = false)
-    private double timeToLoading;              // K2
+    private double timeToLoading;
 
     @Column(name = "remaining_driving_today", nullable = false)
-    private double remainingDrivingToday;      // K3
+    private double remainingDrivingToday;
 
     @Column(name = "stop_count", nullable = false)
-    private double stopCount;                  // K4
+    private double stopCount;
 
     @Column(name = "vehicle_utilization", nullable = false)
-    private double vehicleUtilization;         // K5
+    private double vehicleUtilization;
 
     @Column(name = "created_at", nullable = false)
     private LocalDateTime createdAt;

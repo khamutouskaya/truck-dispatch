@@ -23,10 +23,6 @@ import static org.springframework.test.web.servlet.request.MockMvcRequestBuilder
 import static org.springframework.test.web.servlet.result.MockMvcResultMatchers.jsonPath;
 import static org.springframework.test.web.servlet.result.MockMvcResultMatchers.status;
 
-/**
- * GET /api/orders/{id}/track: zlecenie Warszawa → Gdańsk (przydzielone Janowi), symulator przesuwa je
- * czterema krokami po 30 min — w historii GPS powstają 4 punkty (start + 3 kroki).
- */
 @SpringBootTest
 @AutoConfigureMockMvc
 @Transactional
@@ -67,7 +63,6 @@ class OrderTrackApiIntegrationTest {
     void trackGrowsAsSimulatorMovesDriver() throws Exception {
         long orderId = createOrder();
 
-        // Przed pierwszym krokiem symulatora — ślad pusty
         JsonNode empty = track(orderId);
         assertThat(empty.get("driverId").asLong()).isEqualTo(1);
         assertThat(empty.get("points").size()).isZero();
@@ -82,7 +77,6 @@ class OrderTrackApiIntegrationTest {
         JsonNode points = track.get("points");
         assertThat(points.size()).isEqualTo(4);
 
-        // Start = położenie Jana (Warszawa, V3); kolejne punkty co 30 min czasu symulacji
         assertThat(points.get(0).get("lat").asDouble()).isCloseTo(52.2297, within(1e-6));
         assertThat(points.get(0).get("lon").asDouble()).isCloseTo(21.0122, within(1e-6));
         for (int i = 1; i < points.size(); i++) {
@@ -91,7 +85,6 @@ class OrderTrackApiIntegrationTest {
             assertThat(Duration.between(previous, current)).isEqualTo(Duration.ofMinutes(30));
             assertThat(points.get(i).get("source").asString()).isEqualTo("SIMULATION");
         }
-        // Jedzie na północ, w stronę Gdańska
         assertThat(points.get(3).get("lat").asDouble()).isGreaterThan(points.get(0).get("lat").asDouble());
     }
 
@@ -99,12 +92,10 @@ class OrderTrackApiIntegrationTest {
     void unknownOrderIs404AndDriverHasNoAccess() throws Exception {
         mockMvc.perform(get("/api/orders/{id}/track", 999_999).with(TestAuth.dispatcher()))
                 .andExpect(status().isNotFound());
-        // Zlecenie z V3 (NEW, bez kierowcy): pusty ślad, driverId null
         mockMvc.perform(get("/api/orders/{id}/track", 1).with(TestAuth.dispatcher()))
                 .andExpect(status().isOk())
                 .andExpect(jsonPath("$.driverId").isEmpty())
                 .andExpect(jsonPath("$.points").isEmpty());
-        // Tylko dyspozytor
         mockMvc.perform(get("/api/orders/{id}/track", 1).with(TestAuth.driver(1, "jan.kowalski")))
                 .andExpect(status().isForbidden());
     }

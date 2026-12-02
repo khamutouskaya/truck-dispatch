@@ -10,7 +10,6 @@ import pl.khamutouskaya.truckdispatch.repository.RoadEdgeRepository;
 
 import static org.assertj.core.api.Assertions.assertThat;
 
-// Test integracyjny na prawdziwej bazie z migracjami V1–V5
 @SpringBootTest
 class RoadGraphServiceIntegrationTest {
 
@@ -34,7 +33,6 @@ class RoadGraphServiceIntegrationTest {
     void edgeGeometryIsReadFromJsonbColumn() {
         RoadEdge edge = roadEdgeRepository.findAll().getFirst();
 
-        // Tablica punktów [[lon, lat], ...] zapisana przez skrypt build_graph.py
         assertThat(edge.getGeometry()).startsWith("[[").endsWith("]]");
     }
 }

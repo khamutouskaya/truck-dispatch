@@ -34,7 +34,6 @@ import static org.mockito.Mockito.never;
 import static org.mockito.Mockito.verify;
 import static org.mockito.Mockito.when;
 
-// Test jednostkowy bez bazy danych i bez Springa: repozytoria zastąpione mockami Mockito
 @ExtendWith(MockitoExtension.class)
 class TransportOrderServiceTest {
 
@@ -71,7 +70,6 @@ class TransportOrderServiceTest {
         when(roadNodeRepository.findById(GDANSK_ID)).thenReturn(Optional.of(gdansk));
         when(vehicleRepository.existsByTypeAndCapacityKgGreaterThanEqualAndVolumeM3GreaterThanEqual(
                 VehicleType.TILT, 18000, 70.0)).thenReturn(true);
-        // save zwraca ten sam obiekt, który otrzymał, z nadanym id
         when(transportOrderRepository.save(any(TransportOrder.class)))
                 .thenAnswer(invocation -> {
                     TransportOrder saved = invocation.getArgument(0);
@@ -87,7 +85,6 @@ class TransportOrderServiceTest {
         assertThat(response.unloadingNodeName()).isEqualTo("Gdańsk");
         assertThat(response.cargoWeightKg()).isEqualTo(18000);
         verify(transportOrderRepository).save(any(TransportOrder.class));
-        // Algorytm przydziału uruchamia się automatycznie (tu mock — dlatego status zostaje NEW)
         verify(assignmentService).assign(42L);
     }
 
@@ -182,7 +179,6 @@ class TransportOrderServiceTest {
         assertThatThrownBy(() -> transportOrderService.cancel(10L))
                 .isInstanceOf(ConflictException.class)
                 .hasMessageContaining("order 10 is DONE");
-        // Status nie powinien się zmienić
         assertThat(order.getStatus()).isEqualTo(OrderStatus.DONE);
     }
 
@@ -199,7 +195,6 @@ class TransportOrderServiceTest {
 
         assertThat(response.status()).isEqualTo(OrderStatus.CANCELLED);
         assertThat(driver.getStatus()).isEqualTo(DriverStatus.AVAILABLE);
-        // Kierowca zostaje w zleceniu jako historia
         assertThat(response.assignedDriverId()).isEqualTo(3L);
     }
 
@@ -219,7 +214,6 @@ class TransportOrderServiceTest {
 
     @Test
     void cancellingDoesNotOverrideManuallySetDriverStatus() {
-        // Dyspozytor ustawił odpoczynek ręcznie — anulowanie go nie zmienia
         Driver driver = driver(3L, DriverStatus.RESTING);
         TransportOrder order = existingOrder(10L, OrderStatus.ASSIGNED);
         order.setAssignedDriver(driver);
@@ -239,7 +233,6 @@ class TransportOrderServiceTest {
         assertThatThrownBy(() -> transportOrderService.update(10L, validRequest()))
                 .isInstanceOf(ConflictException.class)
                 .hasMessageContaining("order 10 is ASSIGNED");
-        // Nie doszło do sprawdzania punktów ani pojazdów
         verify(roadNodeRepository, never()).findById(any());
     }
 

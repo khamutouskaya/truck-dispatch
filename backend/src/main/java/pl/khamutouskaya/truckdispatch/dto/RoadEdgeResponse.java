@@ -1,16 +1,11 @@
 package pl.khamutouskaya.truckdispatch.dto;
 
 import pl.khamutouskaya.truckdispatch.domain.RoadType;
+import pl.khamutouskaya.truckdispatch.domain.SurfaceQuality;
+import pl.khamutouskaya.truckdispatch.domain.Terrain;
 
 import java.util.List;
 
-/**
- * Krawędź grafu dla mapy w React. Każda droga to dwie krawędzie (po jednej na kierunek)
- * z osobnym delayFactor — samouczenie działa w każdym kierunku osobno.
- *
- * @param delayFactor    wyuczony współczynnik opóźnienia (1.0 = brak opóźnień, 1.3 = o 30% wolniej)
- * @param geometryLatLon przebieg drogi: [[lat, lon], ...] (kolejność jak w Leaflet), od węzła from do węzła to
- */
 public record RoadEdgeResponse(
         long id,
         long fromNodeId,
@@ -19,6 +14,12 @@ public record RoadEdgeResponse(
         String toNodeName,
         double distanceKm,
         RoadType roadType,
+        SurfaceQuality surfaceQuality,
+        Terrain terrain,
+        Double maxWeightT,
+        Double maxHeightM,
+        double baseTimeEmptyMin,
+        double baseTimeLoadedMin,
         double delayFactor,
         List<double[]> geometryLatLon
 ) {

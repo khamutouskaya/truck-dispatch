@@ -10,18 +10,6 @@ import java.util.Random;
 import static org.assertj.core.api.Assertions.assertThat;
 import static org.assertj.core.api.Assertions.within;
 
-/**
- * A(52°N, 20°E) —krawędź 0 (60 min)→ B(21°E) —krawędź 1 (240 min)→ C(22°E).
- * Kierowca wypoczęty, stoi w A. Załadunek w B 30 min, rozładunek w C 30 min.
- * <pre>
- *   0– 60  jazda A→B
- *  60– 90  załadunek (praca, nie przerwa: „bez przerwy” wciąż 60 min)
- *  90–300  jazda B→C, 210 min → razem 270 min bez przerwy
- * 300–345  przerwa 45 min w 210/240 = 0,875 długości krawędzi 1
- * 345–375  jazda reszty krawędzi 1 (30 min)
- * 375–405  rozładunek
- * </pre>
- */
 class TripTimelineTest {
 
     private static final double EPS = 1e-9;
@@ -63,20 +51,16 @@ class TripTimelineTest {
     void positionIsInterpolatedAlongEdgeGeometry() {
         TripTimeline trip = idealTrip();
 
-        // W połowie pierwszej krawędzi
         TripState half = trip.stateAt(30);
         assertThat(half.position().lon()).isCloseTo(20.5, within(1e-6));
         assertThat(half.edgeSeq()).isZero();
 
-        // Przerwa stoi w 0,875 krawędzi 1, a nie w węźle
         TripState onBreak = trip.stateAt(320);
         assertThat(onBreak.position().lon()).isCloseTo(21.875, within(1e-6));
         assertThat(onBreak.edgeSeq()).isEqualTo(1);
 
-        // Po przerwie jedzie dalej od tego samego miejsca: w połowie reszty → 0,9375
         assertThat(trip.stateAt(360).position().lon()).isCloseTo(21.9375, within(1e-6));
 
-        // Postoje w węzłach
         assertThat(trip.stateAt(70).position()).isEqualTo(B);
         assertThat(trip.stateAt(500).position()).isEqualTo(C);
     }
@@ -87,12 +71,11 @@ class TripTimelineTest {
 
         assertThat(end.drivingTodayMin()).isCloseTo(300, within(EPS));
         assertThat(end.drivingWeekMin()).isCloseTo(300, within(EPS));
-        assertThat(end.continuousDrivingMin()).isCloseTo(30, within(EPS)); // od przerwy
+        assertThat(end.continuousDrivingMin()).isCloseTo(30, within(EPS));
     }
 
     @Test
     void hiddenTrafficMakesEdgeSlowerThanForecast() {
-        // Prawdziwy korek × 1,5 na A→B: 60 → 90 min (prognoza o tym nie wie)
         TrafficModel traffic = new TrafficModel(Map.of(EDGE_AB, 1.5), 0, new Random(1));
         TripTimeline trip = build(A, DriverWorkState.rested(), traffic);
 
@@ -102,7 +85,6 @@ class TripTimelineTest {
 
     @Test
     void firstMileIsDrivenInStraightLineToFirstNode() {
-        // Kierowca 0,1° na północ od A: 11,1195 km × 1,56 = 17,346 min pierwszej mili
         GeoPoint driver = new GeoPoint(52.1, 20.0);
         TripTimeline trip = build(driver, DriverWorkState.rested(), TrafficModel.ideal());
 
@@ -113,7 +95,6 @@ class TripTimelineTest {
 
     @Test
     void tiredDriverRestsElevenHoursOnTheRoad() {
-        // Dziś już 8 h 20 min: po 40 min jazdy A→B odpoczynek 11 h w 40/60 krawędzi
         TripTimeline trip = build(A, new DriverWorkState(500, 500, 0), TrafficModel.ideal());
 
         assertThat(trip.restCount()).isEqualTo(1);

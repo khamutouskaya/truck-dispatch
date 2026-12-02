@@ -11,9 +11,6 @@ import org.springframework.web.bind.annotation.RestController;
 import pl.khamutouskaya.truckdispatch.dto.AssignmentDecision;
 import pl.khamutouskaya.truckdispatch.service.AssignmentService;
 
-/**
- * Algorytm przydziału dla zlecenia. Automatycznie uruchamia się też przy POST /api/orders.
- */
 @RestController
 @RequestMapping("/api/orders/{orderId}")
 @RequiredArgsConstructor
@@ -22,7 +19,6 @@ public class AssignmentController {
 
     private final AssignmentService assignmentService;
 
-    // 200, nie 201: to akcja na istniejącym zleceniu (jak PATCH .../cancel), a nie utworzenie nowego zasobu
     @PostMapping("/assign")
     @Operation(summary = "Run assignment algorithm again (only NEW orders); saves the decision")
     public AssignmentDecision assign(@PathVariable Long orderId) {

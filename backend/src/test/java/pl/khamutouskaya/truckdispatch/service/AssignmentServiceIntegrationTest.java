@@ -35,12 +35,6 @@ import static org.assertj.core.api.Assertions.assertThat;
 import static org.assertj.core.api.Assertions.assertThatThrownBy;
 import static org.assertj.core.api.Assertions.within;
 
-/**
- * Cały algorytm na prawdziwych danych (graf V5, kierowcy i pojazdy V3/V6). @Transactional — zmiany są wycofywane.
- * <p>
- * Zlecenie: Warszawa → Gdańsk, plandeka (TILT), 7 t, załadunek za 6 h, dostawa za 30 h.
- * Kierowcy AVAILABLE z plandeką: 1 (Warszawa, 24 t), 6 (Gdańsk, dziś już 5 h jazdy), 8 (Lublin, tydzień 51 h 40 min).
- */
 @SpringBootTest
 @Transactional
 class AssignmentServiceIntegrationTest {
@@ -82,29 +76,25 @@ class AssignmentServiceIntegrationTest {
 
         AssignmentDecision decision = assignmentService.assign(order.getId());
 
-        // Zwycięzca: kierowca 1 stoi w Warszawie
         assertThat(decision.assignedDriverId()).isEqualTo(1L);
         RankedCandidate winner = decision.ranking().getFirst();
         assertThat(winner.rank()).isEqualTo(1);
         assertThat(winner.assigned()).isTrue();
         assertThat(winner.trip().arrivalAtLoading()).isBefore(order.getLoadingDeadline());
         assertThat(winner.values().get("vehicleUtilization").raw()).isCloseTo(7_000 / 24_000.0, within(1e-9));
-        // Suma wkładów = score (dla React: słupek „z czego składa się ocena”)
         double sumOfWeighted = winner.values().values().stream().mapToDouble(v -> v.weighted()).sum();
         assertThat(sumOfWeighted).isCloseTo(winner.score(), within(1e-9));
 
-        // Każdy kierowca AVAILABLE jest albo w rankingu, albo wśród odrzuconych — nikt nie znika bez wyjaśnienia
         long available = driverRepository.findByStatus(DriverStatus.AVAILABLE).size()
-                + 1; // zwycięzca ma już ON_ROUTE
+                + 1;
         assertThat(decision.ranking().size() + decision.rejected().size()).isEqualTo((int) available);
 
         Map<Long, RejectionReason> reasons = reasons(decision);
-        assertThat(reasons.get(6L)).isEqualTo(RejectionReason.LATE_LOADING);  // Gdańsk: limit dzienny → odpoczynek 11 h
-        assertThat(reasons.get(8L)).isEqualTo(RejectionReason.WEEKLY_LIMIT);  // Lublin: zabraknie tygodniowych 56 h
-        assertThat(reasons.get(2L)).isEqualTo(RejectionReason.TYPE);          // chłodnia
-        assertThat(reasons).doesNotContainKeys(9L, 10L, 11L, 12L);             // ON_ROUTE, RESTING, OFF_DUTY — nie kandydaci
+        assertThat(reasons.get(6L)).isEqualTo(RejectionReason.LATE_LOADING);
+        assertThat(reasons.get(8L)).isEqualTo(RejectionReason.WEEKLY_LIMIT);
+        assertThat(reasons.get(2L)).isEqualTo(RejectionReason.TYPE);
+        assertThat(reasons).doesNotContainKeys(9L, 10L, 11L, 12L);
 
-        // Zmiany w bazie: jedna transakcja
         assertThat(order.getStatus()).isEqualTo(OrderStatus.ASSIGNED);
         assertThat(order.getAssignedDriver().getId()).isEqualTo(1L);
         assertThat(driverRepository.findById(1L).orElseThrow().getStatus()).isEqualTo(DriverStatus.ON_ROUTE);
@@ -112,7 +102,6 @@ class AssignmentServiceIntegrationTest {
         List<AssignmentResult> history = assignmentResultRepository.findByOrderIdOrderByCreatedAtDescIdDesc(order.getId());
         assertThat(history).hasSize(1);
         assertThat(history.getFirst().getScore()).isEqualTo(winner.score());
-        // JSON w bazie odczytuje się z powrotem do tej samej struktury
         AssignmentDecision fromDb = jsonMapper.readValue(history.getFirst().getDetails(), AssignmentDecision.class);
         assertThat(fromDb.assignedDriverId()).isEqualTo(1L);
         assertThat(fromDb.criteria()).extracting(AssignmentDecision.CriterionInfo::name).containsExactly(
@@ -126,19 +115,16 @@ class AssignmentServiceIntegrationTest {
         AssignmentDecision decision = assignmentService.assign(order.getId());
         List<OrderRouteEdge> route = orderRouteEdgeRepository.findByOrderIdOrderBySeq(order.getId());
 
-        // Kierowca 1 stoi w Warszawie (= załadunek): brak odcinka EMPTY, cała trasa to Warszawa → Gdańsk
         assertThat(route).isNotEmpty();
         assertThat(route).extracting(OrderRouteEdge::getLeg).containsOnly(RouteLeg.LOADED);
         assertThat(route).extracting(OrderRouteEdge::getSeq)
                 .containsExactlyElementsOf(java.util.stream.IntStream.range(0, route.size()).boxed().toList());
         assertThat(route.getFirst().getEdge().getFromNode().getName()).isEqualTo("Warszawa");
         assertThat(route.getLast().getEdge().getToNode().getName()).isEqualTo("Gdańsk");
-        // Kolejne krawędzie się łączą
         for (int i = 1; i < route.size(); i++) {
             assertThat(route.get(i).getEdge().getFromNode().getId())
                     .isEqualTo(route.get(i - 1).getEdge().getToNode().getId());
         }
-        // Suma prognoz = czas jazdy z ładunkiem z decyzji; delayFactor jeszcze wszędzie 1.0 → prognoza = czas bazowy
         double plannedSum = route.stream().mapToDouble(OrderRouteEdge::getPlannedTimeMin).sum();
         assertThat(plannedSum).isCloseTo(decision.ranking().getFirst().trip().loadedDrivingMin(), within(1e-6));
         assertThat(route).allSatisfy(e -> assertThat(e.getBaseTimeMin()).isCloseTo(e.getPlannedTimeMin(), within(1e-9)));
@@ -146,7 +132,6 @@ class AssignmentServiceIntegrationTest {
 
     @Test
     void orderStaysNewWhenNobodyCanMakeIt() {
-        // Załadunek w Krakowie za 30 min — nikt nie zdąży, ale decyzja z powodami i tak jest zapisana
         TransportOrder order = newOrder(6);
         order.setLoadingNode(node("Kraków"));
         order.setLoadingDeadline(LocalDateTime.now().plusMinutes(30));

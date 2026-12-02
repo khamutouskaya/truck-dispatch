@@ -11,22 +11,20 @@ import static org.assertj.core.api.Assertions.within;
 
 class FirstMileTest {
 
-    // Pozycja kierowcy i węzły na jednym południku 20°E: 0,1° szerokości = 11,1195 km
     private static final double LAT = 52.0, LON = 20.0;
 
     private static RoadGraph meridianGraph() {
         return new RoadGraph(List.of(
-                new GraphNode(1, "N1", 52.1, LON),    // 11,1195 km
-                new GraphNode(2, "N2", 52.2, LON),    // 22,2390 km
-                new GraphNode(3, "N3", 52.3, LON),    // 33,3585 km
-                new GraphNode(4, "N4", 52.4, LON),    // 44,4780 km
-                new GraphNode(5, "N5", 51.95, LON)),  // 5,5597 km — najbliższy
+                new GraphNode(1, "N1", 52.1, LON),
+                new GraphNode(2, "N2", 52.2, LON),
+                new GraphNode(3, "N3", 52.3, LON),
+                new GraphNode(4, "N4", 52.4, LON),
+                new GraphNode(5, "N5", 51.95, LON)),
                 List.of());
     }
 
     @Test
     void timeIsStraightKmTimes1point56() {
-        // 1,3 / 50 km/h × 60 = 1,56 min na 1 km w linii prostej
         assertThat(FirstMile.timeMin(10.0)).isCloseTo(15.6, within(1e-9));
         assertThat(FirstMile.roadKm(10.0)).isCloseTo(13.0, within(1e-9));
     }
@@ -36,9 +34,9 @@ class FirstMileTest {
         Map<Long, Double> sources = FirstMile.startNodes(meridianGraph(), LAT, LON, 3);
 
         assertThat(sources.keySet()).containsExactly(5L, 1L, 2L);
-        assertThat(sources.get(5L)).isCloseTo(5.55975 * 1.56, within(1e-3));   //  8,673 min
-        assertThat(sources.get(1L)).isCloseTo(11.11949 * 1.56, within(1e-3));  // 17,346 min
-        assertThat(sources.get(2L)).isCloseTo(22.23899 * 1.56, within(1e-3));  // 34,693 min
+        assertThat(sources.get(5L)).isCloseTo(5.55975 * 1.56, within(1e-3));
+        assertThat(sources.get(1L)).isCloseTo(11.11949 * 1.56, within(1e-3));
+        assertThat(sources.get(2L)).isCloseTo(22.23899 * 1.56, within(1e-3));
     }
 
     @Test
@@ -51,7 +49,6 @@ class FirstMileTest {
 
     @Test
     void equalDistanceIsResolvedBySmallerNodeId() {
-        // Węzły 7 i 6 w tej samej odległości (na północ i na południe) — wygrywa mniejsze id
         RoadGraph graph = new RoadGraph(List.of(
                 new GraphNode(7, "North", 52.1, LON),
                 new GraphNode(6, "South", 51.9, LON)), List.of());

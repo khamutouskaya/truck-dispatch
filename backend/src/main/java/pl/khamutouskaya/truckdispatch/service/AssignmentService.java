@@ -55,11 +55,6 @@ import java.util.List;
 import java.util.Map;
 import java.util.Optional;
 
-/**
- * Algorytm przydziału zlecenia — składa elementy z pakietu algorithm:
- * kandydaci AVAILABLE → szybki odsiew → trasy (Dijkstra) → symulacja czasu pracy → filtr terminów →
- * ocena wielokryterialna → zapis decyzji.
- */
 @Service
 @RequiredArgsConstructor
 @Transactional(readOnly = true)
@@ -79,18 +74,10 @@ public class AssignmentService {
     private final JsonMapper jsonMapper;
     private final Clock clock;
 
-    /**
-     * Podgląd: ranking i powody odrzucenia bez zmiany danych (nic nie jest zapisywane).
-     */
     public AssignmentDecision evaluate(Long orderId) {
         return evaluate(findNewOrder(orderId), LocalDateTime.now(clock)).decision();
     }
 
-    /**
-     * Przydział w jednej transakcji: zlecenie → ASSIGNED, kierowca → ON_ROUTE, zapis AssignmentResult
-     * i zaplanowanej trasy zwycięzcy (order_route_edge — dla symulatora i samouczenia).
-     * Gdy nikt nie przeszedł filtrów, zlecenie zostaje NEW, a decyzja z powodami i tak jest zapisywana.
-     */
     @Transactional
     public AssignmentDecision assign(Long orderId) {
         TransportOrder order = findNewOrder(orderId);
@@ -121,9 +108,6 @@ public class AssignmentService {
         return decision;
     }
 
-    /**
-     * Ostatnia zapisana decyzja dla zlecenia (w dowolnym statusie) — do ekranu „Szczegóły zlecenia”.
-     */
     public AssignmentDecision latestDecision(Long orderId) {
         if (!transportOrderRepository.existsById(orderId)) {
             throw new NotFoundException("Order", orderId);
@@ -134,9 +118,6 @@ public class AssignmentService {
         return jsonMapper.readValue(latest.getDetails(), AssignmentDecision.class);
     }
 
-    // --- Obliczenie decyzji ---
-
-    // Decyzja + szczegóły kandydatów (trasy), których nie ma w JSON, a są potrzebne do zapisu trasy zwycięzcy
     private record Evaluation(AssignmentDecision decision, Map<Long, CandidateDetails> detailsByDriverId) {
     }
 
@@ -181,14 +162,12 @@ public class AssignmentService {
                 detailsByDriverId);
     }
 
-    // Wynik dla jednego kierowcy po szybkim odsiewie: albo kandydat, albo powód odrzucenia
     private record CandidateEvaluation(Candidate candidate, CandidateDetails details, List<RejectionReason> rejections) {
         static CandidateEvaluation rejectedFor(List<RejectionReason> reasons) {
             return new CandidateEvaluation(null, null, reasons);
         }
     }
 
-    // Dane, które nie wchodzą do oceny: do wyjaśnienia (trip) i do zapisu trasy zwycięzcy
     private record CandidateDetails(String vehicleRegistration, TripSummary trip,
                                     Route toLoading, VehicleProfile emptyProfile,
                                     Route toUnloading, VehicleProfile loadedProfile) {
@@ -202,7 +181,6 @@ public class AssignmentService {
         double lon = driver.getCurrentLon();
         List<RejectionReason> reasons = new ArrayList<>(CandidateFilter.quickCheck(driver, vehicle, order));
 
-        // Dwie trasy — pustym do załadunku, z ładunkiem do rozładunku (inne ograniczenia i prędkości)
         VehicleProfile empty = VehicleProfile.empty(vehicle.getHeightM(), vehicle.getEmptyWeightKg());
         VehicleProfile loaded = VehicleProfile.loaded(vehicle.getHeightM(), vehicle.getEmptyWeightKg(),
                 order.getCargoWeightKg());
@@ -213,20 +191,17 @@ public class AssignmentService {
             return CandidateEvaluation.rejectedFor(reasons);
         }
 
-        // Symulacja czasu pracy (przerwy i odpoczynki 561/2006)
         TripPlan plan = new TripPlan(toLoading.get().totalTimeMin(), order.getLoadingMin(),
                 toUnloading.get().totalTimeMin(), order.getUnloadingMin());
         DriverWorkState state = new DriverWorkState(driver.getDrivingTimeTodayMin(), driver.getDrivingTimeWeekMin(),
                 driver.getContinuousDrivingMin());
         WorkTimeSimulation simulation = WorkTimeSimulator.simulate(now, state, plan);
 
-        // Filtr twardy: terminy i limit tygodniowy
         reasons.addAll(CandidateFilter.deadlineCheck(simulation, order));
         if (!reasons.isEmpty()) {
             return CandidateEvaluation.rejectedFor(reasons);
         }
 
-        // K1 = wszystkie puste kilometry: pierwsza mila (prosta × 1,3) + trasa po grafie
         GraphNode startNode = roadGraphService.graph().node(toLoading.get().startNodeId());
         double firstMileKm = FirstMile.roadKm(GeoDistance.haversineKm(lat, lon, startNode.lat(), startNode.lon()));
         double distanceToLoadingKm = firstMileKm + toLoading.get().distanceKm();
@@ -243,7 +218,6 @@ public class AssignmentService {
 
     private static RankedCandidate rankedCandidate(int rank, CandidateScore score, List<WeightedCriterion> criteria,
                                                    CandidateDetails details) {
-        // Kolejność kluczy jak w criteria — Jackson zapisze mapę w tej kolejności
         Map<String, CriterionValue> values = new LinkedHashMap<>();
         for (WeightedCriterion wc : criteria) {
             String name = wc.criterion().name();
@@ -255,7 +229,6 @@ public class AssignmentService {
                 rank == 1, values, details.trip());
     }
 
-    // Trasa zwycięzcy krawędź po krawędzi: prognoza z delayFactor i czas bazowy (bez niego), dla pojazdu pustego/z ładunkiem
     private void savePlannedRoute(TransportOrder order, CandidateDetails details) {
         int seq = 0;
         for (GraphEdge edge : details.toLoading().edges()) {
@@ -272,13 +245,11 @@ public class AssignmentService {
         routeEdge.setOrder(order);
         routeEdge.setSeq(seq);
         routeEdge.setLeg(leg);
-        routeEdge.setEdge(roadEdgeRepository.getReferenceById(edge.id())); // bez zapytania SELECT — tylko klucz obcy
+        routeEdge.setEdge(roadEdgeRepository.getReferenceById(edge.id()));
         routeEdge.setPlannedTimeMin(EdgeTimeCalculator.travelTimeMin(edge, vehicle));
         routeEdge.setBaseTimeMin(EdgeTimeCalculator.baseTravelTimeMin(edge, vehicle));
         return routeEdge;
     }
-
-    // --- Pomocnicze ---
 
     private TransportOrder findNewOrder(Long orderId) {
         TransportOrder order = transportOrderRepository.findById(orderId)
@@ -291,7 +262,6 @@ public class AssignmentService {
         return order;
     }
 
-    // Jedno zapytanie zamiast osobnego dla każdego kierowcy (N+1)
     private Map<Long, Vehicle> vehiclesByDriverId() {
         Map<Long, Vehicle> result = new HashMap<>();
         for (Vehicle vehicle : vehicleRepository.findAll(BY_ID)) {

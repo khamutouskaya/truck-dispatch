@@ -15,9 +15,6 @@ import lombok.Getter;
 import lombok.NoArgsConstructor;
 import lombok.Setter;
 
-/**
- * Konto użytkownika aplikacji. Hasło tylko jako skrót BCrypt.
- */
 @Entity
 @Table(name = "app_user")
 @Getter
@@ -39,7 +36,6 @@ public class AppUser {
     @Column(name = "role", nullable = false, length = 20)
     private Role role;
 
-    // Tylko dla roli DRIVER; null u dyspozytora
     @OneToOne(fetch = FetchType.LAZY)
     @JoinColumn(name = "driver_id", unique = true)
     private Driver driver;

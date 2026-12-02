@@ -21,10 +21,6 @@ import pl.khamutouskaya.truckdispatch.service.TokenService;
 
 import java.util.List;
 
-/**
- * Panel kierowcy (tylko rola DRIVER — SecurityConfig). Id kierowcy jest brane z tokenu (claim driverId),
- * nigdy z adresu — kierowca nie może podejrzeć ani zmienić cudzych danych.
- */
 @RestController
 @RequestMapping("/api/me")
 @RequiredArgsConstructor
@@ -55,7 +51,6 @@ public class MeController {
     private static Long driverId(Jwt jwt) {
         Object claim = jwt.getClaim(TokenService.DRIVER_ID_CLAIM);
         if (!(claim instanceof Number id)) {
-            // Rola DRIVER bez driverId — token niezgodny z kontem (nie powinno się zdarzyć dla tokenów z logowania)
             throw new AccessDeniedException("Token has no driverId");
         }
         return id.longValue();

@@ -8,16 +8,6 @@ import java.util.HashMap;
 import java.util.List;
 import java.util.Map;
 
-/**
- * Ocena wielokryterialna kandydatów:
- * <ol>
- *   <li>surowe wartości każdego kryterium dla każdego kandydata;</li>
- *   <li>normalizacja min-max osobno w każdym kryterium;</li>
- *   <li>score = Σ wᵢ · normᵢ;</li>
- *   <li>sortowanie: score malejąco, przy remisie wcześniejszy przyjazd na załadunek (K2),
- *       potem mniej km (K1), na końcu mniejsze id kierowcy (wynik zawsze powtarzalny).</li>
- * </ol>
- */
 public final class CandidateScorer {
 
     private static final double WEIGHT_SUM_TOLERANCE = 1e-6;
@@ -36,7 +26,6 @@ public final class CandidateScorer {
         validateWeights(criteria);
         int n = candidates.size();
 
-        // Kolumna po kolumnie: surowe wartości jednego kryterium u wszystkich kandydatów, potem normalizacja
         List<Map<String, Double>> raw = new ArrayList<>();
         List<Map<String, Double>> normalized = new ArrayList<>();
         double[] scores = new double[n];
@@ -67,7 +56,6 @@ public final class CandidateScorer {
         return result;
     }
 
-    // Wagi muszą sumować się do 1, a nazwy kryteriów być unikalne (są kluczami w wyjaśnieniu)
     public static void validateWeights(List<WeightedCriterion> criteria) {
         if (criteria.isEmpty()) {
             throw new IllegalArgumentException("At least one criterion is required");
