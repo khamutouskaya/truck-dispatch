@@ -5,21 +5,41 @@ export interface PlannedTrip {
   distanceKm: number
 }
 
-export function routeDescription(edges: OrderRouteEdge[]): string {
+export type StopRole = 'start' | 'loading' | 'unloading' | 'via'
+
+export interface RouteStop {
+  name: string
+  role: StopRole
+}
+
+export function routeStops(edges: OrderRouteEdge[]): RouteStop[] {
   if (edges.length === 0) {
-    return ''
+    return []
   }
   const loadingIndex = edges.filter((edge) => edge.leg === 'EMPTY').length
-  const cities = [edges[0].fromNodeName, ...edges.map((edge) => edge.toNodeName)]
-  const lastIndex = cities.length - 1
-  return cities
-    .map((city, index) => {
-      if (index === loadingIndex) {
-        return `${city} (załadunek)`
-      }
-      return index === lastIndex ? `${city} (rozładunek)` : city
-    })
-    .join(' → ')
+  const names = [edges[0].fromNodeName, ...edges.map((edge) => edge.toNodeName)]
+  return names.map((name, index) => {
+    if (index === loadingIndex) {
+      return { name, role: 'loading' }
+    }
+    if (index === names.length - 1) {
+      return { name, role: 'unloading' }
+    }
+    return { name, role: index === 0 ? 'start' : 'via' }
+  })
+}
+
+export function kmByRoadClass(edges: OrderRouteEdge[]): { fastKm: number; otherKm: number } {
+  let fastKm = 0
+  let otherKm = 0
+  for (const edge of edges) {
+    if (edge.roadType === 'MOTORWAY' || edge.roadType === 'EXPRESSWAY') {
+      fastKm += edge.distanceKm
+    } else {
+      otherKm += edge.distanceKm
+    }
+  }
+  return { fastKm, otherKm }
 }
 
 export function deviationPercent(planned: number, actual: number): number | null {

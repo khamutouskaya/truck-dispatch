@@ -2,7 +2,10 @@ import type { Driver, DriverRequest } from './types.ts'
 
 export const CONTINUOUS_LIMIT_MIN = 270
 export const DAILY_LIMIT_MIN = 540
+export const EXTENDED_DAILY_LIMIT_MIN = 600
 export const WEEKLY_LIMIT_MIN = 3360
+export const FORTNIGHT_LIMIT_MIN = 5400
+export const MAX_EXTENDED_DAYS = 2
 
 export interface DrivingLimit {
   label: string
@@ -18,9 +21,20 @@ function limit(label: string, usedMin: number, limitMin: number): DrivingLimit {
 export function drivingLimits(driver: Driver): DrivingLimit[] {
   return [
     limit('Jazda bez przerwy', driver.continuousDrivingMin, CONTINUOUS_LIMIT_MIN),
-    limit('Jazda dziś', driver.drivingTimeTodayMin, DAILY_LIMIT_MIN),
+    driver.drivingTimeTodayMin > DAILY_LIMIT_MIN
+      ? limit('Jazda dziś (dzień przedłużony)', driver.drivingTimeTodayMin, EXTENDED_DAILY_LIMIT_MIN)
+      : limit('Jazda dziś', driver.drivingTimeTodayMin, DAILY_LIMIT_MIN),
     limit('Jazda w tygodniu', driver.drivingTimeWeekMin, WEEKLY_LIMIT_MIN),
+    limit(
+      'Jazda w dwóch tygodniach',
+      driver.drivingTimeLastWeekMin + driver.drivingTimeWeekMin,
+      FORTNIGHT_LIMIT_MIN,
+    ),
   ]
+}
+
+export function extendedDaysLabel(driver: Driver): string {
+  return `${driver.extendedDaysWeek} z ${MAX_EXTENDED_DAYS}`
 }
 
 export interface DriverProfileFormValues {

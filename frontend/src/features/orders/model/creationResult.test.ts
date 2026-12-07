@@ -15,6 +15,8 @@ const base: TransportOrder = {
   deliveryDeadline: '2026-11-19T10:00:00',
   estimatedLoadingMin: null,
   estimatedUnloadingMin: null,
+  routeMode: 'SHORTEST',
+  avoidTolls: false,
   status: 'NEW',
   assignedDriverId: null,
   assignedDriverName: null,

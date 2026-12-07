@@ -17,6 +17,7 @@ const valueCell = { ...cell, whiteSpace: 'nowrap', fontVariantNumeric: 'tabular-
 const rows: { label: string; value: (route: RouteResponse) => string }[] = [
   { label: 'Czas', value: (route) => formatMinutes(Math.round(route.totalTimeMin)) },
   { label: 'Długość', value: (route) => `${formatDecimal(route.totalDistanceKm, 0)} km` },
+  { label: 'W tym płatne', value: (route) => `${formatDecimal(route.tollDistanceKm, 0)} km` },
   { label: 'Zamknięte węzły', value: (route) => String(route.settledNodeCount) },
 ]
 

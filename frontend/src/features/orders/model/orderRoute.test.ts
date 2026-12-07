@@ -1,5 +1,5 @@
 import { describe, expect, it } from 'vitest'
-import { deviationPercent, formatDeviation, plannedTrip, routeDescription } from './orderRoute.ts'
+import { deviationPercent, formatDeviation, kmByRoadClass, plannedTrip, routeStops } from './orderRoute.ts'
 import type { AssignmentDecision, OrderRouteEdge, RankedCandidate, RouteLeg } from './types.ts'
 
 function edge(seq: number, from: string, to: string, leg: RouteLeg = 'EMPTY'): OrderRouteEdge {
@@ -56,27 +56,34 @@ function decision(ranking: RankedCandidate[]): AssignmentDecision {
   }
 }
 
-describe('routeDescription', () => {
-  it('marks the loading and unloading points after an empty drive', () => {
+describe('routeStops', () => {
+  it('gives every city its role on the route', () => {
     expect(
-      routeDescription([
+      routeStops([
         edge(0, 'Kraków', 'Katowice', 'EMPTY'),
-        edge(1, 'Katowice', 'Kraków', 'LOADED'),
+        edge(1, 'Katowice', 'Opole', 'LOADED'),
+        edge(2, 'Opole', 'Wrocław', 'LOADED'),
       ]),
-    ).toBe('Kraków → Katowice (załadunek) → Kraków (rozładunek)')
+    ).toEqual([
+      { name: 'Kraków', role: 'start' },
+      { name: 'Katowice', role: 'loading' },
+      { name: 'Opole', role: 'via' },
+      { name: 'Wrocław', role: 'unloading' },
+    ])
   })
 
-  it('marks the start as loading when the driver already stands there', () => {
-    expect(
-      routeDescription([
-        edge(0, 'Warszawa', 'Stryków', 'LOADED'),
-        edge(1, 'Stryków', 'Łódź', 'LOADED'),
-      ]),
-    ).toBe('Warszawa (załadunek) → Stryków → Łódź (rozładunek)')
+  it('starts at the loading point when the driver already stands there', () => {
+    expect(routeStops([edge(0, 'Warszawa', 'Łódź', 'LOADED')]).map((stop) => stop.role)).toEqual([
+      'loading',
+      'unloading',
+    ])
   })
+})
 
-  it('is empty without edges', () => {
-    expect(routeDescription([])).toBe('')
+describe('kmByRoadClass', () => {
+  it('splits kilometres into motorways with expressways and other roads', () => {
+    const national = { ...edge(1, 'B', 'C'), roadType: 'NATIONAL' as const, distanceKm: 40 }
+    expect(kmByRoadClass([edge(0, 'A', 'B'), national])).toEqual({ fastKm: 100, otherKm: 40 })
   })
 })
 

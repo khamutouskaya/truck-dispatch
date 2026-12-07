@@ -2,6 +2,7 @@ import { describe, expect, it } from 'vitest'
 import {
   driverToProfileForm,
   drivingLimits,
+  extendedDaysLabel,
   profileFormToRequest,
   validateProfileForm,
   type DriverProfileFormValues,
@@ -21,6 +22,8 @@ const driver: Driver = {
   drivingTimeTodayMin: 180,
   drivingTimeWeekMin: 3400,
   continuousDrivingMin: 90,
+  extendedDaysWeek: 0,
+  drivingTimeLastWeekMin: 0,
   birthDate: '1980-05-14',
   pesel: '80051412345',
   idDocumentNumber: null,
@@ -49,10 +52,19 @@ function form(patch: Partial<DriverProfileFormValues>): DriverProfileFormValues 
 
 describe('drivingLimits', () => {
   it('shows used and remaining time against the 561/2006 limits', () => {
-    const [continuous, day, week] = drivingLimits(driver)
+    const [continuous, day, week, fortnight] = drivingLimits(driver)
     expect(continuous).toEqual({ label: 'Jazda bez przerwy', usedMin: 90, limitMin: 270, remainingMin: 180 })
     expect(day).toEqual({ label: 'Jazda dziś', usedMin: 180, limitMin: 540, remainingMin: 360 })
     expect(week).toEqual({ label: 'Jazda w tygodniu', usedMin: 3400, limitMin: 3360, remainingMin: 0 })
+    expect(fortnight).toEqual({ label: 'Jazda w dwóch tygodniach', usedMin: 3400, limitMin: 5400, remainingMin: 2000 })
+  })
+
+  it('allows ten hours on an extended day and counts extensions', () => {
+    const extended = { ...driver, drivingTimeTodayMin: 570, extendedDaysWeek: 1, drivingTimeLastWeekMin: 2000 }
+    const [, day, , fortnight] = drivingLimits(extended)
+    expect(day).toEqual({ label: 'Jazda dziś (dzień przedłużony)', usedMin: 570, limitMin: 600, remainingMin: 30 })
+    expect(fortnight.usedMin).toBe(5400)
+    expect(extendedDaysLabel(extended)).toBe('1 z 2')
   })
 })
 

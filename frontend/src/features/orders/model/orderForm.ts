@@ -3,7 +3,7 @@ import {
   parsePositiveInteger,
   parsePositiveNumber,
 } from '@/shared/lib/numbers.ts'
-import type { TransportOrderRequest, VehicleType } from './types.ts'
+import type { RouteMode, TransportOrderRequest, VehicleType } from './types.ts'
 
 export interface OrderFormValues {
   loadingNodeId: string
@@ -15,9 +15,13 @@ export interface OrderFormValues {
   deliveryDeadline: string
   estimatedLoadingMin: string
   estimatedUnloadingMin: string
+  routeMode: RouteMode
+  avoidTolls: boolean
 }
 
-export type OrderFormErrors = Partial<Record<keyof OrderFormValues, string>>
+export type OrderTextField = Exclude<keyof OrderFormValues, 'routeMode' | 'avoidTolls'>
+
+export type OrderFormErrors = Partial<Record<OrderTextField, string>>
 
 export const emptyOrderForm: OrderFormValues = {
   loadingNodeId: '',
@@ -29,15 +33,11 @@ export const emptyOrderForm: OrderFormValues = {
   deliveryDeadline: '',
   estimatedLoadingMin: '',
   estimatedUnloadingMin: '',
+  routeMode: 'SHORTEST',
+  avoidTolls: false,
 }
 
-export function toDateTimeLocal(date: Date): string {
-  const pad = (n: number) => String(n).padStart(2, '0')
-  return (
-    `${date.getFullYear()}-${pad(date.getMonth() + 1)}-${pad(date.getDate())}` +
-    `T${pad(date.getHours())}:${pad(date.getMinutes())}`
-  )
-}
+export { toDateTimeLocal } from '@/shared/lib/dateTimeLocal.ts'
 
 function optionalMinutesValid(value: string): boolean {
   return value.trim() === '' || parseNonNegativeInteger(value) !== null
@@ -101,5 +101,7 @@ export function formToOrderRequest(values: OrderFormValues): TransportOrderReque
     deliveryDeadline: `${values.deliveryDeadline}:00`,
     estimatedLoadingMin: parseNonNegativeInteger(values.estimatedLoadingMin),
     estimatedUnloadingMin: parseNonNegativeInteger(values.estimatedUnloadingMin),
+    routeMode: values.routeMode,
+    avoidTolls: values.avoidTolls,
   }
 }

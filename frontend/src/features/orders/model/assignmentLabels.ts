@@ -45,4 +45,5 @@ export const rejectionReasonLabels: Record<RejectionReason, string> = {
   LATE_LOADING: 'Nie zdąży na załadunek',
   LATE_DELIVERY: 'Nie zdąży z dostawą',
   WEEKLY_LIMIT: 'Przekroczyłby tygodniowy limit jazdy (56 h)',
+  FORTNIGHT_LIMIT: 'Przekroczyłby limit jazdy w dwóch tygodniach (90 h)',
 }

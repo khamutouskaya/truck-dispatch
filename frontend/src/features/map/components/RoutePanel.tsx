@@ -1,17 +1,21 @@
 import { useState } from 'react'
 import Button from '@mui/material/Button'
+import Checkbox from '@mui/material/Checkbox'
 import FormControlLabel from '@mui/material/FormControlLabel'
 import MenuItem from '@mui/material/MenuItem'
 import Stack from '@mui/material/Stack'
 import Switch from '@mui/material/Switch'
+import ToggleButton from '@mui/material/ToggleButton'
+import ToggleButtonGroup from '@mui/material/ToggleButtonGroup'
 import TextField from '@mui/material/TextField'
 import Typography from '@mui/material/Typography'
 import ErrorAlert from '@/shared/components/ErrorAlert.tsx'
 import SearchSelect from '@/shared/components/SearchSelect.tsx'
 import { space } from '@/shared/styles/tokens.ts'
 import { compareRoutes } from '../api/mapApi.ts'
+import { routeModeLabels } from '../model/mapLabels.ts'
 import { emptyRouteForm, toRouteQuery, type RouteFormValues } from '../model/routeForm.ts'
-import type { MapVehicle, RoadNode, RouteResponse } from '../model/types.ts'
+import type { MapVehicle, RoadNode, RouteMode, RouteResponse } from '../model/types.ts'
 import RouteComparisonTable from './RouteComparisonTable.tsx'
 
 interface RoutePanelProps {
@@ -92,6 +96,25 @@ function RoutePanel({ nodes, vehicles, routes, onRoutesChange }: RoutePanelProps
       <FormControlLabel
         control={<Switch checked={values.loaded} onChange={(e) => change({ loaded: e.target.checked })} />}
         label={values.loaded ? 'Z pełnym ładunkiem' : 'Pusty'}
+      />
+      <ToggleButtonGroup
+        exclusive
+        fullWidth
+        size="small"
+        value={values.mode}
+        onChange={(_, mode: RouteMode | null) => mode !== null && change({ mode })}
+      >
+        {(['SHORTEST', 'FASTEST'] as const).map((mode) => (
+          <ToggleButton key={mode} value={mode}>
+            {routeModeLabels[mode]}
+          </ToggleButton>
+        ))}
+      </ToggleButtonGroup>
+      <FormControlLabel
+        control={
+          <Checkbox checked={values.avoidTolls} onChange={(e) => change({ avoidTolls: e.target.checked })} />
+        }
+        label="Bez dróg płatnych"
       />
       <Stack direction="row" spacing={`${space.md}px`}>
         <Button variant="contained" onClick={handleSearch} disabled={query === null || busy}>

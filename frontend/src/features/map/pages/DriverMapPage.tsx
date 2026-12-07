@@ -45,7 +45,7 @@ function DriverMapPage() {
             </RoadMap>
           }
           below={
-            <SectionCard title="Legenda">
+            <SectionCard plain title="Legenda">
               <MapLegend showDrivers={false} showLines={false} />
             </SectionCard>
           }

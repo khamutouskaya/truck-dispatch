@@ -22,6 +22,8 @@ function driver(
     drivingTimeTodayMin: 0,
     drivingTimeWeekMin: 0,
     continuousDrivingMin: 0,
+    extendedDaysWeek: 0,
+    drivingTimeLastWeekMin: 0,
     birthDate: null,
     pesel: null,
     idDocumentNumber: null,

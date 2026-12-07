@@ -4,6 +4,8 @@ import type {
   AssignmentDecision,
   OrderRoute,
   RoadNode,
+  TollComparison,
+  TollComparisonQuery,
   TransportOrder,
   TransportOrderRequest,
 } from '../model/types.ts'
@@ -22,6 +24,11 @@ export async function getOrder(id: number): Promise<TransportOrder> {
 
 export async function createOrder(request: TransportOrderRequest): Promise<TransportOrder> {
   const response = await httpClient.post<TransportOrder>(ORDERS_URL, request)
+  return response.data
+}
+
+export async function getTollComparison(query: TollComparisonQuery): Promise<TollComparison> {
+  const response = await httpClient.get<TollComparison>(`${ORDERS_URL}/toll-comparison`, { params: query })
   return response.data
 }
 

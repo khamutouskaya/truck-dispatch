@@ -66,7 +66,9 @@ const messages: Record<string, (params: Params) => string> = {
   NO_ROUTE_FOR_VEHICLE: (p) =>
     `Brak trasy z ${text(p, 'from')} do ${text(p, 'to')} dla pojazdu ${text(p, 'registrationNumber')} ` +
     `(wysokość ${formatDecimal(number(p, 'heightM') ?? 0, 1)} m, masa ${formatDecimal(number(p, 'weightT') ?? 0, 1)} t): ` +
-    'po drodze są ograniczenia wysokości lub masy.',
+    (p.avoidTolls === true
+      ? 'po drodze są ograniczenia wysokości lub masy albo drogi płatne, które wykluczono.'
+      : 'po drodze są ograniczenia wysokości lub masy.'),
   ORDER_NOT_NEW: (p) =>
     `Przydział można uruchomić tylko dla zleceń „Nowe” — to zlecenie ma status „${orderStatus(p)}”.`,
   ORDER_NOT_EDITABLE: (p) =>
@@ -79,6 +81,8 @@ const messages: Record<string, (params: Params) => string> = {
   NO_VEHICLE_FOR_CARGO: noVehicleForCargo,
   VEHICLE_HAS_OTHER_DRIVER: (p) =>
     `Pojazd ${text(p, 'registrationNumber')} prowadzi już ${text(p, 'driverName')}. Wybierz wolny pojazd.`,
+  CLOSURE_END_NOT_AFTER_START: (p) =>
+    `Koniec zamknięcia (${formatDateTime(text(p, 'endAt'))}) musi być później niż początek (${formatDateTime(text(p, 'startAt'))}).`,
   VEHICLE_LOCKED_DURING_ORDER: (p) =>
     `${text(p, 'driverName')} realizuje teraz zlecenie — przypisanie kierowcy do pojazdu można zmienić dopiero po jego zakończeniu.`,
   LOADING_DEADLINE_PASSED: (p) =>

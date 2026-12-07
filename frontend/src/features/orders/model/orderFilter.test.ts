@@ -24,6 +24,8 @@ function order(
     deliveryDeadline: '2026-11-19T10:00:00',
     estimatedLoadingMin: null,
     estimatedUnloadingMin: null,
+    routeMode: 'SHORTEST',
+    avoidTolls: false,
     status,
     assignedDriverId: driverName === null ? null : 1,
     assignedDriverName: driverName,

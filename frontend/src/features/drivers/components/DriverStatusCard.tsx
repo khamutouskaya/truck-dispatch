@@ -7,7 +7,7 @@ import SectionCard from '@/shared/components/SectionCard.tsx'
 import { formatMinutes } from '@/shared/lib/format.ts'
 import { space } from '@/shared/styles/tokens.ts'
 import { updateDriverStatus } from '../api/driversApi.ts'
-import { drivingLimits } from '../model/driverProfile.ts'
+import { drivingLimits, extendedDaysLabel } from '../model/driverProfile.ts'
 import type { Driver, DriverStatus } from '../model/types.ts'
 import DriverLocation from './DriverLocation.tsx'
 import DriverStatusSelect from './DriverStatusSelect.tsx'
@@ -50,6 +50,7 @@ function DriverStatusCard({ driver, onChanged }: DriverStatusCardProps) {
               label: limit.label,
               value: `${formatMinutes(limit.usedMin)} z ${formatMinutes(limit.limitMin)} (zostało ${formatMinutes(limit.remainingMin)})`,
             })),
+            { label: 'Dni przedłużone do 10 h w tygodniu', value: extendedDaysLabel(driver) },
           ]}
         />
       </Stack>

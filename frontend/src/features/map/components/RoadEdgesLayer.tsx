@@ -1,6 +1,6 @@
 import { Fragment, useMemo } from 'react'
 import { Polyline, Popup, Tooltip } from 'react-leaflet'
-import { delayColor, delayLevel, roadTypeLabels, roadTypeWeights } from '../model/mapLabels.ts'
+import { roadColor, roadTypeLabels, roadTypeWeights } from '../model/mapLabels.ts'
 import { toRoadSegments } from '../model/roadSegments.ts'
 import type { RoadEdge } from '../model/types.ts'
 import RoadEdgePopup from './RoadEdgePopup.tsx'
@@ -11,9 +11,10 @@ interface RoadEdgesLayerProps {
   edges: RoadEdge[]
   dimmed: boolean
   clickable: boolean
+  onCloseRoad?: (edge: RoadEdge) => void
 }
 
-function RoadEdgesLayer({ edges, dimmed, clickable }: RoadEdgesLayerProps) {
+function RoadEdgesLayer({ edges, dimmed, clickable, onCloseRoad }: RoadEdgesLayerProps) {
   const segments = useMemo(() => toRoadSegments(edges), [edges])
 
   return segments.map((segment) => {
@@ -24,7 +25,7 @@ function RoadEdgesLayer({ edges, dimmed, clickable }: RoadEdgesLayerProps) {
           positions={forward.geometryLatLon}
           interactive={false}
           pathOptions={{
-            color: delayColor(delayLevel(segment.delayFactor)),
+            color: roadColor(forward.roadType, segment.delayFactor),
             weight: roadTypeWeights[forward.roadType],
             opacity: dimmed ? 0.3 : 0.85,
           }}
@@ -32,7 +33,11 @@ function RoadEdgesLayer({ edges, dimmed, clickable }: RoadEdgesLayerProps) {
         <Polyline
           positions={forward.geometryLatLon}
           interactive={clickable}
-          pathOptions={{ color: delayColor(delayLevel(segment.delayFactor)), weight: ROAD_CLICK_AREA_PX, opacity: 0 }}
+          pathOptions={{
+            color: roadColor(forward.roadType, segment.delayFactor),
+            weight: ROAD_CLICK_AREA_PX,
+            opacity: 0,
+          }}
         >
           <Tooltip sticky>
             <strong>
@@ -42,7 +47,11 @@ function RoadEdgesLayer({ edges, dimmed, clickable }: RoadEdgesLayerProps) {
             {roadTypeLabels[forward.roadType]} · kliknij, aby zobaczyć szczegóły
           </Tooltip>
           <Popup>
-            <RoadEdgePopup forward={forward} backward={backward} />
+            <RoadEdgePopup
+              forward={forward}
+              backward={backward}
+              onCloseRoad={onCloseRoad === undefined ? undefined : () => onCloseRoad(forward)}
+            />
           </Popup>
         </Polyline>
       </Fragment>

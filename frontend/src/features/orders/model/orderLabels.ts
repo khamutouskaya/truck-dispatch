@@ -1,5 +1,6 @@
 import type { StatusTone } from '@/shared/styles/tokens.ts'
-import type { OrderStatus, RoadType, RouteLeg, VehicleType } from './types.ts'
+import type { StopRole } from './orderRoute.ts'
+import type { OrderStatus, RoadType, RouteLeg, RouteMode, VehicleType } from './types.ts'
 
 export const orderStatuses: OrderStatus[] = ['NEW', 'ASSIGNED', 'IN_PROGRESS', 'DONE', 'CANCELLED']
 
@@ -44,4 +45,22 @@ export const roadTypeLabels: Record<RoadType, string> = {
 export const routeLegLabels: Record<RouteLeg, string> = {
   EMPTY: 'dojazd pusty',
   LOADED: 'z ładunkiem',
+}
+
+export const routeModes: RouteMode[] = ['SHORTEST', 'FASTEST']
+
+export const routeModeLabels: Record<RouteMode, string> = {
+  SHORTEST: 'Najkrótsza',
+  FASTEST: 'Najszybsza',
+}
+
+export function tollPolicyLabel(avoidTolls: boolean): string {
+  return avoidTolls ? 'bez dróg płatnych' : 'dozwolone'
+}
+
+export const stopRoleLabels: Record<StopRole, string> = {
+  start: 'start kierowcy',
+  loading: 'załadunek',
+  unloading: 'rozładunek',
+  via: '',
 }

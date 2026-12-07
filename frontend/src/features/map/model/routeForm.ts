@@ -1,10 +1,12 @@
-import type { RouteQuery } from './types.ts'
+import type { RouteMode, RouteQuery } from './types.ts'
 
 export interface RouteFormValues {
   fromNodeId: string
   toNodeId: string
   vehicleId: string
   loaded: boolean
+  mode: RouteMode
+  avoidTolls: boolean
 }
 
 export const emptyRouteForm: RouteFormValues = {
@@ -12,6 +14,8 @@ export const emptyRouteForm: RouteFormValues = {
   toNodeId: '',
   vehicleId: '',
   loaded: true,
+  mode: 'SHORTEST',
+  avoidTolls: false,
 }
 
 export function toRouteQuery(values: RouteFormValues): RouteQuery | null {
@@ -26,5 +30,7 @@ export function toRouteQuery(values: RouteFormValues): RouteQuery | null {
     toNodeId: Number(values.toNodeId),
     vehicleId: Number(values.vehicleId),
     loaded: values.loaded,
+    mode: values.mode,
+    avoidTolls: values.avoidTolls,
   }
 }

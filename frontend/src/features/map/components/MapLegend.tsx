@@ -2,6 +2,8 @@ import Stack from '@mui/material/Stack'
 import { space, statusTones } from '@/shared/styles/tokens.ts'
 import {
   delayColor,
+  fastRoadColor,
+  otherRoadColor,
   delayLevelLabels,
   driverStatusLabels,
   driverStatusTones,
@@ -19,13 +21,15 @@ interface MapLegendProps {
   showLines: boolean
 }
 
-const delayLevels: DelayLevel[] = ['free', 'slow', 'jam']
+const delayLevels: DelayLevel[] = ['slow', 'jam']
 const driverStatuses: DriverStatus[] = ['AVAILABLE', 'ON_ROUTE', 'RESTING', 'OFF_DUTY']
 
 function MapLegend({ showDrivers, showLines }: MapLegendProps) {
   return (
     <Stack direction="row" sx={{ flexWrap: 'wrap', columnGap: `${space.xxl}px`, rowGap: `${space.lg}px` }}>
-      <LegendGroup title="Drogi (delayFactor)">
+      <LegendGroup title="Drogi">
+        <LegendItem color={fastRoadColor} label="autostrady i drogi ekspresowe" shape="line" />
+        <LegendItem color={otherRoadColor} label="drogi krajowe i wojewódzkie" shape="line" />
         {delayLevels.map((level) => (
           <LegendItem key={level} color={delayColor(level)} label={delayLevelLabels[level]} shape="line" />
         ))}

@@ -24,6 +24,7 @@ import OrderSummaryCard from '../components/OrderSummaryCard.tsx'
 import RejectedDriversTable from '../components/RejectedDriversTable.tsx'
 import RouteEdgesTable from '../components/RouteEdgesTable.tsx'
 import { decisionOutcome } from '../model/decisionOutcome.ts'
+import { extensionNotice } from '../model/extensionNotice.ts'
 import { isLoadingDeadlinePassed } from '../model/loadingDeadline.ts'
 import { plannedTrip } from '../model/orderRoute.ts'
 
@@ -91,6 +92,8 @@ function OrderDetailsPage() {
   const deadlinePassed = isLoadingDeadlinePassed(current, now)
   const outcome =
     !decision.loading && decision.error === null ? decisionOutcome(decision.data) : null
+  const tenHourDay =
+    current.status === 'ASSIGNED' || current.status === 'IN_PROGRESS' ? extensionNotice(decision.data) : null
   const planned = plannedTrip(decision.data)
   const routeEdges = route.data?.edges ?? []
 
@@ -127,6 +130,7 @@ function OrderDetailsPage() {
           przydział nie jest możliwy. Utwórz nowe zlecenie z aktualnymi terminami albo anuluj to.
         </Alert>
       )}
+      {tenHourDay !== null && <Alert severity="warning">{tenHourDay}</Alert>}
       {assignError !== null && <ErrorAlert error={assignError} />}
 
       <OrderStatusCard order={current} />

@@ -7,6 +7,9 @@ import type {
   MyProfile,
   OrderPlannedRoute,
   OrderTrack,
+  RoadClosure,
+  RoadClosureCreated,
+  RoadClosureRequest,
   RoadEdge,
   RoadNode,
   RouteAlgorithm,
@@ -69,4 +72,18 @@ export async function getMyProfile(): Promise<MyProfile> {
 export async function getOrderPlannedRoute(orderId: number): Promise<OrderPlannedRoute> {
   const response = await httpClient.get<OrderPlannedRoute>(`/api/orders/${orderId}/route`)
   return response.data
+}
+
+export async function getClosures(): Promise<RoadClosure[]> {
+  const response = await httpClient.get<RoadClosure[]>('/api/closures')
+  return response.data
+}
+
+export async function createClosure(request: RoadClosureRequest): Promise<RoadClosureCreated> {
+  const response = await httpClient.post<RoadClosureCreated>('/api/closures', request)
+  return response.data
+}
+
+export async function deleteClosure(id: number): Promise<void> {
+  await httpClient.delete(`/api/closures/${id}`)
 }

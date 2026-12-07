@@ -1,5 +1,5 @@
 import { describe, expect, it } from 'vitest'
-import { delayLevel, hasTrack, isTrackLive } from './mapLabels.ts'
+import { delayColor, delayLevel, fastRoadColor, hasTrack, isTrackLive, otherRoadColor, roadColor } from './mapLabels.ts'
 
 describe('delayLevel', () => {
   it('splits delayFactor into three levels', () => {
@@ -12,6 +12,21 @@ describe('delayLevel', () => {
 
   it('treats a road faster than forecast as free', () => {
     expect(delayLevel(0.9)).toBe('free')
+  })
+})
+
+describe('roadColor', () => {
+  it('separates motorways and expressways from other roads', () => {
+    expect(roadColor('MOTORWAY', 1.0)).toBe(fastRoadColor)
+    expect(roadColor('EXPRESSWAY', 1.0)).toBe(fastRoadColor)
+    expect(roadColor('NATIONAL', 1.0)).toBe(otherRoadColor)
+    expect(roadColor('REGIONAL', 1.0)).toBe(otherRoadColor)
+    expect(fastRoadColor).not.toBe(otherRoadColor)
+  })
+
+  it('shows learned delays on any road', () => {
+    expect(roadColor('MOTORWAY', 1.2)).toBe(delayColor('slow'))
+    expect(roadColor('NATIONAL', 1.4)).toBe(delayColor('jam'))
   })
 })
 

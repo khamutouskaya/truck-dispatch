@@ -19,6 +19,8 @@ const validForm: OrderFormValues = {
   deliveryDeadline: '2026-11-19T10:00',
   estimatedLoadingMin: '',
   estimatedUnloadingMin: '30',
+  routeMode: 'FASTEST',
+  avoidTolls: true,
 }
 
 describe('toDateTimeLocal', () => {
@@ -81,6 +83,17 @@ describe('formToOrderRequest', () => {
       deliveryDeadline: '2026-11-19T10:00:00',
       estimatedLoadingMin: null,
       estimatedUnloadingMin: 30,
+      routeMode: 'FASTEST',
+      avoidTolls: true,
     })
+  })
+
+  it('sends the shortest route with toll roads allowed by default', () => {
+    const request = formToOrderRequest({ ...validForm, routeMode: emptyOrderForm.routeMode, avoidTolls: false })
+
+    expect(emptyOrderForm.routeMode).toBe('SHORTEST')
+    expect(emptyOrderForm.avoidTolls).toBe(false)
+    expect(request.routeMode).toBe('SHORTEST')
+    expect(request.avoidTolls).toBe(false)
   })
 })

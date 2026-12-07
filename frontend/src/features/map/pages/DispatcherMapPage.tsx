@@ -9,7 +9,10 @@ import { MAP_ORDER_PARAM } from '@/shared/config/paths.ts'
 import { useApi } from '@/shared/hooks/useApi.ts'
 import { useAutoReload } from '@/shared/hooks/useAutoReload.ts'
 import { layout } from '@/shared/styles/tokens.ts'
-import { getDrivers, getOrders, getRoadEdges, getRoadNodes, getVehicles } from '../api/mapApi.ts'
+import { getClosures, getDrivers, getOrders, getRoadEdges, getRoadNodes, getVehicles } from '../api/mapApi.ts'
+import ClosureFormDialog from '../components/ClosureFormDialog.tsx'
+import ClosuresLayer from '../components/ClosuresLayer.tsx'
+import ClosuresPanel from '../components/ClosuresPanel.tsx'
 import DriverPlacementPanel from '../components/DriverPlacementPanel.tsx'
 import DriversLayer from '../components/DriversLayer.tsx'
 import LayerToggles, { type VisibleLayers } from '../components/LayerToggles.tsx'
@@ -29,7 +32,7 @@ import { useOrderPlannedRoute } from '../hooks/useOrderPlannedRoute.ts'
 import { useOrderTrack } from '../hooks/useOrderTrack.ts'
 import { emptyPlacement, roundPoint, type Placement } from '../model/driverPlacement.ts'
 import { driverPositions } from '../model/driverPositions.ts'
-import type { RouteResponse } from '../model/types.ts'
+import type { RoadEdge, RouteResponse } from '../model/types.ts'
 
 const REFRESH_MS = 10_000
 
@@ -39,12 +42,14 @@ function DispatcherMapPage() {
   const drivers = useApi(getDrivers)
   const vehicles = useApi(getVehicles)
   const orders = useApi(getOrders)
+  const closures = useApi(getClosures)
   useAutoReload(drivers.reload, REFRESH_MS)
   useAutoReload(orders.reload, REFRESH_MS)
 
   const [layers, setLayers] = useState<VisibleLayers>({ roads: true, nodes: true, drivers: true })
   const [routes, setRoutes] = useState<RouteResponse[] | null>(null)
   const [placement, setPlacement] = useState<Placement>(emptyPlacement)
+  const [closingEdge, setClosingEdge] = useState<RoadEdge | null>(null)
 
   const [searchParams, setSearchParams] = useSearchParams()
   const orderParam = searchParams.get(MAP_ORDER_PARAM)
@@ -59,7 +64,7 @@ function DispatcherMapPage() {
 
   const route = routes?.find((r) => r.algorithm === 'ASTAR') ?? null
   const picking = placement.driverId !== null
-  const errors = [nodes, edges, drivers, vehicles, orders].filter((state) => state.error !== null)
+  const errors = [nodes, edges, drivers, vehicles, orders, closures].filter((state) => state.error !== null)
 
   return (
     <Stack spacing={`${layout.blockGapPx}px`}>
@@ -72,7 +77,7 @@ function DispatcherMapPage() {
       ) : (
         <MapSidePanel
           below={
-            <SectionCard title="Legenda">
+            <SectionCard plain title="Legenda">
               <MapLegend showDrivers showLines />
             </SectionCard>
           }
@@ -83,8 +88,10 @@ function DispatcherMapPage() {
                   edges={edges.data}
                   dimmed={route !== null || track !== null || plannedRoute !== null}
                   clickable={!picking}
+                  onCloseRoad={setClosingEdge}
                 />
               )}
+              {layers.roads && closures.data !== null && <ClosuresLayer closures={closures.data} edges={edges.data} />}
               {layers.nodes && <RoadNodesLayer nodes={nodes.data} />}
               {plannedRoute !== null && <PlannedRouteLayer route={plannedRoute} />}
               {track !== null && <TrackLayer track={track} />}
@@ -103,10 +110,10 @@ function DispatcherMapPage() {
             </RoadMap>
           }
         >
-          <SectionCard title="Warstwy">
+          <SectionCard plain title="Warstwy">
             <LayerToggles layers={layers} onChange={setLayers} />
           </SectionCard>
-          <SectionCard title="Ślad GPS zlecenia">
+          <SectionCard plain title="Ślad GPS zlecenia">
             <TrackPanel
               orders={orders.data ?? []}
               orderId={trackOrderId}
@@ -115,7 +122,7 @@ function DispatcherMapPage() {
               error={trackError}
             />
           </SectionCard>
-          <SectionCard title="Położenie kierowcy">
+          <SectionCard plain title="Położenie kierowcy">
             <DriverPlacementPanel
               drivers={drivers.data ?? []}
               placement={placement}
@@ -123,7 +130,10 @@ function DispatcherMapPage() {
               onSaved={drivers.reload}
             />
           </SectionCard>
-          <SectionCard title="Wyznacz trasę">
+          <SectionCard plain title="Zamknięcia dróg">
+            <ClosuresPanel closures={closures.data ?? []} onChanged={closures.reload} />
+          </SectionCard>
+          <SectionCard plain title="Wyznacz trasę">
             <RoutePanel
               nodes={nodes.data}
               vehicles={vehicles.data ?? []}
@@ -132,6 +142,9 @@ function DispatcherMapPage() {
             />
           </SectionCard>
         </MapSidePanel>
+      )}
+      {closingEdge !== null && (
+        <ClosureFormDialog edge={closingEdge} onClose={() => setClosingEdge(null)} onCreated={closures.reload} />
       )}
     </Stack>
   )

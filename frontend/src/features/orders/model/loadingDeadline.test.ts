@@ -16,6 +16,8 @@ function order(status: OrderStatus, loadingDeadline: string): TransportOrder {
     deliveryDeadline: '2026-11-21T10:00:00',
     estimatedLoadingMin: null,
     estimatedUnloadingMin: null,
+    routeMode: 'SHORTEST',
+    avoidTolls: false,
     status,
     assignedDriverId: null,
     assignedDriverName: null,

@@ -10,12 +10,13 @@ import { orderDetailsPath } from '@/shared/config/paths.ts'
 import { useApi } from '@/shared/hooks/useApi.ts'
 import { useAutoReload } from '@/shared/hooks/useAutoReload.ts'
 import { layout } from '@/shared/styles/tokens.ts'
-import { getOrders, getRoadNodes } from '../api/ordersApi.ts'
+import { getLatestDecision, getOrders, getRoadNodes } from '../api/ordersApi.ts'
 import CancelOrderDialog from '../components/CancelOrderDialog.tsx'
 import OrderFormDialog from '../components/OrderFormDialog.tsx'
 import OrdersFilterBar from '../components/OrdersFilterBar.tsx'
 import OrdersTable from '../components/OrdersTable.tsx'
 import { creationResult, type CreationResult } from '../model/creationResult.ts'
+import { extensionNotice } from '../model/extensionNotice.ts'
 import { emptyOrderFilter, filterOrders, newestFirst, type OrderFilter } from '../model/orderFilter.ts'
 import type { TransportOrder } from '../model/types.ts'
 
@@ -34,6 +35,7 @@ function OrdersPage() {
   const [dialog, setDialog] = useState<DialogState>({ kind: 'closed' })
   const [filter, setFilter] = useState<OrderFilter>(emptyOrderFilter)
   const [result, setResult] = useState<CreationResult | null>(null)
+  const [notice, setNotice] = useState<string | null>(null)
 
   const visibleOrders = orders === null ? null : newestFirst(filterOrders(orders, filter))
 
@@ -41,10 +43,17 @@ function OrdersPage() {
     setDialog({ kind: 'closed' })
   }
 
-  function handleCreated(order: TransportOrder) {
+  async function handleCreated(order: TransportOrder) {
     closeDialog()
     setResult(creationResult(order))
     reload()
+    if (order.status === 'ASSIGNED') {
+      try {
+        setNotice(extensionNotice(await getLatestDecision(order.id)))
+      } catch {
+        setNotice(null)
+      }
+    }
   }
 
   function handleCancelled() {
@@ -70,6 +79,11 @@ function OrdersPage() {
         }
       />
 
+      {notice !== null && (
+        <Alert severity="warning" onClose={() => setNotice(null)}>
+          {notice}
+        </Alert>
+      )}
       {result !== null && (
         <Alert severity={result.severity} onClose={() => setResult(null)}>
           {result.message}

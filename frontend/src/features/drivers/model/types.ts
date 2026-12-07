@@ -15,6 +15,8 @@ export interface Driver {
   drivingTimeTodayMin: number
   drivingTimeWeekMin: number
   continuousDrivingMin: number
+  extendedDaysWeek: number
+  drivingTimeLastWeekMin: number
   birthDate: string | null
   pesel: string | null
   idDocumentNumber: string | null

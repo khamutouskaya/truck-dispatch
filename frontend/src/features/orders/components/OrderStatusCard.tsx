@@ -2,7 +2,6 @@ import DetailList from '@/shared/components/DetailList.tsx'
 import SectionCard from '@/shared/components/SectionCard.tsx'
 import { formatDateTime } from '@/shared/lib/format.ts'
 import type { TransportOrder } from '../model/types.ts'
-import OrderDriverCell from './OrderDriverCell.tsx'
 import OrderStatusLabel from './OrderStatusLabel.tsx'
 
 interface OrderStatusCardProps {
@@ -15,7 +14,8 @@ function OrderStatusCard({ order }: OrderStatusCardProps) {
       <DetailList
         items={[
           { label: 'Status', value: <OrderStatusLabel status={order.status} /> },
-          { label: 'Kierowca i pojazd', value: <OrderDriverCell order={order} /> },
+          { label: 'Kierowca', value: order.assignedDriverName ?? 'nieprzydzielone' },
+          { label: 'Pojazd', value: order.assignedVehicleRegistration ?? '—' },
           { label: 'Utworzono', value: formatDateTime(order.createdAt) },
         ]}
       />

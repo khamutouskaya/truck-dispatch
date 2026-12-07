@@ -5,7 +5,7 @@ import DetailList, { type DetailItem } from '@/shared/components/DetailList.tsx'
 import SectionCard from '@/shared/components/SectionCard.tsx'
 import { formatDateTime, formatMinutes, formatQuantity } from '@/shared/lib/format.ts'
 import { colors, space } from '@/shared/styles/tokens.ts'
-import { vehicleTypeLabels } from '../model/orderLabels.ts'
+import { routeModeLabels, tollPolicyLabel, vehicleTypeLabels } from '../model/orderLabels.ts'
 import type { TransportOrder } from '../model/types.ts'
 
 interface OrderSummaryCardProps {
@@ -42,6 +42,13 @@ function OrderSummaryCard({ order }: OrderSummaryCardProps) {
         { label: 'Nadwozie', value: vehicleTypeLabels[order.requiredVehicleType] },
       ],
     },
+    {
+      title: 'Trasa',
+      items: [
+        { label: 'Wybór trasy', value: routeModeLabels[order.routeMode] },
+        { label: 'Drogi płatne', value: tollPolicyLabel(order.avoidTolls) },
+      ],
+    },
   ]
 
   return (
@@ -49,7 +56,7 @@ function OrderSummaryCard({ order }: OrderSummaryCardProps) {
       <Box
         sx={{
           display: 'grid',
-          gridTemplateColumns: { xs: '1fr', md: 'repeat(3, 1fr)' },
+          gridTemplateColumns: { xs: '1fr', md: 'repeat(2, 1fr)', lg: 'repeat(4, 1fr)' },
           gap: `${space.xl}px`,
         }}
       >

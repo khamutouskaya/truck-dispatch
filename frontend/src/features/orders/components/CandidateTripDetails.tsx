@@ -23,6 +23,7 @@ function CandidateTripDetails({ trip }: CandidateTripDetailsProps) {
         { label: 'Koniec rozładunku', value: formatDateTime(trip.finish) },
         { label: 'Przerwy 45 min', value: trip.breakCount },
         { label: 'Odpoczynki 11 h', value: trip.restCount },
+        { label: 'Dzień przedłużony do 10 h', value: trip.extensionCount ? 'tak' : 'nie' },
         { label: 'Zapas jazdy na dziś', value: minutes(trip.remainingDrivingTodayMin) },
       ]}
     />

@@ -16,6 +16,8 @@ export interface MyDriver {
   drivingTimeTodayMin: number
   drivingTimeWeekMin: number
   continuousDrivingMin: number
+  extendedDaysWeek: number
+  drivingTimeLastWeekMin: number
 }
 
 export interface MyVehicle {

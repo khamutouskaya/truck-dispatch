@@ -1,5 +1,5 @@
 import { colors, statusTones, type StatusTone } from '@/shared/styles/tokens.ts'
-import type { DriverStatus, OrderStatus, RoadType, RouteAlgorithm, SurfaceQuality, Terrain } from './types.ts'
+import type { DriverStatus, OrderStatus, RoadType, RouteAlgorithm, RouteMode, Terrain } from './types.ts'
 
 export type DelayLevel = 'free' | 'slow' | 'jam'
 
@@ -35,6 +35,21 @@ export const roadTypeLabels: Record<RoadType, string> = {
   NATIONAL: 'droga krajowa',
   REGIONAL: 'droga wojewódzka',
   LOCAL: 'droga lokalna',
+}
+
+export function isFastRoad(roadType: RoadType): boolean {
+  return roadType === 'MOTORWAY' || roadType === 'EXPRESSWAY'
+}
+
+export const fastRoadColor = statusTones.positive.text
+export const otherRoadColor = statusTones.neutral.text
+
+export function roadColor(roadType: RoadType, delayFactor: number): string {
+  const level = delayLevel(delayFactor)
+  if (level !== 'free') {
+    return delayColor(level)
+  }
+  return isFastRoad(roadType) ? fastRoadColor : otherRoadColor
 }
 
 export const roadTypeWeights: Record<RoadType, number> = {
@@ -93,14 +108,15 @@ export const trackColor = colors.primary
 
 export const highlightedDriverColor = colors.danger
 
-export const surfaceLabels: Record<SurfaceQuality, string> = {
-  GOOD: 'dobra',
-  AVERAGE: 'średnia',
-  POOR: 'słaba',
-}
-
 export const terrainLabels: Record<Terrain, string> = {
   FLAT: 'płaski',
   HILLY: 'pagórkowaty',
   MOUNTAIN: 'górski',
 }
+
+export const routeModeLabels: Record<RouteMode, string> = {
+  SHORTEST: 'Najkrótsza',
+  FASTEST: 'Najszybsza',
+}
+
+export const closureColor = statusTones.negative.text

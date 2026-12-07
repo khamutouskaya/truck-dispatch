@@ -44,7 +44,7 @@ function WeightsEditor({ weights, onSaved }: WeightsEditorProps) {
   }
 
   return (
-    <SectionCard title="Wagi kryteriów K1–K5">
+    <SectionCard plain title="Wagi kryteriów K1–K5">
       <Stack spacing={`${space.xl}px`}>
         {weightKeys.map((key) => (
           <WeightSlider

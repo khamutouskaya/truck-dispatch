@@ -2,6 +2,31 @@ export type OrderStatus = 'NEW' | 'ASSIGNED' | 'IN_PROGRESS' | 'DONE' | 'CANCELL
 
 export type VehicleType = 'TILT' | 'REFRIGERATOR' | 'TANKER' | 'FLATBED' | 'CONTAINER'
 
+export type RouteMode = 'FASTEST' | 'SHORTEST'
+
+export interface RouteVariant {
+  distanceKm: number
+  timeMin: number
+  tollDistanceKm: number
+  nodeNames: string[]
+}
+
+export interface TollComparison {
+  routeMode: RouteMode
+  withTolls: RouteVariant | null
+  withoutTolls: RouteVariant | null
+  extraDistanceKm: number | null
+  extraTimeMin: number | null
+  extraDistancePct: number | null
+}
+
+export interface TollComparisonQuery {
+  loadingNodeId: number
+  unloadingNodeId: number
+  cargoWeightKg: number
+  routeMode: RouteMode
+}
+
 export interface TransportOrder {
   id: number
   loadingNodeId: number
@@ -15,6 +40,8 @@ export interface TransportOrder {
   deliveryDeadline: string
   estimatedLoadingMin: number | null
   estimatedUnloadingMin: number | null
+  routeMode: RouteMode
+  avoidTolls: boolean
   status: OrderStatus
   assignedDriverId: number | null
   assignedDriverName: string | null
@@ -32,6 +59,8 @@ export interface TransportOrderRequest {
   deliveryDeadline: string
   estimatedLoadingMin: number | null
   estimatedUnloadingMin: number | null
+  routeMode: RouteMode
+  avoidTolls: boolean
 }
 
 export interface RoadNode {
@@ -50,6 +79,7 @@ export type RejectionReason =
   | 'LATE_LOADING'
   | 'LATE_DELIVERY'
   | 'WEEKLY_LIMIT'
+  | 'FORTNIGHT_LIMIT'
 
 export interface CriterionInfo {
   name: string
@@ -73,6 +103,7 @@ export interface TripSummary {
   finish: string
   breakCount: number
   restCount: number
+  extensionCount?: number
   remainingDrivingTodayMin: number
 }
 

@@ -1,13 +1,15 @@
 import Box from '@mui/material/Box'
+import Button from '@mui/material/Button'
 import Typography from '@mui/material/Typography'
 import { formatDecimal, formatMinutes } from '@/shared/lib/format.ts'
 import { space } from '@/shared/styles/tokens.ts'
-import { roadTypeLabels, surfaceLabels, terrainLabels } from '../model/mapLabels.ts'
+import { roadTypeLabels, terrainLabels } from '../model/mapLabels.ts'
 import type { RoadEdge } from '../model/types.ts'
 
 interface RoadEdgePopupProps {
   forward: RoadEdge
   backward: RoadEdge | null
+  onCloseRoad?: () => void
 }
 
 function limit(value: number | null, unit: string): string {
@@ -18,12 +20,13 @@ function directionFactor(edge: RoadEdge): string {
   return `${edge.fromNodeName} → ${edge.toNodeName}: ${formatDecimal(edge.delayFactor, 2)}`
 }
 
-function RoadEdgePopup({ forward, backward }: RoadEdgePopupProps) {
+function RoadEdgePopup({ forward, backward, onCloseRoad }: RoadEdgePopupProps) {
   const rows: [string, string][] = [
     ['Typ drogi', roadTypeLabels[forward.roadType]],
-    ['Nawierzchnia', surfaceLabels[forward.surfaceQuality]],
     ['Teren', terrainLabels[forward.terrain]],
     ['Długość', `${formatDecimal(forward.distanceKm, 1)} km`],
+    ['Podjazdy / zjazdy', `+${Math.round(forward.ascentM)} m / −${Math.round(forward.descentM)} m`],
+    ['Płatna', forward.toll ? 'tak' : 'nie'],
     ['Maks. masa', limit(forward.maxWeightT, 't')],
     ['Maks. wysokość', limit(forward.maxHeightM, 'm')],
     ['Czas bazowy (pusty)', formatMinutes(Math.round(forward.baseTimeEmptyMin))],
@@ -31,7 +34,7 @@ function RoadEdgePopup({ forward, backward }: RoadEdgePopupProps) {
   ]
   return (
     <Box sx={{ minWidth: 240 }}>
-      <Typography variant="subtitle2" component="div" sx={{ mb: `${space.sm}px` }}>
+      <Typography variant="h6" component="div" sx={{ fontWeight: 700, lineHeight: 1.3, mb: `${space.sm}px` }}>
         {forward.fromNodeName} – {forward.toNodeName}
       </Typography>
       {rows.map(([label, value]) => (
@@ -52,6 +55,13 @@ function RoadEdgePopup({ forward, backward }: RoadEdgePopupProps) {
         <Typography variant="body2" component="div">
           {directionFactor(backward)}
         </Typography>
+      )}
+      {onCloseRoad !== undefined && (
+        <Box sx={{ display: 'flex', justifyContent: 'center', mt: `${space.md}px` }}>
+          <Button size="small" variant="outlined" onClick={onCloseRoad}>
+            Zamknij odcinek
+          </Button>
+        </Box>
       )}
     </Box>
   )
