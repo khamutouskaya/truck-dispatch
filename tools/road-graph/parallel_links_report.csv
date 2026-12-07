@@ -1,0 +1,18 @@
+from,to,straight_km,road_km,main_roads,status,etoll_roads
+Warszawa,Ciechanów,77,89.6,"DK632 26, DK61 6, DK50 3, DK571 2, DK631 0",PODEJRZANA,DK50 3 km
+Ciechanów,Ostróda,101,116.2,"DK542 45, DK615 31, DK544 25, DK17 1, DK60 1",OK,
+Szczecinek,Piła,62,71.6,"DK11 60, DK188 2, DK10 2",OK,
+Grudziądz,Chełmno,26,32.2,"DK55 5, DK534 2, DK3 1, DK22 0",OK,
+Chełmno,Toruń,39,45.6,"DK553 22, DK551 6, DK700 0, DK15 0",OK,
+Łódź,Bełchatów,44,49.4,"DK485 28, DK14 4, DK476 1, DK20 0, DK71 0",OK,
+Bełchatów,Piotrków Trybunalski,24,27.2,"DK74 17, DK476 5, DK91 1",OK,
+Bełchatów,Sieradz,50,62.6,"DK480 40, DK74 15, DK476 5, DK481 1, DK482 1",OK,
+Warszawa,Błonie,27,31.9,"DK701 9, DK719 8, DK720 3, DK3 2, DK718 1",OK,
+Błonie,Sochaczew,26,35.1,"DK580 22, DK579 5, DK3 0, DK720 0",OK,
+Piotrków Trybunalski,Tomaszów Mazowiecki,25,30.9,DK91 1,PODEJRZANA,DK91 1 km
+Tomaszów Mazowiecki,Warszawa,104,131.7,"DK726 28, DK788 15, DK72 15, DK48 15, DK713 1",OK,
+Tomaszów Mazowiecki,Radom,80,88.4,"DK48 53, DK740 32, DK713 1, DK726 1",OK,
+Elbląg,Morąg,43,50.4,"DK527 30, DK500 3, DK513 2",OK,
+Morąg,Ostróda,25,29.2,"DK527 7, DK530 5, DK3 0",OK,
+Lublin,Nałęczów,25,27.5,DK830 12,OK,
+Nałęczów,Puławy,23,31.5,"DK874 18, DK830 3, DK826 1, DK824 0, DK1 0",OK,

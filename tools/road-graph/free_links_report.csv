@@ -1,0 +1,53 @@
+from,to,straight_km,road_km,main_roads,status,etoll_roads
+Gdynia,Kościerzyna,57,67.1,"DK20 31, DK211 14, DK468 5, DK474 2, DK214 0",OK,
+Gdynia,Starogard Gdański,61,71.1,"DK222 41, DK468 18, DK221 1, DK474 0",OK,
+Gdynia,Malbork,63,83.7,"DK468 13, DK55 2, DK22 1, DK474 0, DK17 0",OK,
+Jarosław,Sanok,61,93.1,"DK28 39, DK880 19",OK,
+Jarosław,Tomaszów Lubelski,71,80.6,"DK865 67, DK870 3, DK17 3, DK867 2",OK,
+Jarosław,Krosno,75,96.5,"DK884 38, DK880 19, DK19 10, DK991 5",OK,
+Koszalin,Szczecinek,64,82.6,"DK11 26, DK112 4, DK165 2, DK172 1, DK167 1",OK,
+Koszalin,Człuchów,98,104.3,"DK25 64, DK165 38, DK167 2, DK112 2",OK,
+Koszalin,Wałcz,104,126.0,"DK163 65, DK167 55, DK172 4, DK112 2, DK22 1",OK,
+Kołobrzeg,Szczecinek,90,121.1,"DK165 28, DK11 26, DK112 4, DK172 1",OK,
+Kołobrzeg,Stargard,100,127.3,"DK162 43, DK20 42, DK151 33, DK6 4, DK11 2",OK,
+Kołobrzeg,Szczecin,107,141.6,"DK102 22, DK109 15, DK106 7, DK10 6, DK6 4",OK,
+Legnica,Jelenia Góra,45,58.9,"DK328 19, DK364 16, DK5 3, DK94 0, DK382 0",OK,
+Legnica,Wałbrzych,48,61.0,"DK333 13, DK382 10, DK374 8, DK35 6, DK34 4",OK,
+Legnica,Głogów,51,65.2,"DK333 22, DK323 11, DK292 11, DK12 1, DK94 0",OK,
+Nowy Targ,Nowy Sącz,51,78.5,"DK969 66, DK49 4",OK,
+Nowy Targ,Wadowice,60,75.2,"DK28 48, DK978 5, DK49 1, DK957 1, DK47 0",OK,
+Nowy Targ,Bielsko-Biała,80,106.3,"DK78 39, DK957 26, DK962 13, DK945 11, DK942 10",OK,
+Olkusz,Katowice,39,55.5,"DK791 9, DK790 8, DK20 6",OK,
+Olkusz,Wadowice,45,65.8,"DK781 23, DK791 17, DK28 14, DK783 7, DK44 0",OK,
+Olkusz,Tychy,46,72.4,"DK791 9, DK790 8, DK20 6",OK,
+Pniewy,Leszno,77,96.6,"DK309 15, DK312 10, DK32 7, DK3 1, DK5 1",OK,
+Pniewy,Piła,78,91.9,"DK182 49, DK116 16, DK11 7, DK187 4, DK184 3",OK,
+Pniewy,Zielona Góra,82,122.7,"DK315 28, DK305 20, DK278 15, DK282 13, DK32 4",OK,
+Puławy,Kozienice,34,38.7,"DK738 25, DK48 8, DK874 3, DK79 0, DK824 0",OK,
+Puławy,Kraśnik,57,70.6,"DK824 32, DK833 20, DK747 8",OK,
+Puławy,Ostrowiec Świętokrzyski,68,90.2,"DK79 26, DK12 17, DK874 10, DK747 5, DK754 1",PODEJRZANA,"DK12 17 km, DK79 26 km"
+Radomsko,Wieluń,63,73.5,"DK42 44, DK486 19, DK43 4, DK3 0, DK91 0",OK,
+Radomsko,Lubliniec,69,85.4,"DK907 28, DK91 26, DK906 13, DK908 10, DK786 9",PODEJRZANA,DK91 26 km
+Radomsko,Sieradz,77,93.2,"DK480 41, DK483 24, DK42 10, DK481 1, DK482 1",OK,
+Stryków,Kutno,40,48.2,"DK702 32, DK708 11, DK60 1, DK703 0, DK14 0",PODEJRZANA,DK60 1 km
+Stryków,Piotrków Trybunalski,55,68.1,"DK716 42, DK708 15, DK715 6, DK91 2, DK72 1",PODEJRZANA,DK91 2 km
+Stryków,Sochaczew,57,66.9,"DK14 33, DK50 1",OK,
+Suwałki,Augustów,30,43.3,"DK8 21, DK655 17, DK662 4, DK16 1, DK1 0",PODEJRZANA,DK8 21 km
+Suwałki,Mrągowo,110,136.0,"DK655 48, DK59 42, DK653 31, DK63 7, DK65 3",OK,
+Suwałki,Białystok,110,130.6,"DK8 105, DK655 17, DK662 4, DK19 2, DK676 2",PODEJRZANA,DK8 105 km
+Słupsk,Kościerzyna,73,89.2,"DK211 41, DK214 28, DK228 0",OK,
+Słupsk,Szczecinek,87,102.9,"DK21 55, DK20 44, DK25 1",OK,
+Słupsk,Człuchów,92,118.6,"DK21 55, DK25 45, DK20 16",OK,
+Tczew,Malbork,17,21.9,"DK22 16, DK30 0, DK224 0, DK17 0",OK,
+Tczew,Starogard Gdański,21,25.6,DK22 16,OK,
+Tczew,Elbląg,42,53.7,"DK22 45, DK500 2, DK30 0, DK224 0",OK,
+Zakopane,Nowy Sącz,65,97.2,"DK969 63, DK47 15, DK958 1",OK,
+Zakopane,Wadowice,73,95.0,"DK28 48, DK47 21, DK978 5, DK958 1",OK,
+Zakopane,Kraków,85,106.5,"DK47 21, DK978 18, DK958 1",OK,
+Łowicz,Łódź,51,54.7,DK14 48,OK,
+Łowicz,Płock,52,58.5,"DK584 21, DK574 9, DK60 7, DK575 5, DK62 4",PODEJRZANA,DK60 7 km
+Łowicz,Płońsk,65,75.0,"DK50 44, DK632 2, DK11 0, DK3 0",PODEJRZANA,DK50 44 km
+Świebodzin,Kostrzyn nad Odrą,71,102.5,"DK137 36, DK22 24, DK138 17, DK3 16, DK31 2",OK,
+Świebodzin,Żary,73,86.8,"DK27 37, DK298 7, DK32 5, DK276 1, DK3 0",OK,
+Świebodzin,Głogów,75,104.6,"DK278 48, DK321 33, DK12 2, DK319 2, DK276 1",PODEJRZANA,DK12 2 km
+Świnoujście,Stargard,83,124.9,"DK106 20, DK111 17, DK113 16, DK102 12, DK100 6",OK,

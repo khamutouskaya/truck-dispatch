@@ -1,0 +1,1038 @@
+road,category,length_m,from,to
+A1,A,8518,Węzeł Częstochowa Jasna Góra,Węzeł Częstochowa Blachownia
+A1,A,16786,Węzeł Częstochowa Południe,Węzeł Woźniki
+A1,A,24703,Węzeł Piotrków Trybunalski Południe,Węzeł Kamieńsk
+A1,A,15693,Węzeł Kamieńsk,Węzeł Radomsko
+A1,A,12180,Węzeł Łódź Północ,Węzeł Brzeziny
+A18,A,4840,Węzeł Golnice,Węzeł Krzyżowa
+A18,A,620,Olszyna (granica państwowa),Węzeł Olszyna
+A18,A,16190,Węzeł Iłowa,Węzeł Luboszów
+A18,A,8980,Węzeł Olszyna,Węzeł Żary Zachód
+A18,A,12900,Węzeł Żary Południe,Węzeł Iłowa
+A18,A,15060,Węzeł Żary Zachód,Węzeł Żary Południe
+A18,A,17080,Węzeł Luboszów,Węzeł Golnice
+A2,A,4070,Węzeł Pruszków,Węzeł Konotopa (A2)
+A2,A,19020,Węzeł Wiskitki,Węzeł Grodzisk Maz.
+A2,A,21860,Węzeł Skierniewice,Węzeł Wiskitki
+A2,A,12390,Węzeł Łowicz,Węzeł Skierniewice
+A2,A,12340,Węzeł Grodzisk Maz.,Węzeł Pruszków
+A2,A,8650,Węzeł Mińsk Maz.,Węzeł Janów
+A2,A,21680,Węzeł Łódź Północ,Węzeł Łowicz
+A2,A,3360,Węzeł Stryków,Węzeł Łódź Północ
+A2,A,23672,Węzeł Wartkowice,Węzeł Emilia
+A2,A,18222,Węzeł Dąbie,Węzeł Wartkowice
+A2,A,16715,Węzeł Koło,Węzeł Dąbie
+A2,A,5149,Węzeł Emilia,Węzeł Zgierz Północ
+A2,A,11287,Węzeł Zgierz Północ,Węzeł Stryków
+A2,A,23991,Węzeł Konin Wschód,Węzeł Koło
+A2,A,5851,Węzeł Lubelska,Węzeł Halinów
+A2,A,12218,Węzeł Halinów,Węzeł Mińsk Maz.
+A2,A,8400,Węzeł Janów,Węzeł Kałuszyn
+A2,A,3780,Modła Królewska (skrzyżowanie z drogą gminną nr 482003P\),Węzeł Konin Wschód
+A2,A,19803,Węzeł Groszki,Węzeł Siedlce Zachód
+A2,A,9746,Węzeł Siedlce Zachód,Węzeł Siedlce Południe
+A2,A,8771,Węzeł Kałuszyn,Węzeł Groszki
+A4,A,28830,Węzeł Tarnów Centrum,Węzeł Dębica Zachód
+A4,A,6430,Węzeł Dębica Zachód,Węzeł Dębica Wschód
+A4,A,19600,Węzeł Łańcut,Węzeł Przeworsk
+A4,A,6390,Węzeł Rzeszów Północ,Węzeł Rzeszów Wschód
+A4,A,19160,Węzeł Sędziszów,Węzeł Rzeszów Zachód
+A4,A,3500,Węzeł Rzeszów Zachód,Węzeł Rzeszów Północ
+A4,A,14750,Węzeł Dębica Wschód,Węzeł Sędziszów
+A4,A,4570,Węzeł Kraków Skawina,Węzeł Kraków Południe
+A4,A,3610,Węzeł Kraków Tyniec,Węzeł Kraków Skawina
+A4,A,1500,Węzeł Kraków Bielany,Węzeł Kraków Tyniec
+A4,A,4530,Węzeł Kraków Balice,Węzeł Kraków Bielany
+A4,A,1730,Węzeł Balice I,Węzeł Kraków Balice
+A4,A,2010,Węzeł Kraków Południe,Węzeł Kraków Łagiewniki
+A4,A,5810,Węzeł Kraków Łagiewniki,Węzeł Kraków Wieliczka
+A4,A,3440,Węzeł Kraków Wieliczka,Węzeł Kraków Bieżanów
+A4,A,20690,Węzeł Brzesko,Węzeł Tarnów Mościce
+A4,A,13360,Węzeł Targowisko,Węzeł Bochnia
+A4,A,9860,Węzeł Bochnia,Węzeł Brzesko
+A4,A,13010,Węzeł Tarnów Mościce,Węzeł Tarnów Centrum
+A4,A,1750,Zgorzelec (granica państwowa),Węzeł Zgorzelec
+A4,A,26750,Węzeł Godzieszów,Węzeł Bolesławiec
+A4,A,5290,Węzeł Bolesławiec,Węzeł Krzyżowa
+A4,A,16190,Węzeł Zgorzelec,Węzeł Godzieszów
+A4,A,4480,Węzeł Krzywa,Węzeł Jadwisin
+A4,A,6330,Węzeł Jadwisin,Węzeł Chojnów
+A4,A,7110,Węzeł Chojnów,Węzeł Lubiatów
+A4,A,5230,Węzeł Legnica Południe,Węzeł Legnica Wschód
+A4,A,4770,Węzeł Legnica Wschód,Węzeł Legnickie Pole
+A4,A,2680,Węzeł Legnickie Pole,Węzeł Mikołajowice
+A4,A,5050,Węzeł Mikołajowice,Węzeł Wądroże Wielkie
+A4,A,7460,Węzeł Wądroże Wielkie,Węzeł Budziszów
+A4,A,3990,Węzeł Lubiatów,Węzeł Złotoryja
+A4,A,5950,Węzeł LSSE Obszar Krzywa,Węzeł Krzywa
+A4,A,3820,Węzeł Budziszów,Węzeł Udanin
+A4,A,2950,Węzeł Złotoryja,Węzeł Legnica Południe
+A4,A,1250,Węzeł Katowice Mikołowska,Węzeł Katowice Francuska \(Wita Stwosza\)
+A4,A,1960,Węzeł Katowice Francuska,Węzeł Murckowska
+A4,A,6100,Węzeł Ruda Śląska,Węzeł Chorzów
+A4,A,1930,Węzeł Chorzów,Węzeł Katowice Mikołowska (Witosa)
+A4,A,1370,Węzeł Katowice Mikołowska (Witosa),Węzeł Katowice Mikołowska (Bocheńskiego)
+A4,A,1270,Węzeł Katowice Mikołowska (Bocheńskiego),Węzeł Katowice Mikołowska
+A4,A,4170,Węzeł Zabrze Południe,Węzeł Ruda Śląska
+A4,A,2780,Węzeł Wrocław Południe,Węzeł Bielany Wrocławskie
+A4,A,5690,Węzeł Gliwice Sośnica,Węzeł Zabrze Południe
+A4,A,10100,Węzeł Kąty Wrocławskie,Węzeł Pietrzykowice
+A4,A,4090,Węzeł Udanin,Węzeł Gościsław
+A4,A,5390,Węzeł Gościsław,Węzeł Kostomłoty
+A4,A,11870,Węzeł Kostomłoty,Węzeł Kąty Wrocławskie
+A4,A,2970,Węzeł Pietrzykowice,Węzeł Wrocław Południe
+A4,A,640,Węzeł Katowice Francuska (Wita Stwosza),Węzeł Katowice Francuska
+A4,A,9780,Węzeł Przeworsk,Węzeł Jarosław Zachód
+A4,A,19240,Węzeł Przemyśl,Węzeł Korczowa
+A4,A,15230,Węzeł Jarosław Wschód,Węzeł Przemyśl
+A4,A,9310,Węzeł Jarosław Zachód,Węzeł Jarosław Wschód
+A4,A,6780,Węzeł Kraków Bieżanów,Węzeł Niepołomice
+A4,A,9560,Węzeł Niepołomice,Węzeł Targowisko
+A4,A,14170,Węzeł Wrocław Wschód,Węzeł Brzezimierz
+A4,A,15340,Węzeł Brzezimierz,Węzeł Brzeg
+A4,A,28660,Węzeł Brzeg,Węzeł Opole Zachód
+A4,A,21410,Węzeł Opole Zachód,Węzeł Opole Południe
+A4,A,7530,Węzeł Opole Południe,Węzeł Krapkowice
+A4,A,21170,Węzeł Krapkowice,Węzeł Kędzierzyn - Koźle
+A4,A,5700,Węzeł Kędzierzyn - Koźle,Węzeł Strzelce Opolskie
+A4,A,8490,Węzeł Łany,Węzeł Kleszczów
+A4,A,9420,Węzeł Strzelce Opolskie,Węzeł Łany
+A4,A,11220,Węzeł Bielany Wrocławskie,Węzeł Wrocław Wschód
+A4,A,7640,Węzeł Kleszczów,Węzeł Gliwice Ostropa
+A4,A,6460,Węzeł Gliwice Ostropa,Węzeł Gliwice Bojków
+A4,A,5190,Węzeł Gliwice Bojków,Węzeł Gliwice Sośnica
+A4,A,1330,Węzeł Krzyżowa,Punkt Dodatkowy (przejazd pod drogą powiatową nr 2272D)
+A4,A,4900,Punkt Dodatkowy (przejazd pod drogą powiatową nr 2272D\),Węzeł LSSE Obszar Krzywa
+A4,A,11920,Węzeł Rzeszów Wschód,Węzeł Łańcut
+A6,A,6900,Węzeł Szczecin Zachód,Węzeł Radziszewo
+A6,A,4370,Węzeł Klucz,Węzeł Szczecin Podjuchy
+A6,A,2410,Kołbaskowo (granica państwowa),Węzeł Szczecin Zachód
+A6,A,6270,Węzeł Szczecin Podjuchy,Węzeł Szczecin Kijewo
+A6,A,2580,Węzeł Szczecin Kijewo,Węzeł Szczecin Dąbie
+A6,A,1630,Węzeł Radziszewo,Węzeł Klucz
+A8,A,2480,Węzeł Wrocław Południe,Węzeł Wrocław Zachód
+A8,A,4210,Węzeł Wrocław Zachód,Węzeł Wrocław Lotnisko
+A8,A,3820,Węzeł Wrocław Lotnisko,Węzeł Wrocław Stadion
+A8,A,7610,Węzeł Wrocław Stadion,Węzeł Wrocław Północ
+A8,A,4560,Węzeł Wrocław Północ,Węzeł Wrocław Psie Pole
+DK12,G,9951,"Srock, ul. Stawna (skrzyżowanie z drogą powiatową nr 2932E\)",Węzeł Piotrków Trybunalski Północ
+DK12,G,2587,Węzeł Tuszyn,"Srock, ul. Stawna (skrzyżowanie z drogą powiatową nr 2932E)"
+DK12,G,4190,"Poniatów, ul. Lipowa (skrzyżowanie z drogą powiatową nr 1523E\)","Przygłów, ul. Łeczycka (skrzyżowanie z drogą wojewódzką nr 742)"
+DK12,G,2422,granica m. Piotrków Trybunalski,"Poniatów, ul. Lipowa (skrzyżowanie z drogą powiatową nr 1523E)"
+DK12,G,5048,"Przygłów, ul. Łeczycka (skrzyżowanie z drogą wojewódzką nr 742)","Sulejów, ul. Konecka (skrzyżowanie z drogą krajową nr 74)"
+DK24,G,13350,"Gorzyń, ul. Marszałka JózeĘa Piłsudskiego (skrzyżowanie z drogą wojewódzką nr 160)","Kwilcz, ul. 1 Maja (skrzyżowanie z drogą wojewódzką nr 186)"
+DK24,G,7170,"Kwilcz, ul. 1 Maja (skrzyżowanie z drogą wojewódzką nr 186\)","Lubosz, ul. Powstańców Wielkopolskich (skrzyżowanie z drogą powiatową nr 1739P)"
+DK24,G,2000,Karolewice (skrzyżowanie z drogą gminną nr 266513P),"Pniewy, ul. Zamorska (skrzyżowanie z drogą powiatową nr 1739P\)"
+DK24,G,450,"Pniewy, ul. Zamorska (skrzyżowanie z drogą powiatową nr 1739P\)",Pniewy (skrzyżowanie z drogą krajową nr 92\)
+DK24,G,3590,"Lubosz, ul. Powstańców Wielkopolskich (skrzyżowanie z drogą powiatową nr 1739P)",Karolewice (skrzyżowanie z drogą gminną nr 266513P)
+DK24,G,10870,Chełmsko (skrzyżowanie z drogą gminną nr 004303F),Goraj (skrzyżowanie z drogą wojewódzką nr 192)
+DK24,G,11080,Goraj (skrzyżowanie z drogą wojewódzką nr 192),"Gorzyń, ul. Marszałka JózeĘa Piłsudskiego (skrzyżowanie z drogą wojewódzką nr 160)"
+DK24,G,4280,Węzeł Skwierzyna Południe,Chełmsko (skrzyżowanie z drogą gminną nr 004303F\)
+DK44,G,1090,"Mikołów, ul. Gliwicka (skrzyżowanie z drogą krajową nr 81\)",Mikołów ul. Beskidzka (skrzyżowanie z drogą krajową nr 81)
+DK50,G,3660,Jeżówka (skrzyżowanie z drogą powiatową nr 3828W),Aleksandrów (skrzyżowanie z drogą powiatową nr 3837W\)
+DK50,G,2430,Aleksandrów (skrzyżowanie z drogą powiatową nr 3837W\),Guzów (skrzyżowanie z drogą powiatową nr 3835W\)
+DK50,G,430,"Grójec, ul. Worowska","Grójec, ul. Armii Krajowej (skrzyżowanie z drogą powiatową nr 1647W)"
+DK50,G,300,"Grójec, ul. Armii Krajowej (skrzyżowanie z drogą powiatową nr 1647W)","Grójec, ul. ks. Piotra Skargi (skrzyżowanie z drogą wojewódzką nr 722)"
+DK50,G,2680,"Grójec, ul. ks. Piotra Skargi (skrzyżowanie z drogą wojewódzką nr 722)",Janówek (skrzyżowanie z drogą gminną nr 160523W)
+DK50,G,3410,Janówek (skrzyżowanie z drogą gminną nr 160523W),Słomczyn
+DK50,G,3170,Słomczyn,skrzyżowanie z drogą powiatową nr 1649W
+DK50,G,14460,Stanisławów (skrzyżowanie z drogą wojewódzką nr 637) - - skrzyżowanie z drogą powiatową nr 4329W,
+DK50,G,9840,Arynów (dojazd do węzła Mińsk Mazowiecki),"Stanisławów, ul. Siedlecka (skrzyżowanie z drogą wojewódzką nr 637)"
+DK50,G,750,"Stanisławów, ul. Siedlecka (skrzyżowanie z drogą wojewódzką nr 637)",Stanisławów (skrzyżowanie z drogą wojewódzką nr 637)
+DK50,G,8860,skrzyżowanie z drogą powiatową nr 4329W,skrzyżowanie z drogą wojewódzką nr 636
+DK50,G,6350,"Sadowne, ul. Wiejska (skrzyżowanie z drogą powiatową nr 4202W\)","Brok, ul. Jarosława Dąbrowskiego (skrzyżowanie z drogą wojewódzką nr 694)"
+DK50,G,8920,"Brok, ul. Jarosława Dąbrowskiego (skrzyżowanie z drogą wojewódzką nr 694)",skrzyżowanie z drogą wojewódzką \(ul. Brokowska\)
+DK50,G,960,skrzyżowanie z drogą wojewódzką (ul. Brokowska\),Węzeł Brok
+DK50,G,2190,"Sochaczew, ul. 15 Sierpnia (skrzyżowanie z drogą wojewódzką nr 705)",Sochaczew (skrzyżowanie z drogą krajową nr 92)
+DK50,G,5520,Sochaczew (skrzyżowanie z drogą krajową nr 92),Jeżówka (skrzyżowanie z drogą powiatową nr 3828W)
+DK50,G,7260,skrzyżowanie z drogą powiatową nr 1649W,skrzyżowanie z drogą powiatową nr 1652W
+DK50,G,540,Węzeł Grójec (Mszczonowska),"Grójec, ul. Worowska"
+DK50,G,1430,"Stojadła, ul. Warszawska (skrzyżowanie z drogą krajową nr 92\)",Arynów (dojazd do węzła Mińsk Mazowiecki)
+DK50,G,2930,"Mińsk Mazowiecki, ul. Aureliusza Chróścielewskiego (skrzyżowanie z drogą powiatową nr 2222W)","Stojadła, ul. Warszawska (skrzyżowanie z drogą krajową nr 92)"
+DK50,G,1590,Kuznocin (skrzyżowanie z drogą krajową nr 92),"Sochaczew, ul. 15 Sierpnia (skrzyżowanie z drogą wojewódzką nr 705)"
+DK50,G,9613,"Ogrodniki (skrzyżowanie z drogą powiatową nr 4209W) - - Sadowne, ul. Wiejska (skrzyżowanie z drogą powiatową nr 4202W\)",
+DK50,G,6570,skrzyżowanie z drogą powiatową nr 1652W,"Dębówka, ul. Prosta (skrzyżowanie z drogą wojewódzką 683)"
+DK50,G,5490,Chudolipie (skrzyżowanie z drogą wojewódzką nr 876),Konie (skrzyżowanie z drogą powiatową nr 1607W)
+DK50,G,5230,"Grębiszew (skrzyżowanie z drogą powiatową nr 2245W) - - Mińsk Mazowiecki, ul. Aureliusza Chróścielewskiego (skrzyżowanie z drogą powiatową nr 2222W)",
+DK50,G,5900,Jasiorówka (skrzyżowanie z drogą powiatową nr 4202W),Ogrodniki (skrzyżowanie z drogą powiatową nr 4209W\)
+DK50,G,2720,skrzyżowanie z drogą wojewódzką nr 636,Łochów (skrzyżowanie z drogą powiatową nr 4201W)
+DK50,G,5560,Konie (skrzyżowanie z drogą powiatową nr 1607W),skrzyżowanie z drogą powiatową nr 1602W
+DK50,G,6120,skrzyżowanie z drogą powiatową nr 1602W,Węzeł Grójec (Mszczonowska)
+DK50,G,3951,Guzów (skrzyżowanie z drogą powiatową nr 3835W),Węzeł Wiskitki Rondo
+DK50,G,3485,Mszczonów Północ Rondo (skrzyżowanie z ul. Wschodnią),Mszczonów Obwodnica 1 (skrzyżowanie z ul. Tarczyńską)
+DK50,G,2972,Słabomierz Rondo (skrzyżowanie z ul. Dębową),Słabomierz Rondo (skrzyżowanie z ul. Żyrardowską)
+DK50,G,7405,Węzeł Wiskitki Rondo,Obwodnica Żyrardowa (skrzyżowanie z drogą wojewódzką nr 719)
+DK50,G,2085,Mszczonów Obwodnica 1 (skrzyżowanie z ul. Tarczyńską),Zbiroża (skrzyżowanie ul. Grójecką)
+DK50,G,3708,Zbiroża (skrzyżowanie ul. Św. Anny),Chudolipie (skrzyżowanie z drogą wojewódzką nr 876)
+DK50,G,743,Mszczonów Północ Rondo (skrzyżowanie z ul. Keramzytową),Mszczonów Północ Rondo (skrzyżowanie z ul. Wschodnią)
+DK50,G,1583,Słabomierz Rondo (skrzyżowanie z ul. Żyrardowską),Mszczonów Północ Rondo (skrzyżowanie z ul. Keramzytową)
+DK50,G,821,Zbiroża (skrzyżowanie ul. Grójecką),Zbiroża (skrzyżowanie ul. Św. Anny)
+DK50,G,4918,Obwodnica Żyrardowa (skrzyżowanie z drogą wojewódzką nr 719),Słabomierz Rondo (skrzyżowanie z ul. Dębową)
+DK50,G,1285,Góra Kalwaria Marianki,Góra Kalwaria Stadion
+DK50,G,405,Ostrówek (skrzyżowanie z drogą wojewódzką nr 680),Glinki
+DK50,G,1310,Sobiekursk (skrzyżowanie z drogą powiatową nr 2725W),Łukowiec (skrzyżowanie z drogą powiatową nr 2724W)
+DK50,G,3504,Łukowiec (skrzyżowanie z drogą powiatową nr 2724W),Tabor (skrzyżowanie z drogą wojewódzką nr 862)
+DK50,G,2005,Góra Kalwaria (skrzyżowanie z ul. Św. Antoniego),Ostrówek (skrzyżowanie z drogą wojewódzką nr 680)
+DK50,G,836,Sobiekursk (skrzyżowanie z drogą wojewódzką nr 801),Sobiekursk (skrzyżowanie z drogą powiatową nr 2725W\)
+DK50,G,1933,Góra Kalwaria Stadion,Góra Kalwaria (skrzyżowanie z ul. Św. Antoniego)
+DK50,G,800,Regut (skrzyżowanie ul. Nowowiejska),Regut (skrzyżowanie z drogą wojewódzką nr 797)
+DK50,G,3350,"Dębówka, ul. Prosta (skrzyżowanie z drogą wojewódzką 683\)",Góra Kalwaria Marianki
+DK50,G,2550,Glinki,Sobiekursk (skrzyżowanie z drogą wojewódzką nr 801\)
+DK50,G,1826,Tabor (skrzyżowanie z drogą wojewódzką nr 862),Regut (skrzyżowanie ul. Nowowiejska)
+DK60,G,3120,Dudki (skrzyżowanie z drogą krajową nr 92),Kutno (skrzyżowanie z drogą krajową nr 92 i drogą wojewódzką nr 702\)
+DK7,G,3490,Droga do Lisewa,Szczytno
+DK7,G,1290,Droga do Nowych Wrońsk,Droga do Nasielska
+DK7,G,2400,Droga do Nasielska,Michałówek
+DK7,G,970,Szczytno,Droga do Nowych Wrońsk
+DK7,G,1780,Kroczewo,Trębki Nowe
+DK7,G,250,Trębki Nowe,Zakroczym (połączenie z drogą ekspresową S7)
+DK7,G,2050,"Myślenice, ul. Jana Sobieskiego (skrzyżowanie z drogą powiatową nr 1967K)","Myślenice, ul. Juliusza Słowackiego (skrzyżowanie z drogą wojewódzką nr 967)"
+DK7,G,1590,Tarnówka (skrzyżowanie z drogą wojewódzką nr 955),"Myślenice, ul. Jana Sobieskiego (skrzyżowanie z drogą powiatową nr 1967K)"
+DK7,G,2610,"Mogilany, ul. Zakopiańska (skrzyżowanie z drogą gminną nr 600552K\)",Głogoczów (skrzyżowanie z drogą krajową nr 52\)
+DK7,G,2870,"Mogilany, ul. Krakowska (skrzyżowanie z drogą gminną nr 600551K\)","Mogilany, ul. Zakopiańska (skrzyżowanie z drogą gminną nr 600552K\)"
+DK7,G,910,"Gaj, ul. Wzgórze (skrzyżowanie z drogą gminną nr 600631K\)","Mogilany, ul. Krakowska (skrzyżowanie z drogą gminną nr 600551K)"
+DK7,G,2120,"Libertów, ul. Góra Libetrowska","Gaj, ul. Wzgórze (skrzyżowanie z drogą gminną nr 600631K)"
+DK7,G,920,granica m. Kraków,"Libertów, ul. Góra Libetrowska"
+DK7,G,890,"Palmiry, ul. Janusza Kusocińskiego (skrzyżowanie z drogą gminną nr 240126W)",Łomna (skrzyżowanie z drogą wojewódzką nr 639)
+DK7,G,3060,Łomna (skrzyżowanie z drogą wojewódzką nr 639),"Sadowa, ul. Turystyczna (skrzyżowanie z drogą gminną nr 411045W\)"
+DK7,G,1360,"Dziekanów Polski, ul. Wędkarska (skrzyżowanie z drogą gminną nr 411040W)","Dziekanów Leśny, ul. Marii Konopnickiej (skrzyżowanie z drogą gminną nr 411035W)"
+DK7,G,790,"Sadowa, ul. Turystyczna (skrzyżowanie z drogą gminną nr 411045W\)","Dziekanów Polski, ul. Wędkarska (skrzyżowanie z drogą gminną nr 411040W)"
+DK7,G,740,"Łomianki, ul. Brukowa (skrzyżowanie z drogą gminną nr 410518W\)",granica m. Warszawa
+DK7,G,2240,Michałówek,Załuski
+DK7,G,4730,Załuski,Kroczewo
+DK7,G,1220,"Myślenice, ul. Juliusza Słowackiego (skrzyżowanie z drogą wojewódzką nr 967)","Myślenice, ul. Marszałka"
+DK7,G,760,"Myślenice, ul. Marszałka JózeĘa Piłsudskiego (skrzyżowanie z drogą powiatową nr 1977K)",Myślenice (połączenie z drogą ekspresową S7)
+DK7,G,2500,"Dziekanów Leśny, ul. Marii Konopnickiej (skrzyżowanie z drogą gminną nr 411035W)","Łomianki, ul. Wiślana (skrzyżowanie z drogą powiatową nr 2420W)"
+DK7,G,1180,"Łomianki, ul. Wiślana (skrzyżowanie z drogą powiatową nr 2420W\)","Łomianki, ul. Brukowa (skrzyżowanie z drogą gminną nr 410518W)"
+DK7,G,3290,Czosnów (skrzyżowanie z drogą powiatową nr 2405W),"Palmiry, ul. Janusza Kusocińskiego (skrzyżowanie z drogą gminną nr 240126W)"
+DK7,G,4010,Węzeł Płońsk Południe,Droga do Lisewa
+DK7,G,4810,Głogoczów (skrzyżowanie z drogą powiatową nr 1938K) - - Tarnówka (skrzyżowanie z drogą wojewódzką nr 955),
+DK7,G,3430,Głogoczów (skrzyżowanie z drogą krajową nr 52),Głogoczów (skrzyżowanie z drogą powiatową nr 1938K)
+DK77,G,2280,Radymno Skołoszów (skrzyżowanie z drogą krajową nr 94\),Węzeł Przemyśl
+DK77,G,2640,"Jarosław, ul. Sanowa (skrzyżowanie z drogą wojewódzką nr 865\)",Munina
+DK77,G,1380,Żurawica,granica m. Przemyśl
+DK77,G,3430,Węzeł Przemyśl,Orły
+DK77,G,6540,Orły,Żurawica
+DK77,G,2590,"Jarosław, ul. Kruhel Pełkiński (skrzyżowanie z drogą krajową nr 94)","Jarosław, ul. Sanowa (skrzyżowanie z drogą wojewódzką nr 865)"
+DK77,G,3200,Munina,Tuczempy (skrzyżowanie z drogą gminną nr 011525R\)
+DK79,G,6340,Rudawa,Zabierzów
+DK79,G,1550,Zabierzów,Kmity
+DK79,G,1750,Kmity,Węzeł Modlniczka
+DK79,G,4240,Trzebinia,Dulowa
+DK79,G,8460,Dulowa,Krzeszowice
+DK79,G,435,"Krzeszowice, ul. Krakowska","Krzeszowice, ul. Krasowa"
+DK79,G,425,Krzeszowice,"Krzeszowice, ul. Krakowska"
+DK79,G,3210,Węzeł Chrzanów,Trzebinia
+DK79,G,2430,Chrzanów (Rondo 4 czerwca 1989 r.),Węzeł Chrzanów
+DK79,G,3950,Granica M. Jaworzno,Chrzanów (Rondo 4 czerwca 1989 r.\)
+DK79,G,5119,"Krzeszowice, ul. Krasowa",Rudawa
+DK8,G,1748,Augustów (skrzyżowanie z drogą wojewódzką nr 665),Augustów Borki (skrzyżowanie z drogą krajową nr 16)
+DK8,G,7419,Janówka,Węzeł Raczki
+DK8,G,10548,Augustów Borki (skrzyżowanie z drogą krajową nr 16),Janówka
+DK81,G,2310,"Łaziska Górne, ul. Cieszyńska","Zawiść, ul. Mikołowska (skrzyżowanie z drogą wojewódzką nr 926)"
+DK81,G,1540,"Zawiść, ul. Mikołowska (skrzyżowanie z drogą wojewódzką nr 926)","Gardawice, ul. Konstantego Damrota"
+DK81,G,1230,"Gardawice, ul. Konstantego Damrota","Gardawice, ul. Katowicka"
+DK81,G,2630,"Gardawice, ul. Katowicka","Woszczyce, ul. Żorska"
+DK81,G,1570,"Mikołów, ul. Gliwicka (skrzyżowanie z drogą krajową nr 44\)","Mikołów, ul. Wojska Polskiego"
+DK81,G,970,"Mikołów, ul. Wojska Polskiego","Mikołów, ul. Górna"
+DK81,G,1070,"Woszczyce, ul. Żorska","Woszczyce, ul. Jana Długosza"
+DK81,G,2370,"Woszczyce, ul. Jana Długosza",granica m. Żory
+DK81,G,2310,"Skoczów, ul. Objazdowa",Węzeł Skoczów
+DK81,G,5180,"Kamieniec, ul. Dębowiecka","Skoczów, ul. Objazdowa"
+DK81,G,3310,"Drogomyśl, ul. Główna","Kamieniec, ul. Dębowiecka"
+DK81,G,5920,"Zbytków, ul. 1 Maja (skrzyżowanie z drogą wojewódzką nr 939\)","Drogomyśl, ul. Główna"
+DK81,G,650,"Pawłowice, ul. Wyzwolenia","Pawłowice, ul. Pszczyńska (skrzyżowanie z drogą wojewódzką nr 933)"
+DK81,G,2890,"Warszowice, ul. Boryńska","Pawłowice, ul. Wyzwolenia"
+DK81,G,2390,granica m. Żory,"Warszowice, ul. Boryńska"
+DK81,G,1390,"Pawłowice, ul. Pszczyńska (skrzyżowanie z drogą wojewódzką nr 933)",Pawłowice (skrzyżowanie z drogą wojewódzką nr 933)
+DK81,G,3590,Pawłowice (skrzyżowanie z drogą wojewódzką nr 938),"Zbytków, ul. 1 Maja (skrzyżowanie z drogą wojewódzką nr 939\)"
+DK81,G,590,Pawłowice (skrzyżowanie z drogą wojewódzką nr 933),Pawłowice (skrzyżowanie z drogą wojewódzką nr 938)
+DK81,G,2480,granica m. Katowice,"Mikołów, ul. Beskidzka (skrzyżowanie z drogą krajową nr 44)"
+DK81,G,1050,"Łaziska Górne, ul. Dworcowa","Łaziska Górne, ul. Świętego Jana Pawła II"
+DK81,G,1150,"Mikołów, ul. Lipcowa","Łaziska Górne, ul. Dworcowa"
+DK81,G,470,"Mikołów, ul. Górna","Mikołów, ul. Lipcowa"
+DK81,G,1730,"Łaziska Górne, ul. Świętego Jana Pawła II","Łaziska Górne, ul. Cieszyńska"
+DK90,G,6050,Węzeł Lipianki,Baldram (skrzyżowanie z drogą krajową nr 55\)
+DK90,G,5890,Jeleń (skrzyżowanie z drogą krajową nr 91),Węzeł Lipianki
+DK91,G,6530,Rusocin (skrzyżowanie z drogą krajową nr 6),Skowarcz
+DK91,G,3600,Gniszewo,Subkowy
+DK91,G,4360,Kolonia Ostrowicka,Pieniążkowo
+DK91,G,5320,Pieniążkowo,Nowe
+DK91,G,3730,"Świecie, ul. Chełmińska (skrzyżowanie z drogą gminną nr 031313C\)","Chełmno, ul. Nad Groblą (skrzyżowanie z drogą wojewódzką nr 245)"
+DK91,G,4170,"Chełmno, ul. Szosa Grudziądzka (skrzyżowanie z drogą gminną nr 060790C\)",Stolno (skrzyżowanie z drogą krajową nr 55)
+DK91,G,6330,Skowarcz,Miłobądź
+DK91,G,5120,Tczew,Czarlin
+DK91,G,1440,Czarlin,Gniszewo
+DK91,G,9710,Nowe,Warlubie
+DK91,G,8380,Warlubie,Fletnowo
+DK91,G,2430,Fletnowo,Dolna Grupa
+DK91,G,1550,Kajew (skrzyżowanie z drogą krajową nr 92),Bardzinek (skrzyżowanie z drogą krajową nr 92)
+DK91,G,760,Jeleń (skrzyżowanie z drogą krajową nr 91),Rakowiec
+DK91,G,7970,Gniew Południe,Jeleń (skrzyżowanie z drogą krajową nr 91\)
+DK91,G,355,"Chełmno, ul. Żytnia","Chełmno, ul. Szosa Grudziądzka (skrzyżowanie z drogą gminną nr 060790C)"
+DK91,G,375,Tczew ul. Królowej Marysieńki,Tczew
+DK91,G,2185,"Chełmno, ul. Nad Groblą (skrzyżowanie z drogą wojewódzką nr 245)","Chełmno, ul. Żytnia"
+DK91,G,6065,Miłobądź,Tczew ul. Królowej Marysieńki
+DK91,G,2160,Rakowiec,Mała Karczma
+DK91,G,3620,Grzywna (skrzyżowanie z drogą wojewódzką nr 589),Ostaszewo (skrzyżowanie z drogą wojewódzką nr 582)
+DK91,G,7700,Stolno (skrzyżowanie z drogą krajową nr 55),Żygląd (skrzyżowanie z drogą gminną nr 060602C)
+DK91,G,9010,Żygląd (skrzyżowanie z drogą gminną nr 060602C),Kończewice (skrzyżowanie z drogą wojewódzką nr 551)
+DK91,G,3960,Kończewice (skrzyżowanie z drogą wojewódzką nr 551),Grzywna (skrzyżowanie z drogą powiatową nr 2026C)
+DK91,G,1000,Grzywna (skrzyżowanie z drogą powiatową nr 2026C),Grzywna (skrzyżowanie z drogą wojewódzką nr 589)
+DK91,G,3370,Ostaszewo (skrzyżowanie z drogą wojewódzką nr 582),Łysomice (skrzyżowanie z drogą wojewódzką nr 552)
+DK91,G,2250,Mała Karczma,Kolonia Ostrowicka
+DK91,G,2630,Węzeł Świecie Zachód,"Świecie, ul. Chełmińska (skrzyżowanie z drogą gminną nr 031313C)"
+DK91,G,6120,Dolna Grupa,Węzeł Nowe Marzy
+DK91,G,7320,Subkowy,Rudno Północ
+DK91,G,800,Rudno Północ,Rudno Południe
+DK91,G,8290,Rudno Południe,Cierzpice
+DK91,G,3250,Cierzpice,Gniew Północ
+DK91,G,770,Gniew Północ,Gniew Południe
+DK91,G,3514,"Kłomnice, ul. Zdrowska ( skrzyżowanie z drogą powiatową nr 1070S)","Witowice, ul. Główna (skrzyżowanie z drogą powiatową nr 1034S)"
+DK91,G,4252,"Kamieńsk, ul . Ludowa","Kletnia, ul. Dworcowa (skrzyżowanie z drogą powiatową nr 3931E)"
+DK91,G,6375,"Nowe Rudniki, ul. Stalowa (skrzyżowanie z drogą powiatową nr 1059S)",granica m. Częstochowa
+DK91,G,5466,"Rozprza, ul. Legionów Polskich (skrzyżowanie z drogą powiatową nr 1515E)","Niechcice, ul. Przedborska (skrzyżowanie z drogą powiatową nr 1514E)"
+DK91,G,6333,"Kletnia, ul. Dworcowa (skrzyżowanie z drogą powiatową nr 3931E\)","Blok Dobryszyce, Rondo, ul. Dobryszycka (skrzyżowanie z drogą 3509E)"
+DK91,G,9570,"Radomsko, ul. Gidelska (skrzyżowanie z drogą powiatową nr 784\)","Widzów, ul. Żwirki i Wigury"
+DK91,G,703,"Kamieńsk, ul. Głowackiego (skrzyżowanie z drogą wojewódzką 484)","Kamieńsk, ul . Ludowa"
+DK91,G,646,"Radomsko, ul . Adama Mickiewicza (skrzyżowanie z drogą krajową nr 42)","Radomsko, ul. Brzeźnicka (skrzyżowanie z drogą krajową nr 42)"
+DK91,G,8938,"Niechcice, ul. Przedborska (skrzyżowanie z drogą powiatową nr 1514E)","Kamieńsk, ul. Głowackiego (skrzyżowanie z drogą wojewódzką 484)"
+DK91,G,5812,"Widzów, ul. Żwirki i Wigury","Kłomnice, ul. Zdrowska \( skrzyżowanie z drogą powiatową nr 1070S)"
+DK91,G,2100,"Radomsko, Rondo, ul. Targowa","Radomsko, ul. Gidelska (skrzyżowanie z drogą powiatową nr 784)"
+DK91,G,4358,"Blok Dobryszyce, Rondo, ul. Dobryszycka (skrzyżowanie z drogą 3509E)","Radomsko, ul . Adama Mickiewicza (skrzyżowanie z drogą krajową nr 42)"
+DK91,G,295,"Radomsko, ul. Brzeźnicka (skrzyżowanie z drogą krajową nr 42\)","Radomsko, Rondo, ul. Targowa"
+DK91,G,763,"Rozprza, Aleja 900 - lecia (skrzyżowanie z drogą powiatową nr 1520E)","Rozprza, ul. Legionów Polskich (skrzyżowanie z drogą powiatową nr 1515E)"
+DK91,G,9162,granica m. Piotrków Trybunalski,"Rozprza, Aleja 900 - lecia (skrzyżowanie z drogą powiatową nr 1520E)"
+DK91,G,4958,"Witowice, ul. Główna (skrzyżowanie z drogą powiatową nr 1034S\)","Nowe Rudniki, ul. Stalowa (skrzyżowanie z drogą powiatową nr 1059S)"
+DK91,G,7056,"Koziegłowy, ul. Woźnicka (skrzyżowanie z drogą wojewódzką nr 789)","Winowno, ul. Opolska (skrzyżowanie z drogą powiatową nr 2312S)"
+DK91,G,8196,"Winowno, ul. Opolska (skrzyżowanie z drogą powiatową nr 2312S\)","Siewierz, ul. 3 Maja"
+DK91,G,6224,granica m. Częstochowa,"Kolonia Poczesna, ul. Kwiatowa (skrzyżowanie z drogą wojewódzką nr 904)"
+DK91,G,1847,"Siewierz, ul. 3 Maja","Siewierz, ul. Bytomska"
+DK91,G,4179,"Kolonia Poczesna, ul. Kwiatowa (skrzyżowanie z drogą wojewódzką nr 904)","Romanów, ul. Słoneczna"
+DK91,G,4791,"Siewierz, ul. Bytomska",Węzeł Podwarpie
+DK91,G,8615,"Romanów, ul. Słoneczna","Koziegłowy, ul. Woźnicka (skrzyżowanie z drogą wojewódzką nr 789)"
+DK92,G,1240,"Łowicz, ul. Zamkowa (skrzyżowanie z drogą krajową nr 14\)","Łowicz, ul. Armii Krajowej (skrzyżowanie z drogą powiatową nr 2713E)"
+DK92,G,1670,"Łowicz, ul. Armii Krajowej (skrzyżowanie z drogą powiatową nr 2713E)","Łowicz, ul. Warszawska (skrzyżowanie z drogą krajową nr 70)"
+DK92,G,400,"Sochaczew, ul. Olimpijska (skrzyżowanie z drogą gminną nr 380922W\)","Sochaczew, ul. Warszawska (skrzyżowanie z drogą gminną nr 381078W)"
+DK92,G,8310,"Sochaczew, ul. Warszawska (skrzyżowanie z drogą gminną nr 381078W)",Topołowa (skrzyżowanie z drogą powiatową nr 3848W)
+DK92,G,9800,"Topołowa (skrzyżowanie z drogą powiatową nr 3848W) - - Bramki, ul. Północna (skrzyżowanie z drogą powiatową nr 4115W\)",
+DK92,G,2980,"Bramki, ul. Północna (skrzyżowanie z drogą powiatową nr 4115W\)","Piorunów, ul. Stanisława Purzyckiego (skrzyżowanie z drogą gminną nr 410120W)"
+DK92,G,2530,"Piorunów, ul. Stanisława Purzyckiego (skrzyżowanie z drogą gminną nr 410120W)","Błonie, ul. Targowa (skrzyżowanie z drogą wojewódzką nr 579)"
+DK92,G,960,"Błonie, ul. Targowa (skrzyżowanie z drogą wojewódzką nr 579\)","Błonie, ul. Księcia JózeĘa Poniatowskiego (skrzyżowanie z drogą wojewódzką nr 720)"
+DK92,G,4900,"Błonie, ul. Księcia JózeĘa Poniatowskiego (skrzyżowanie z drogą wojewódzką nr 720)","Święcice, ul. Zaborowska (skrzyżowanie z drogą wojewódzką nr 888)"
+DK92,G,2770,"Ołtarzew, ul. Ceramiczna (skrzyżowanie z drogą wojewódzką nr 718)","Ożarów Mazowiecki, ul. Konotopska (skrzyżowanie z drogą wojewódzką nr 701)"
+DK92,G,1990,"Ożarów Mazowiecki, ul. Konotopska (skrzyżowanie z drogą wojewódzką nr 701)","Bronisze, ul. Świerkowa (skrzyżowanie z drogą powiatową nr 4129W)"
+DK92,G,640,Węzeł Warszawa Zachód,granica m. Warszawa
+DK92,G,9510,Nowe Zduny (skrzyżowanie z drogą gminną nr 105421E),"Łowicz, ul. Zamkowa (skrzyżowanie z drogą krajową nr 14\)"
+DK92,G,6330,"Torzym, ul. Warszawska (skrzyżowanie z drogą wojewódzką nr 138)",Koryta (skrzyżowanie z drogą powiatową nr 1247F)
+DK92,G,5230,Wilkowo (skrzyżowanie z drogą powiatową nr 1231F),"Świebodzin, ul. Wojska Polskiego (skrzyżowanie z drogą powiatową nr 4020F)"
+DK92,G,9670,Boczów (skrzyżowanie z drogą powiatową nr 1258F),"Torzym, ul. Warszawska (skrzyżowanie z drogą wojewódzką nr 138)"
+DK92,G,5350,Koryta (skrzyżowanie z drogą powiatową nr 1247F),Poźrzadło (skrzyżowanie z drogą powiatową nr 1225F)
+DK92,G,990,Świebodzin,"Świebodzin, ul. Młyńska (skrzyżowanie z drogą powiatową nr 4011F)"
+DK92,G,10960,"Lutol Suchy (skrzyżowanie z droga powiatową nr 1213F) - - Trzciel, ul. Tadeusza Kościuszki (skrzyżowanie z drogą wojewódzką nr 137)",
+DK92,G,6640,"Trzciel, ul. Tadeusza Kościuszki (skrzyżowanie z drogą wojewódzką nr 137)","Miedzichowo, ul. Poznańska (skrzyżowanie z drogą wojewódzką nr 160)"
+DK92,G,290,"Świebodzin, ul. Wojska Polskiego (skrzyżowanie z drogą powiatową nr 4020F)",Świebodzin
+DK92,G,580,"Świebodzin, ul. Młyńska (skrzyżowanie z drogą powiatową nr 4011F)",Świebodzin (dojazd do węzła Świebodzin Południe)
+DK92,G,380,Świebodzin (dojazd do węzła Świebodzin Południe),"Świebodzin, ul. Poznańska (skrzyżowanie z drogą wojewódzką nr 303)"
+DK92,G,3640,"Bolewice, ul. Szkolna (skrzyżowanie z drogą powiatową nr 2735P\)",Grońsko (skrzyżowanie z drogą powiatową nr 2733P\)
+DK92,G,2980,"Młodasko, ul. Kaźmierska (skrzyżowanie z drogą powiatową nr 1870P)","Gaj Wielki, ul. Bukowska (skrzyżowanie z drogą powiatową nr 1891P)"
+DK92,G,4390,"Gaj Wielki, ul. Bukowska (skrzyżowanie z drogą powiatową nr 1891P)","Tarnowo Podgórne, ul. Poznańska (skrzyżowanie z drogą powiatową nr 2392P)"
+DK92,G,2180,Grońsko (skrzyżowanie z drogą powiatową nr 2733P),"Lwówek, ul. Nowotomyska"
+DK92,G,1790,"Lwówek, ul. Powstańców Wielkopolskich (skrzyżowanie z drogą powiatową nr 1750P)","Lwówek, ul. Pniewska"
+DK92,G,1550,"Lwówek, ul. Nowotomyska","Lwówek, ul. Powstańców Wielkopolskich (skrzyżowanie z drogą powiatową nr 1750P\)"
+DK92,G,3230,"Bytyń, ul. Bursztynowa (skrzyżowanie z drogą powiatową nr 1868P\)","Młodasko, ul. Kaźmierska (skrzyżowanie z drogą powiatową nr 1870P)"
+DK92,G,1300,"Sady, ul. Lusowska (skrzyżowanie z drogą powiatową nr 2419P\)",Węzeł Poznań Tarnowo Podgórne
+DK92,G,2190,"Swadzim, ul. Świętego Antoniego","Przeźmierowo, ul. Szamotulska (skrzyżowanie z drogą wojewódzką nr 184)"
+DK92,G,800,"Przeźmierowo, ul. Szamotulska (skrzyżowanie z drogą wojewódzką nr 184)","Baranowo, ul. Przemysława (skrzyżowanie z drogą gminną nr 322023P)"
+DK92,G,1000,Węzeł Poznań Tarnowo Podgórne,"Swadzim, ul. Świętego Antoniego"
+DK92,G,170,"Baranowo, ul. Przemysława (skrzyżowanie z drogą gminną nr 322023P)",granica m. Poznań
+DK92,G,6700,Kutno (skrzyżowanie z drogą krajową nr 60 i drogą wojewódzką nr 702),Węzeł Kutno Wschód
+DK92,G,7280,Węzeł Kutno Wschód,Bedlno (skrzyżowanie z drogą wojewódzką nr 583)
+DK92,G,2000,"Swarzędz, ul. Stanisława Kirkora (skrzyżowanie z drogą gminną nr 323038P)","Swarzędz, ul. Polna"
+DK92,G,3290,Paczkowo (skrzyżowanie z drogą powiatową nr 2437P),"Kostrzyn, ul. Poznańska"
+DK92,G,3590,"Kostrzyn, ul. Poznańska",Węzeł Kostrzyn
+DK92,G,7810,Siedlec (skrzyżowanie z drogą powiatową nr 2445P),"Nekla, ul. Powstańców Wielkopolskich (skrzyżowanie z drogą powiatową nr 2153P)"
+DK92,G,5200,"Nekla, ul. Powstańców Wielkopolskich (skrzyżowanie z drogą powiatową nr 2153P)","Zasutowo, ul. Sosnowa (skrzyżowanie z drogą powiatową nr 2932P)"
+DK92,G,3390,"Zasutowo, ul. Sosnowa (skrzyżowanie z drogą powiatową nr 2932P\)","Psary Małe, ul. Podmiejska (skrzyżowanie z drogą gminną 411610P)"
+DK92,G,3600,Węzeł Kostrzyn,Siedlec (skrzyżowanie z drogą powiatową nr 2445P)
+DK92,G,960,"Swarzędz, ul. Polna","Jasin, ul. Sołecka (skrzyżowanie z drogą gminną nr 323423P)"
+DK92,G,720,granica m. Poznań,"Swarzędz, ul. Stanisława Kirkora (skrzyżowanie z drogą gminną nr 323038P)"
+DK92,G,1720,"Jasin, ul. Sołecka (skrzyżowanie z drogą gminną nr 323423P\)",Jasin (skrzyżowanie z drogą powiatową nr 2512P\)
+DK92,G,8550,Cienin Zaborny,Golina
+DK92,G,10240,Paprotnia,Kościelec
+DK92,G,7150,Kościelec,Koło
+DK92,G,6990,Kłodawa,Chodów
+DK92,G,9670,Chodów,Bardzinek (skrzyżowanie z drogą krajową nr 91\)
+DK92,G,6310,Skłóty,Dudki (skrzyżowanie z drogą krajową nr 60)
+DK92,G,9440,granica m. Konin,Paprotnia
+DK92,G,1680,"Bronisze, ul. Świerkowa (skrzyżowanie z drogą powiatową nr 4129W)",Węzeł Warszawa Zachód
+DK92,G,4710,"Święcice, ul. Warszawska (skrzyżowanie z drogą wojewódzką nr 700)","Ołtarzew, ul. Ceramiczna (skrzyżowanie z drogą wojewódzką nr 718)"
+DK92,G,650,"Święcice, ul. Zaborowska (skrzyżowanie z drogą wojewódzką nr 888)","Święcice, ul. Warszawska (skrzyżowanie z drogą wojewódzką nr 700)"
+DK92,G,7450,"Świebodzin, ul. Poznańska (skrzyżowanie z drogą wojewódzką nr 303)",Myszęcin (skrzyżowanie z drogą powiatową nr 1211F)
+DK92,G,2480,"Tarnowo Podgórne, ul. Poznańska (skrzyżowanie z drogą powiatową nr 2392P)","Tarnowo Podgórne, ul. Wierzbowa (skrzyżowanie z drogą powiatową nr 2420P)"
+DK92,G,7290,Węgierki,Wólka
+DK92,G,1690,Kajew (skrzyżowanie z drogą krajową nr 91),Węzeł Pomarzany
+DK92,G,5940,Węzeł Pomarzany,Skłóty
+DK92,G,600,"Tarnowo Podgórne, ul. Wierzbowa (skrzyżowanie z drogą powiatową nr 2420P)","Tarnowo Podgórne, rozwidlenie ul. Poznańskiej"
+DK92,G,1400,"Sady, ul. Drukarska","Sady, ul. Lusowska (skrzyżowanie z drogą powiatową nr 2419P)"
+DK92,G,1310,"Tarnowo Podgórne, rozwidlenie ul. Poznańskiej","Sady, ul. Drukarska"
+DK92,G,600,Kraśnica,granica m. Konin
+DK92,G,4560,Kuznocin (skrzyżowanie z drogą powiatową nr 3825W),Kuznocin (skrzyżowanie z drogą krajową nr 50)
+DK92,G,9360,Kompina (skrzyżowanie z drogą powiatową nr 2714E),Kuznocin (skrzyżowanie z drogą powiatową nr 3825W)
+DK92,G,6340,"Łowicz, ul. Warszawska (skrzyżowanie z drogą krajową nr 70\)",Kompina (skrzyżowanie z drogą powiatową nr 2714E\)
+DK92,G,7520,Bąków Górny (skrzyżowanie z drogą powiatową nr 2731E\),Nowe Zduny (skrzyżowanie z drogą gminną nr 105421E\)
+DK92,G,9360,"Miedzichowo, ul. Poznańska (skrzyżowanie z drogą wojewódzką nr 160)",Bolewicko (skrzyżowanie z drogą wojewódzką nr 305)
+DK92,G,4290,Droga do Posadowa (skrzyżowanie z drogą powiatową nr 2730P\),Pniewy (skrzyżowanie z drogą krajową nr 24)
+DK92,G,1430,"Lwówek, ul. Pniewska",Droga do Posadowa (skrzyżowanie z drogą powiatową nr 2730P)
+DK92,G,1720,"Sochaczew, ul. Żyrardowska (skrzyżowanie z drogą krajową nr 50)","Sochaczew, ul. Olimpijska (skrzyżowanie z drogą gminną nr 380922W)"
+DK92,G,3070,Pniewy (skrzyżowanie z drogą krajową nr 24),"Pniewy, ul. Poznańska (skrzyżowanie z drogą gminną nr 266513P)"
+DK92,G,2560,"Pniewy, ul. Poznańska (skrzyżowanie z drogą gminną nr 266513P\)",Chełmno (skrzyżowanie z drogą powiatową nr 1882P\)
+DK92,G,3930,Chełmno (skrzyżowanie z drogą powiatową nr 1882P\),"Podrzewie, ul. Dusznicka (skrzyżowanie z drogą powiatową nr 1879P)"
+DK92,G,3390,"Podrzewie, ul. Dusznicka (skrzyżowanie z drogą powiatową nr 1879P)","Sękowo, ul. Lipowa (skrzyżowanie z drogą wojewódzką nr 306)"
+DK92,G,2970,Bolewicko (skrzyżowanie z drogą wojewódzką nr 305),"Bolewice, ul. Szkolna (skrzyżowanie z drogą powiatową nr 2735P\)"
+DK92,G,4760,"Sękowo, ul. Lipowa (skrzyżowanie z drogą wojewódzką nr 306\)","Bytyń, ul. Bursztynowa (skrzyżowanie z drogą powiatową nr 1868P)"
+DK92,G,9510,Bedlno (skrzyżowanie z drogą wojewódzką nr 583),Bąków Górny (skrzyżowanie z drogą powiatową nr 2731E\)
+DK92,G,1400,"Jasin, ul. Myśliwska",Paczkowo (skrzyżowanie z drogą powiatową nr 2437P)
+DK92,G,1080,Jasin (skrzyżowanie z drogą powiatową nr 2512P),"Jasin, ul. Myśliwska"
+DK92,G,1240,Września (skrzyżowanie z drogą krajową nr 15),"Września, ul. Bukowa (skrzyżowanie z drogą krajową nr 442\)"
+DK92,G,850,"Września, ul. Bukowa (skrzyżowanie z drogą krajową nr 442\)","Września, ul. Tadeusza Kościuszki"
+DK92,G,1140,"Września, ul. Tadeusza Kościuszki",Września Wschód
+DK92,G,5570,Września Wschód,Węgierki
+DK92,G,8130,Bucze (skrzyżowanie z drogą powiatową nr 1238F),Wilkowo (skrzyżowanie z drogą powiatową nr 1231F\)
+DK92,G,6160,Wilenko (skrzyżowanie z drogą powiatową nr 1217F),Lutol Suchy (skrzyżowanie z droga powiatową nr 1213F)
+DK92,G,1530,"Psary Małe, ul. Podmiejska (skrzyżowanie z drogą gminną 411610P\)",Chociczka (skrzyżowanie z drogą gminną nr 411551P\)
+DK92,G,6390,Golina,Kraśnica
+DK92,G,1570,Słupca Południe,Słupca Wschód
+DK92,G,6720,Wólka,Słupca Zachód
+DK92,G,600,Słupca Zachód,Słupca Południe
+DK92,G,6440,Słupca Wschód,Cienin Zaborny
+DK92,G,6950,Koło Wschód,Zabłocie
+DK92,G,9830,Zabłocie,Kłodawa Wschód
+DK92,G,1100,Kłodawa Wschód,Kłodawa
+DK92,G,1290,Koło,Koło Wschód
+DK94,G,3280,Kosina (skrzyżowanie z drogą powiatową nr 1515R),Rogóźno (skrzyżowanie z drogą powiatową nr 1517R)
+DK94,G,4760,Rogóźno (skrzyżowanie z drogą powiatową nr 1517R),Gwizdaj (skrzyżowanie z drogą powiatową nr 1579R)
+DK94,G,1740,"Olkusz, al. 1000 - lecia","Sieniczno, ul. Ojcowska (skrzyżowanie z drogą wojewódzką nr 773)"
+DK94,G,960,"Sieniczno, ul. Ojcowska (skrzyżowanie z drogą wojewódzką nr 773)","Sieniczno, ul. Malinowa Góra"
+DK94,G,3730,"Sieniczno, ul. Malinowa Góra",Zederman (skrzyżowanie z drogą powiatową nr 1084K)
+DK94,G,1750,Zederman (skrzyżowanie z drogą powiatową nr 1084K),Przeginia
+DK94,G,3690,Przeginia,Gotkowice
+DK94,G,1870,"Szyce, ul. Bliźniaków","Modlnica, ul. Ojcowska"
+DK94,G,2760,"Biały Kościół, ul. Wierzchowska","Szyce, ul. Bliźniaków"
+DK94,G,3400,"Czajowice, ul. Łokietka","Biały Kościół, ul. Wierzchowska"
+DK94,G,840,"Bolesław, ul. Kluczewska",Bolesław (skrzyżowanie z drogą powiatową nr 1068K)
+DK94,G,2790,"Krze, ul. Górna","Bolesław, ul. Wyzwolenia"
+DK94,G,1040,"Bolesław, ul. Wyzwolenia","Bolesław, ul. Kluczewska"
+DK94,G,2130,"Modlnica, ul. Ojcowska",Węzeł Modlnica
+DK94,G,600,"Olkusz, ul. 20 - tu Straconych (skrzyżowanie z drogą wojewódzką nr 791)","Olkusz, ul. Tadeusza Kościuszki"
+DK94,G,2090,"Olkusz, ul. Tadeusza Kościuszki","Olkusz, al. 1000 - lecia"
+DK94,G,2490,Węzeł Modlnica,Węzeł Modlniczka
+DK94,G,1040,"Sławków, ul. Okradzionowska","Sławków, ul. Fabryczna"
+DK94,G,3030,"Sławków, ul. Fabryczna","Krze, ul. Górna"
+DK94,G,2740,Gwizdaj (skrzyżowanie z drogą powiatową nr 1579R),"Przeworsk, ul. Studziańska (skrzyżowanie z drogą powiatową nr 1543R)"
+DK94,G,1060,"Przeworsk, ul. Studziańska (skrzyżowanie z drogą powiatową nr 1543R)","Przeworsk, ul. Grunwaldzka (skrzyżowanie z drogą wojewódzką nr 835)"
+DK94,G,2790,"Przeworsk, ul. Grunwaldzka (skrzyżowanie z drogą wojewódzką nr 835)","Przeworsk, ul. Mikołaja Kopernika"
+DK94,G,2030,"Przeworsk, ul. Mikołaja Kopernika",Mirocin (skrzyżowanie z drogą powiatową nr 1593R)
+DK94,G,1270,Mirocin (skrzyżowanie z drogą powiatową nr 1593R),Węzeł Jarosław Zachód
+DK94,G,2280,Węzeł Jarosław Zachód,Wierzbna (skrzyżowanie z drogą powiatową nr 1722R)
+DK94,G,1055,"Sławków, ul. Wrocławska","Sławków, ul. Okradzionowska"
+DK94,G,2065,granica m. Dąbrowa Górnicza,"Sławków, ul. Wrocławska"
+DK94,G,1780,Gotkowice,"Jerzmanowice, ul. Centralna"
+DK94,G,4230,"Jerzmanowice, ul. Centralna","Czajowice, ul. Łokietka"
+DK94,G,3790,Bolesław (skrzyżowanie z drogą powiatową nr 1068K),"Olkusz, ul. Długa"
+DK94,G,640,"Olkusz, ul. Długa","Olkusz, ul. 20 - tu Straconych (skrzyżowanie z drogą wojewódzką nr 791)"
+DK94,G,2420,Wierzbna (skrzyżowanie z drogą powiatową nr 1722R),"Jarosław, ul. Krakowska (skrzyżowanie z drogą powiatową nr 1724R)"
+DK94,G,2650,"Jarosław, ul. Krakowska (skrzyżowanie z drogą powiatową nr 1724R)","Jarosław, ul. Kruhel Pełkiński (skrzyżowanie z drogą krajową nr 77)"
+DK94,G,962,granica m. Rzeszów,Krasne (skrzyżowanie z drogą powiatową nr 1396R)
+DK94,G,3237,Krasne (skrzyżowanie z drogą powiatową nr 1396R),Krasne (skrzyżowanie z drogą powiatową nr 1384R)
+DK94,G,5117,Krasne (skrzyżowanie z drogą powiatową nr 1384R),Kraczkowa (skrzyżowanie z drogą powiatową nr 1522R)
+DK94,G,2417,"Kraczkowa (skrzyżowanie z drogą powiatową nr 1522R) - - Łańcut, ul. JózeĘa Piłsudskiego",
+DK94,G,530,"Łańcut, ul. JózeĘa Piłsudskiego","Łańcut, ul. Mickiewicza (skrzyżowanie z drogą wojewódzką nr 877)"
+DK94,G,957,"Łańcut, ul. Mickiewicza (skrzyżowanie z drogą wojewódzką nr 877)","Łańcut, ul. 3 Maja (skrzyżowanie z drogą wojewódzką nr 881)"
+DK94,G,1157,"Łańcut, ul. 3 Maja (skrzyżowanie z drogą wojewódzką nr 881\)","Łańcut, ul. Tadeusza Kościuszki (skrzyżowanie z drogą powiatową nr 1532R)"
+DK94,G,1927,"Łańcut, ul. Tadeusza Kościuszki (skrzyżowanie z drogą powiatową nr 1532R)",Głuchów (skrzyżowanie z drogą powiatową nr 1520R)
+DK94,G,4231,Głuchów (skrzyżowanie z drogą powiatową nr 1520R),Kosina (skrzyżowanie z drogą powiatową nr 1515R)
+S1,S,4280,Węzeł Bielsko - Biała Lipnik,Węzeł Bielsko - Biała Mikuszowice
+S1,S,2910,Węzeł Bielsko - Biała Komorowice,Węzeł Bielsko - Biała Rosta
+S1,S,3850,Węzeł Bielsko - Biała Rosta,Węzeł Bielsko - Biała Lipnik
+S1,S,5390,Węzeł Łodygowice,Węzeł Żywiec Soła
+S1,S,2790,Węzeł Bielsko - Biała Mikuszowice (Bystrzańska),Węzeł Wilkowice
+S1,S,3460,Węzeł Wilkowice,Węzeł Buczkowice
+S1,S,3360,Węzeł Buczkowice,Węzeł Łodygowice
+S1,S,1590,Węzeł Dąbrowa Górnicza Gołonóg,Węzeł Dąbrowa Górnicza Podlesie
+S1,S,1300,Węzeł Mysłowice Brzezinka,Węzeł Dziećkowice
+S1,S,2800,Węzeł Imielin,Węzeł Mysłowice Kosztowy
+S1,S,5430,Węzeł Olszyce,Tychy (skrzyżowanie z drogą krajową nr 86\)
+S1,S,1230,Węzeł Dziećkowice,Węzeł Imielin
+S1,S,3320,Węzeł Mysłowice Kosztowy,Węzeł Olszyce
+S1,S,2330,Węzeł Sosnowiec Jęzor,Węzeł Brzęczkowice
+S1,S,1580,Węzeł Brzęczkowice,Węzeł Mysłowice Brzezinka
+S1,S,4530,Węzeł Sosnowiec Dańdówka,Węzeł Sosnowiec Jęzor
+S1,S,1820,Węzeł Pyrzowice,Węzeł Lotnisko
+S1,S,970,Węzeł Dąbrowa Górnicza Podlesie,Węzeł Sulno
+S1,S,3530,Węzeł Porąbka,Węzeł Sosnowiec Dańdówka
+S1,S,3650,Węzeł Sulno,Węzeł Porąbka
+S1,S,2566,Węzeł Laliki,Węzeł Rajcza
+S1,S,2644,Węzeł Rajcza,Zwardoń (połączenie z drogą powiatową nr 1446S\)
+S1,S,3674,Węzeł Lotnisko,Węzeł Mierzęcice
+S1,S,7240,Węzeł Mierzęcice,Węzeł Podwarpie
+S1,S,2710,Węzeł Żywiec Soła,Węzeł Żywiec Browar
+S1,S,2270,Węzeł Dąbrowa Górnicza Pogoria,Węzeł Dąbrowa Górnicza Gołonóg
+S1,S,380,Węzeł Bielsko - Biała Mikuszowice,Węzeł Bielsko - Biała Mikuszowice (Bystrzańska)
+S1,S,4749,Milówka (połączenie z drogą powiatową nr 1439S),Węzeł Laliki
+S1,S,5237,Węzeł Żywiec Browar,Węgierska Górka (połączenie z drogą powiatową nr 1483S)
+S1,S,4397,Węzeł Podwarpie,Węzeł Dąbrowa Górnicza Ząbkowice
+S1,S,3161,Węzeł Dąbrowa Górnicza Ząbkowice,Węzeł Dąbrowa Górnicza Pogoria
+S10,S,7200,Węzeł Stargard Zachód,Węzeł Stargard Południe
+S10,S,5010,Węzeł Stargard Południe,Węzeł Stargard Wschód
+S10,S,10820,Węzeł Toruń Zachód,Węzeł Toruń Południe
+S10,S,6170,Granica m. Szczecin,Węzeł Kobylanka
+S10,S,7506,Węzeł Kobylanka,Węzeł Stargard Zachód
+S10,S,2141,Węzeł Wałcz Zachód,Węzeł Wałcz Północ
+S10,S,3810,Węzeł Wałcz Północ,Węzeł Wałcz Wschód
+S10,S,9604,Węzeł Wałcz Wschód,Węzeł Witankowo
+S10,S,8640,Węzeł Bydgoszcz Błonie,Węzeł Bydgoszcz Południe
+S11,S,4100,Węzeł Poznań Napachanie,Węzeł Poznań Tarnowo Podgórne
+S11,S,2380,Węzeł Poznań Rokietnica,Węzeł Poznań Napachanie
+S11,S,6570,Węzeł Poznań Północ,Węzeł Poznań Rokietnica
+S11,S,2430,Węzeł Kórnik Północ,Węzeł Kórnik Południe
+S11,S,4550,Węzeł Poznań Dąbrówka,Węzeł Poznań Zachód
+S11,S,4080,Węzeł Poznań Tarnowo Podgórne,Węzeł Poznań Ławica
+S11,S,3140,Węzeł Poznań Ławica,Węzeł Poznań Dąbrówka
+S11,S,4770,Węzeł Borówiec,Węzeł Kórnik Północ
+S11,S,3360,Węzeł Poznań Krzesiny,Węzeł Koninko
+S11,S,1820,Węzeł Koninko,Węzeł Gądki
+S11,S,1720,Węzeł Gądki,Węzeł Borówiec
+S11,S,4924,Węzeł Szczecinek Wschód,Omulna (połączenie z drogą krajową nr 11)
+S11,S,2763,Węzeł Szczecinek Śródmieście,Węzeł Szczecinek Wschód
+S11,S,3947,Szczecinek (połączenie z drogą krajową nr 11),Węzeł Szczecinek Śródmieście
+S11,S,3002,Węzeł Kępno,Węzeł Kępno Wschód
+S11,S,4059,Węzeł Kępno Wschód,Węzeł Baranów
+S11,S,8401,Węzeł Ostrów Wielkopolski Południe,Strugi (połączenie z drogą krajową nr 11)
+S11,S,5241,Węzeł Ostrów Wielkopolski Północ,Węzeł Ostrów Wielkopolski Wschód
+S11,S,4249,Węzeł Ostrów Wielkopolski Wschód,Węzeł Ostrów Wielkopolski Południe
+S11,S,7465,Węzeł Mieszków,Węzeł Jarocin
+S11,S,4064,Krążkowy (połączenie z drogą krajową nr 11),Węzeł Kępno
+S11,S,20063,Węzeł Zegrze Pomorskie,Węzeł Kłanino
+S11,S,14796,Węzeł Koszalin Zachód,Węzeł Zegrze Pomorskie
+S11,S,6226,Węzeł Kłanino,Węzeł Głodowa
+S11,S,5890,Węzeł Głodowa,Węzeł Bobolice
+S11,S,1829,Węzeł Bielice,Węzeł Koszalin Zachód
+S12,S,6580,Węzeł Kurów Zachód,Węzeł Kurów Wschód
+S12,S,6480,Węzeł Kurów Wschód,Węzeł Nałęczów
+S12,S,7700,Węzeł Jastków,Węzeł Lublin Sławinek
+S12,S,5130,Węzeł Lublin Sławinek,Węzeł Lublin Czechów
+S12,S,5020,Węzeł Lublin Czechów,Węzeł Lublin Rudnik
+S12,S,5460,Węzeł Lublin Rudnik,Węzeł Lublin Tatary
+S12,S,3980,Węzeł Lublin Tatary,Węzeł Lublin Zadębie
+S12,S,9930,Węzeł Nałęczów,Węzeł Jastków
+S12,S,2140,Węzeł Piaski Zachód,Węzeł Piaski Wschód
+S12,S,9940,Węzeł Świdnik,Węzeł Piaski Zachód
+S12,S,3350,Węzeł Lublin Zadębie,Węzeł Lublin Felin 15B
+S12,S,3890,Węzeł Lublin Felin 15A,Węzeł Świdnik
+S12,S,630,Węzeł Lublin Felin 15B,Węzeł Lublin Felin 15A
+S12,S,2987,Węzeł Puławy Azoty,Węzeł Puławy Wschód
+S12,S,2535,Węzeł Puławy Zachód,Węzeł Puławy Wisła
+S12,S,4369,Węzeł Puławy Wschód,Węzeł Końskowola
+S12,S,2235,Węzeł Puławy Wisła,Węzeł Puławy Azoty
+S12,S,3416,Węzeł Końskowola,Węzeł Kurów Zachód
+S12,S,7426,Leokadiów (połączenie z drogą krajową nr 12),Węzeł Puławy Zachód
+S14,S,7330,Węzeł Dobroń,Węzeł Pabianice Północ
+S14,S,4360,Węzeł Róża,Węzeł Dobroń
+S14,S,3550,Węzeł Łódź Lublinek,Węzeł Łódź Retkinia
+S14,S,7902,Węzeł Zgierz Zachód,Węzeł Emilia
+S14,S,6897,Węzeł Aleksandrów Łódzki,Węzeł Zgierz Zachód
+S14,S,4332,Węzeł Łódź Retkinia,Węzeł Konstantynów Łódzki
+S14,S,3328,Węzeł Konstantynów Łódzki,Węzeł Aleksandrów Łódzki
+S14,S,2074,Węzeł Pabianice Północ,Węzeł Łódź Lublinek
+S16,S,3913,Węzeł Olsztyn Jaroty,Węzeł Olsztyn Pieczewo
+S16,S,4502,Węzeł Olsztyn Pieczewo,Węzeł Olsztyn Wschód
+S16,S,6287,Węzeł Olsztyn Południe,Węzeł Olsztyn Jaroty
+S16,S,6254,Węzeł Sorkwity,Węzeł Bagienice
+S16,S,3910,Węzeł Ełk Północ,Węzeł Ełk Wschód
+S17,S,1740,Węzeł Garwolin Północ,Węzeł Garwolin Zachód
+S17,S,7610,Węzeł Garwolin Zachód,Węzeł Garwolin Południe
+S17,S,14372,Węzeł Kołbiel,Węzeł Lipówki
+S17,S,5505,Węzeł Ostrów,Węzeł Kołbiel
+S17,S,5148,Węzeł Wiązowna,Węzeł Otwock
+S17,S,3393,Węzeł Lipówki,Michałówka (skrzyżowanie z drogą powiatową nr 1319W)
+S17,S,5855,Węzeł Otwock,Węzeł Ostrów
+S17,S,1784,Węzeł Lubelska,Węzeł Góraszka
+S17,S,2456,Węzeł Góraszka,Węzeł Wiązowna
+S17,S,7337,Węzeł Skrudki,Węzeł Żyrzyn
+S17,S,7077,Węzeł Ryki Południe,Węzeł Skrudki
+S17,S,7911,Węzeł Ryki Północ,Węzeł Ryki Południe
+S17,S,7049,Węzeł Żyrzyn,Węzeł Kurów Zachód
+S17,S,11244,Węzeł Gończyce,Węzeł Trojanów
+S17,S,7796,Węzeł Górzno,Węzeł Gończyce
+S17,S,8594,Węzeł Trojanów,Węzeł Ryki Północ
+S17,S,2495,Węzeł Garwolin Południe,Węzeł Górzno
+S17,S,1520,Michałówka (skrzyżowanie z drogą powiatową nr 1319W\),Węzeł Garwolin Północ
+S17,S,6636,Węzeł Tomaszów Lubelski Północ,Węzeł Tomaszów Lubelski Południe
+S17,S,3066,Węzeł Warszawa Wschód,Węzeł Lubelska
+S19,S,4540,Węzeł Rzeszów Zachód,Węzeł Świlcza
+S19,S,6350,Węzeł Lublin Szerokie,Węzeł Lublin Węglin
+S19,S,2840,Węzeł Lublin Sławinek,Węzeł Lublin Szerokie
+S19,S,2820,Węzeł Jasionka,Węzeł Rzeszów Wsch.
+S19,S,2435,Węzeł Sokołów Małopolski Północ,Węzeł Sokołów Małopolski
+S19,S,9626,Węzeł Szastarka,Węzeł Modliborzyce
+S19,S,4468,Węzeł Rudnik nad Sanem,Węzeł Nisko
+S19,S,5733,Węzeł Nowa Sarzyna,Węzeł Łowisko
+S19,S,8107,Węzeł Kraśnik Południe,Węzeł Szastarka
+S19,S,13272,Węzeł Nisko,Węzeł Jeżowe
+S19,S,6211,Węzeł Świlcza,Węzeł Rzeszów Południe
+S19,S,6624,Węzeł Lublin Węglin,Węzeł Strzeszkowice
+S19,S,12715,Węzeł Niedrzwica Duża,Węzeł Wilkołaz
+S19,S,6799,Węzeł Łowisko,Węzeł Sokołów Małopolski Północ
+S19,S,5499,Węzeł Modliborzyce,Węzeł Janów Lubelski Północ
+S19,S,8266,Węzeł Janów Lubelski Południe,Węzeł Lasy Janowskie
+S19,S,5440,Węzeł Janów Lubelski Północ,Węzeł Janów Lubelski Południe
+S19,S,9866,Węzeł Zdziary,Węzeł Rudnik nad Sanem
+S19,S,4558,Węzeł Jeżowe,Węzeł Nowa Sarzyna
+S19,S,6608,Węzeł Strzeszkowice,Węzeł Niedrzwica Duża
+S19,S,14033,Węzeł Sokołów Małopolski,Węzeł Jasionka
+S19,S,9231,Węzeł Lasy Janowskie,Węzeł Zdziary
+S19,S,4746,Węzeł Kraśnik Północ,Węzeł Kraśnik Południe
+S19,S,8188,Węzeł Wilkołaz,Węzeł Kraśnik Północ
+S2,S,1980,Węzeł Warszawa Lotnisko,Węzeł Puławska
+S2,S,5180,Węzeł Aleja Krakowska,Węzeł Warszawa Lotnisko
+S2,S,2150,Węzeł Aleje Jerozolimskie,Węzeł Opacz
+S2,S,1640,Węzeł Opacz,Węzeł Aleja Krakowska
+S2,S,3130,Węzeł Konotopa (S2),Węzeł Aleje Jerozolimskie
+S2,S,750,Węzeł Konotopa (S8),Węzeł Konotopa (S2)
+S2,S,1070,Węzeł Konotopa (A2),Węzeł Konotopa (S2)
+S2,S,5945,Węzeł Patriotów,Węzeł Lubelska
+S2,S,5252,Węzeł Warszawa Wilanów,Węzeł Wał Miedzeszyński
+S2,S,2821,Węzeł Wał Miedzeszyński,Węzeł Patriotów
+S2,S,1356,Węzeł Warszawa Ursynów,Węzeł Warszawa Wilanów
+S2,S,4137,Węzeł Puławska,Węzeł Warszawa Ursynów
+S22,S,9080,Węzeł Braniewo - Północ,Grzechotki (połączenie z drogą krajową nr 22)
+S22,S,6310,Węzeł Elbląg Wschód,Węzeł Młynary
+S22,S,8920,Węzeł Frombork,Węzeł Braniewo - Południe
+S22,S,11430,Węzeł Braniewo - Południe,Węzeł Braniewo - Północ
+S22,S,7830,Węzeł Młynary,Nowe Monasterzysko
+S22,S,5280,Nowe Monasterzysko,Węzeł Frombork
+S3,S,8790,Węzeł Niedoradz,Węzeł Nowa Sól Zachód
+S3,S,3680,Węzeł Zielona Góra Północ,Węzeł Zielona Góra Południe
+S3,S,14550,Węzeł Sulechów,Węzeł Zielona Góra Północ
+S3,S,11730,Węzeł Międzyrzecz Południe,Węzeł Jordanowo
+S3,S,4970,Węzeł Jordanowo,Węzeł Świebodzin Północ
+S3,S,5100,Węzeł Świebodzin Północ,Węzeł Świebodzin Południe
+S3,S,20420,Węzeł Świebodzin Południe,Węzeł Sulechów
+S3,S,2080,Węzeł Miękowo,Miękowo (wyjazd)
+S3,S,4210,Węzeł Goleniów Zachód (Święta),Węzeł Goleniów Południe (Rurka)
+S3,S,2490,Węzeł Goleniów Północ,Węzeł Goleniów Zachód (Święta)
+S3,S,20110,Węzeł Gorzów Wielkopolski Południe,Węzeł Skwierzyna Zachód
+S3,S,18010,Węzeł GryĘino,Węzeł Pyrzyce
+S3,S,26760,Węzeł Pyrzyce,Węzeł Myślibórz
+S3,S,27900,Węzeł Myślibórz,Węzeł Gorzów Wielkopolski Północ
+S3,S,3510,Węzeł Gorzów Wielkopolski Północ,Węzeł Gorzów Wielkopolski Zachód
+S3,S,5580,Węzeł Gorzów Wielkopolski Zachód,Węzeł Gorzów Wielkopolski Południe
+S3,S,8920,Węzeł Zielona Góra Południe,Węzeł Niedoradz
+S3,S,9260,Węzeł Klucz,Węzeł GryĘino
+S3,S,7060,Węzeł Skwierzyna Zachód,Węzeł Skwierzyna Południe
+S3,S,8526,Węzeł Przybiernów,Węzeł Babigoszcz
+S3,S,5865,Węzeł Babigoszcz,Węzeł Miękowo
+S3,S,4757,Węzeł Brzozowo,Węzeł Przybiernów
+S3,S,5783,Węzeł Parłówko,Węzeł Brzozowo
+S3,S,11809,Węzeł Skwierzyna Południe,Węzeł Międzyrzecz Północ
+S3,S,2323,Węzeł Międzyrzecz Zachód,Węzeł Międzyrzecz Południe
+S3,S,2433,Węzeł Międzyrzecz Północ,Węzeł Międzyrzecz Zachód
+S3,S,7134,Węzeł Polkowice Północ,Węzeł Polkowice Południe
+S3,S,12792,Węzeł Legnica Południe,Węzeł Jawor Północ
+S3,S,6715,Węzeł Legnica Północ,Węzeł Legnica Zachód
+S3,S,5953,Węzeł Polkowice Południe,Węzeł Lubin Północ
+S3,S,6895,Węzeł Lubin Północ,Węzeł Lubin Zachód
+S3,S,12088,Węzeł Jawor Południe,Węzeł Bolków
+S3,S,3774,Węzeł Głogów Południe,Węzeł Polkowice Północ
+S3,S,3836,Węzeł Jawor Wschód,Węzeł Jawor Południe
+S3,S,5865,Węzeł Nowa Sól Południe,Węzeł Nowe Miasteczko
+S3,S,6696,Węzeł Głogów Zachód,Węzeł Głogów Południe
+S3,S,6841,Węzeł Gaworzyce,Węzeł Głogów Zachód
+S3,S,8636,Węzeł Nowa Sól Zachód,Węzeł Nowa Sól Południe
+S3,S,7539,Węzeł Jawor Północ,Węzeł Jawor Wschód
+S3,S,10674,Węzeł Lubin Południe,Węzeł Legnica Północ
+S3,S,10299,Węzeł Nowe Miasteczko,Węzeł Gaworzyce
+S3,S,2705,Węzeł Lubin Zachód,Węzeł Lubin Południe
+S3,S,6340,Węzeł Legnica Zachód,Węzeł Legnica Południe
+S3,S,5147,Węzeł Rzęśnica,Węzeł Szczecin Dąbie
+S3,S,3227,Węzeł Kliniska,Węzeł Rzęśnica
+S3,S,9278,Węzeł Goleniów Południe (Rurka),Węzeł Kliniska
+S3,S,2010,Miękowo (wyjazd),Węzeł Goleniów Północ
+S3,S,5209,Węzeł Kamienna Góra Północ,Węzeł Kamienna Góra Południe
+S3,S,7822,Węzeł Kamienna Góra Południe,Węzeł Lubawka
+S3,S,17142,Węzeł Bolków,Węzeł Kamienna Góra Północ
+S3,S,1511,Węzeł Świnoujście,Węzeł Świnoujście Terminal LNG
+S3,S,3065,Węzeł Świnoujście Terminal LNG,Węzeł Świnoujście Łunowo
+S3,S,7423,Węzeł Międzyzdroje,Węzeł Dargobądz
+S3,S,6386,Węzeł Świnoujście Łunowo,Węzeł Międzyzdroje
+S5,S,7250,Węzeł Strumiany,Węzeł Kleszczewo
+S5,S,6530,Węzeł Gniezno Południe,Węzeł Łubowo
+S5,S,4570,Węzeł Łubowo,Węzeł Czerniejewo
+S5,S,8310,Węzeł Czerniejewo,Węzeł Iwno
+S5,S,2860,Węzeł Iwno,Węzeł Kostrzyn
+S5,S,2040,Węzeł Kostrzyn,Węzeł Strumiany
+S5,S,5220,Węzeł Rydzyna,Węzeł Bojanowo
+S5,S,13550,Węzeł Bojanowo,Węzeł Rawicz
+S5,S,8060,Węzeł Rawicz,Węzeł Korzeńsko
+S5,S,2470,Węzeł Kleszczewo,Nagradowice (skrzyżowanie z drogą powiatową nr 2440P)
+S5,S,5610,Węzeł Gniezno Północ,Węzeł Kłecko
+S5,S,2136,Węzeł Żnin Północ,Węzeł Żnin Zachód
+S5,S,10048,Węzeł Pałuki,Węzeł Żnin Północ
+S5,S,4063,Węzeł Rogowo,Węzeł Lubcz
+S5,S,4473,Węzeł Kłecko,Węzeł Gniezno Południe
+S5,S,8554,Węzeł Mieleszyn,Węzeł Gniezno Północ
+S5,S,6672,Węzeł Rynarzewo,Węzeł Szubin Północ
+S5,S,3811,Węzeł Bydgoszcz Miedzyń,Węzeł Bydgoszcz Błonie
+S5,S,3514,Węzeł Szubin Północ,Węzeł Szubin Południe
+S5,S,4500,Węzeł Żnin Zachód,Węzeł Biskupin
+S5,S,7266,Węzeł Bydgoszcz Opławiec,Węzeł Bydgoszcz Zachód
+S5,S,5885,Węzeł Lubcz,Węzeł Mieleszyn
+S5,S,7333,Węzeł Maksymilianowo,Węzeł Bydgoszcz Opławiec
+S5,S,3430,Węzeł Bydgoszcz Zachód,Węzeł Bydgoszcz Miedzyń
+S5,S,6015,Węzeł Bydgoszcz Błonie,Węzeł Rynarzewo
+S5,S,9255,Węzeł Biskupin,Węzeł Rogowo
+S5,S,4776,Węzeł Szubin Południe,Węzeł Pałuki
+S5,S,7747,Węzeł Prusice,Węzeł Trzebnica
+S5,S,6853,Węzeł Korzeńsko,Węzeł Żmigródek
+S5,S,9688,Węzeł Żmigród,Węzeł Krościna
+S5,S,3983,Węzeł Żmigródek,Węzeł Żmigród
+S5,S,6210,Węzeł Kryniczno,Węzeł Wrocław Północ
+S5,S,4564,Węzeł Krościna,Węzeł Prusice
+S5,S,10300,Węzeł Trzebnica,Węzeł Kryniczno
+S5,S,2708,Węzeł Poznań Zachód,Węzeł Konarzewo
+S5,S,8797,Węzeł Konarzewo,Węzeł Stęszew
+S5,S,5078,Węzeł Stęszew,Węzeł Mosina
+S5,S,5556,Węzeł Kościan Południe,Węzeł Śmigiel Północ
+S5,S,9778,Węzeł Leszno Południe,Węzeł Rydzyna
+S5,S,4020,Węzeł Śmigiel Północ,Węzeł Śmigiel Południe
+S5,S,4102,Węzeł Święciechowa,Węzeł Leszno Zachód
+S5,S,10135,Węzeł Lipno,Węzeł Święciechowa
+S5,S,3634,Węzeł Mosina,Węzeł Czempiń
+S5,S,4779,Węzeł Śmigiel Południe,Węzeł Lipno
+S5,S,6841,Węzeł Kościan Północ,Węzeł Kościan Południe
+S5,S,6391,Węzeł Leszno Zachód,Węzeł Leszno Południe
+S5,S,9987,Węzeł Czempiń,Węzeł Kościan Północ
+S5,S,5974,Węzeł Bydgoszcz Północ,Węzeł Maksymilianowo
+S5,S,5656,Węzeł Nowe Marzy,Węzeł Sartowice
+S5,S,3880,Węzeł Świecie Południe,Węzeł Gruczno
+S5,S,6860,Węzeł Świecie Północ,Węzeł Świecie Zachód
+S5,S,8087,Węzeł Pruszcz,Węzeł Trzeciewiec
+S5,S,6727,Węzeł Trzeciewiec,Węzeł Bydgoszcz Północ
+S5,S,4550,Węzeł Świecie Zachód,Węzeł Świecie Południe
+S5,S,5120,Węzeł Sartowice,Węzeł Świecie Północ
+S5,S,5885,Węzeł Gruczno,Węzeł Pruszcz
+S5,S,7745,Węzeł Ostróda Południe,Węzeł Ostróda Zachód
+S51,S,5689,Węzeł Stawiguda,Węzeł Gryźliny
+S51,S,4684,Węzeł Olsztynek Wschód,Węzeł Olsztynek Zachód
+S51,S,3602,Węzeł Gryźliny,Węzeł Olsztynek Wschód
+S51,S,6370,Węzeł Olsztyn Południe,Węzeł Stawiguda
+S52,S,3440,Węzeł Balice I,Węzeł Modlniczka
+S52,S,3270,Węzeł Cieszyn Zachód,Węzeł Cieszyn Wschód
+S52,S,9780,Węzeł Cieszyn Wschód,Węzeł Skoczów
+S52,S,3990,Węzeł Jasienica,Węzeł Bielsko - Biała Wapienica
+S52,S,2360,Węzeł Bielsko - Biała Andersa,Węzeł Bielsko - Biała Komorowice
+S52,S,1410,Węzeł Bielsko - Biała Wapienica,Węzeł Bielsko - Biała Francuska
+S52,S,1420,Węzeł Bielsko - Biała Francuska,Węzeł Bielsko - Biała Andersa
+S52,S,6350,Węzeł Skoczów (Górecka),Węzeł Świętoszówka
+S52,S,2370,Węzeł Świętoszówka,Węzeł Jasienica
+S52,S,860,Węzeł Skoczów,Węzeł Skoczów (Górecka)
+S52,S,670,Cieszyn (połączenie z drogą krajową nr 52),Węzeł Cieszyn Zachód
+S52,S,3023,Węzeł Modlnica,Węzeł Zielonki
+S52,S,4129,Węzeł Zielonki,Węzeł Węgrzce
+S52,S,3054,Węzeł Węgrzce,Węzeł Batowice
+S6,S,3780,Węzeł Nowogard Północ,Węzeł Nowogard Wschód
+S6,S,3430,Węzeł Nowogard Zachód,Węzeł Nowogard Północ
+S6,S,1970,Węzeł Gdańsk Szadółki,Węzeł Kowale
+S6,S,3420,Węzeł Gdańsk Karczemki,Węzeł Gdańsk Szadółki
+S6,S,4590,Węzeł Gdańsk Owczarnia,Węzeł Gdańsk Lotnisko
+S6,S,4840,Węzeł Gdynia Wielki Kack,Węzeł Gdańsk Osowa
+S6,S,3020,Węzeł Gdańsk Lotnisko,Węzeł Gdańsk Karczemki
+S6,S,2000,Węzeł Gdańsk Osowa,Węzeł Gdańsk Owczarnia
+S6,S,2780,Węzeł Kowale,Węzeł Gdańsk Południe
+S6,S,1160,Węzeł Gdańsk Południe,Węzeł Gdańsk Południe \(Straszyn\)
+S6,S,4270,Węzeł Gdańsk Południe (Straszyn),Rusocin (połączenie z autostradą A1)
+S6,S,2977,Węzeł Koszalin Północ,Węzeł Koszalin Wschód
+S6,S,2827,Węzeł Bielice,Węzeł Koszalin Północ
+S6,S,10059,Węzeł Goleniów Lotnisko,Węzeł Osina
+S6,S,2990,Węzeł Goleniów Północ,Węzeł Goleniów Lotnisko
+S6,S,6571,Węzeł Osina,Węzeł Nowogard Zachód
+S6,S,8979,Węzeł Borkowice,Węzeł Dobre
+S6,S,7457,Węzeł Wicimice,Węzeł Kiełpino
+S6,S,5110,Węzeł Dobre,Węzeł Bielice
+S6,S,4142,Węzeł Kołobrzeg Zachód,Węzeł Kołobrzeg Wschód
+S6,S,24201,Węzeł Kiełpino,Węzeł Kołobrzeg Zachód
+S6,S,10530,Węzeł Płoty,Węzeł Wicimice
+S6,S,11268,Węzeł Ustronie Morskie,Węzeł Borkowice
+S6,S,10220,Węzeł Kołobrzeg Wschód,Węzeł Ustronie Morskie
+S6,S,17464,Węzeł Nowogard Wschód,Węzeł Płoty
+S6,S,1830,Węzeł Gdynia (skrzyżowanie z ul. Rdestową),Węzeł Gdynia Wielki Kack
+S6,S,1553,Węzeł Chwaszczyno,Węzeł Gdynia (skrzyżowanie z ul. Rdestową)
+S6,S,4289,Węzeł Strzebielino,Węzeł Luzino
+S6,S,6873,Węzeł Koleczkowo,Węzeł Chwaszczyno
+S6,S,5009,Węzeł Bożepole Wielkie,Węzeł Strzebielino
+S6,S,9294,Węzeł Szemud,Węzeł Koleczkowo
+S6,S,10254,Węzeł Luzino,Węzeł Szemud
+S6,S,4814,Węzeł Koszalin Wschód,Węzeł Sianów Zachód
+S6,S,5390,Węzeł Sianów Zachód,Węzeł Sianów Wschód
+S61,S,11990,Węzeł Suwałki Południe,Węzeł Raczki
+S61,S,4818,Węzeł Suwałki Zachód,Węzeł Suwałki Południe
+S61,S,19151,Węzeł Raczki,Węzeł Kalinowo
+S61,S,8815,Węzeł Grabowo,Węzeł Stawiski
+S61,S,13440,Węzeł Szczuczyn,Węzeł Grabowo
+S61,S,5363,Węzeł Guty,Węzeł Szczuczyn
+S61,S,16374,Węzeł Stawiski,Węzeł Kolno
+S61,S,21241,Węzeł Ełk Południe,Węzeł Guty
+S61,S,8823,Węzeł Suwałki Północ,Węzeł Suwałki Zachód
+S61,S,16943,Węzeł Łomża Południe,Węzeł Śniadowo
+S61,S,14657,Węzeł Śniadowo,Węzeł Komorowo
+S61,S,6058,Węzeł Komorowo,Węzeł Ostrów Mazowiecka Północ
+S61,S,10959,Węzeł Ełk Wschód,Węzeł Ełk Południe
+S61,S,11179,Węzeł Kalinowo,Węzeł Ełk Wschód
+S61,S,6994,Budzisko (granica państwowa),Węzeł Szypliszki
+S61,S,16426,Węzeł Szypliszki,Węzeł Suwałki Północ
+S61,S,6382,Węzeł Łomża Zachód,Węzeł Łomża Południe
+S7,S,4420,Węzeł Elbląg Południe,Węzeł Elbląg Wschód
+S7,S,9000,Węzeł Elbląg Wschód,Węzeł Bogaczewo
+S7,S,3990,Węzeł Bogaczewo,Węzeł Pasłęk Północ
+S7,S,15760,Węzeł Małdyty,Węzeł Miłomłyn Północ
+S7,S,2570,Węzeł Miłomłyn Północ,Węzeł Miłomłyn Południe
+S7,S,5610,Węzeł Pasłęk Północ,Węzeł Pasłęk Południe
+S7,S,8720,Węzeł Pasłęk Południe,Węzeł Marzewo
+S7,S,7710,Węzeł Marzewo,Węzeł Małdyty
+S7,S,5820,Węzeł Olsztynek Zachód,Węzeł Grunwald
+S7,S,10380,Węzeł Waplewo,Węzeł Rączki
+S7,S,4390,Węzeł Grunwald,Węzeł Waplewo
+S7,S,6940,Węzeł Kielce Jaworznia,Węzeł Kielce Południe
+S7,S,7150,Węzeł Kielce Północ,Węzeł Kielce Zachód
+S7,S,2740,Występa,Węzeł Barcza
+S7,S,4250,Węzeł Barcza,Węzeł Kielce Północ
+S7,S,7560,Węzeł Suchedniów,Węzeł Zalezianka
+S7,S,2660,Węzeł Zalezianka,Występa
+S7,S,3660,Węzeł Pcim,Węzeł Lubień
+S7,S,6620,Węzeł Stróża,Węzeł Pcim
+S7,S,1260,Punkt Dodatkowy (skrzyżowanie z drogą powiatową nr 1112N\),Węzeł Elbląg Południe
+S7,S,2330,Węzeł Elbląg Zachód,Punkt Dodatkowy (skrzyżowanie z drogą powiatową nr 1112N)
+S7,S,5120,Węzeł Gdańsk Wschód,Węzeł Żuławy Zachód
+S7,S,3200,Węzeł Gdańsk Południe,Węzeł Gdańsk Lipce
+S7,S,5420,Węzeł Gdańsk Lipce,Węzeł Gdańsk Port
+S7,S,2890,Węzeł Gdańsk Port,Węzeł Gdańsk Wschód
+S7,S,8420,Węzeł Kielce Zachód,Węzeł Kielce Jaworznia
+S7,S,3320,Węzeł Białobrzegi Północ,Węzeł Białobrzegi Południe
+S7,S,7740,Węzeł Skurów,Węzeł JózeĘów
+S7,S,7020,Węzeł Broniszew,Węzeł Białobrzegi Północ
+S7,S,2440,Węzeł Kępina,Węzeł Skurów
+S7,S,1110,Węzeł Grójec Mszczonowska,Węzeł Grójec Mogielnicka
+S7,S,2950,Węzeł JózeĘów,Węzeł Broniszew
+S7,S,5370,Węzeł Kamień,Węzeł Gózd
+S7,S,1720,Węzeł Grójec Mogielnicka,Węzeł Kępina
+S7,S,3320,Myślenice (połączenie z drogą krajową nr 7),Węzeł Stróża
+S7,S,3100,Węzeł Głuchów,Węzeł Grójec Mszczonowska
+S7,S,4670,Węzeł Białobrzegi Południe,Węzeł Kamień
+S7,S,860,Węzeł Płońsk Centrum,Węzeł Płońsk Południe
+S7,S,2684,Węzeł Kraków Przewóz,Węzeł Kraków Bieżanów
+S7,S,6447,Węzeł Skarżysko - Kamienna Południe,Węzeł Suchedniów
+S7,S,5820,Węzeł Gózd,Węzeł Radom Północ
+S7,S,2960,Gdynia (skrzyżowanie z drogą wojewódzką nr 468),Węzeł Gdynia Port
+S7,S,1940,Węzeł Gdynia Port,Węzeł Gdynia Chwarzno
+S7,S,3640,Węzeł Gdynia Chwarzno,Węzeł Gdynia Wielki Kack
+S7,S,6224,Węzeł Tarczyn Południe,Węzeł Głuchów
+S7,S,11984,Węzeł Rychnowo,Węzeł Olsztynek Zachód
+S7,S,7235,Węzeł Ostróda Północ,Węzeł Ostróda Południe
+S7,S,11356,Węzeł Ostróda Południe,Węzeł Rychnowo
+S7,S,7053,Węzeł Miłomłyn Południe,Węzeł Ostróda Północ
+S7,S,11086,Węzeł Dworek,Węzeł Nowy Dwór Gdański
+S7,S,5055,Węzeł Cedry Małe,Węzeł Dworek
+S7,S,4835,Węzeł Żuławy Zachód,Węzeł Cedry Małe
+S7,S,15057,Węzeł Żuławy Wschód,Węzeł Elbląg Zachód
+S7,S,2606,Węzeł Nowy Dwór Gdański,Węzeł Żuławy Wschód
+S7,S,1425,Węzeł Jędrzejów Północ,Węzeł Jędrzejów Wschód
+S7,S,5414,Węzeł Tokarnia,Węzeł Brzegi
+S7,S,2561,Węzeł Jędrzejów Wschód,Węzeł Jędrzejów Południe
+S7,S,6145,Węzeł Mnichów,Węzeł Jędrzejów Północ
+S7,S,5968,Węzeł Kielce Południe,Węzeł Tokarnia
+S7,S,5918,Węzeł Mierzawa,Węzeł Wodzisław
+S7,S,5839,Węzeł Brzegi,Węzeł Mnichów
+S7,S,7392,Węzeł Jędrzejów Południe,Węzeł Mierzawa
+S7,S,3147,Węzeł Kraków Nowa Huta,Węzeł Kraków Przewóz
+S7,S,5508,Węzeł Rączki,Węzeł Nidzica Północ
+S7,S,5586,Węzeł Powierz,Węzeł Napierki
+S7,S,5363,Węzeł Napierki,Węzeł Mława Północ
+S7,S,6386,Węzeł Nidzica Południe,Węzeł Powierz
+S7,S,6361,Węzeł Nidzica Północ,Węzeł Nidzica Południe
+S7,S,2252,Węzeł Płońsk Północ,Węzeł Płońsk Centrum
+S7,S,4589,Węzeł Strzegowo Południe,Węzeł Glinojeck
+S7,S,8719,Węzeł Glinojeck,Węzeł Pieńki Rzewińskie
+S7,S,9776,Węzeł Dłużniewo,Węzeł Płońsk Północ
+S7,S,5075,Węzeł Pieńki Rzewińskie,Węzeł Dłużniewo
+S7,S,5100,Węzeł Skomielna Biała,Węzeł Zabornia
+S7,S,12798,Węzeł Lubień,Węzeł Skomielna Biała
+S7,S,3410,Węzeł Radom Zachód,Węzeł Wolanów
+S7,S,5290,Węzeł Skarżysko - Kamienna Północ,Węzeł Skarżysko - Kamienna Zachód
+S7,S,1806,Węzeł Skarżysko - Kamienna Zachód,Węzeł Skarżysko - Kamienna Południe
+S7,S,4876,Węzeł Szydłowiec Południe,Węzeł Skarżysko - Kamienna Północ
+S7,S,6502,Węzeł Wolanów,Węzeł Radom Południe
+S7,S,3731,Węzeł Szydłowiec Północ,Węzeł Szydłowiec Centrum
+S7,S,3914,Węzeł Szydłowiec Centrum,Węzeł Szydłowiec Południe
+S7,S,13596,Węzeł Radom Północ,Węzeł Radom Zachód
+S7,S,11384,Węzeł Radom Południe,Węzeł Szydłowiec Północ
+S7,S,3763,Węzeł Mława Wschód,Węzeł Mława Południe
+S7,S,10032,Węzeł Mława Południe,Węzeł Żurominek
+S7,S,9010,Węzeł Strzegowo Północ,Węzeł Strzegowo Południe
+S7,S,9590,Węzeł Mława Północ,Węzeł Mława Wschód
+S7,S,7491,Węzeł Żurominek,Węzeł Strzegowo Północ
+S7,S,5310,Węzeł Modlin,Węzeł Nowy Dwór Mazowiecki
+S7,S,3950,Węzeł Nowy Dwór Mazowiecki,Czosnów (skrzyżowanie z drogą powiatową nr 2405W)
+S7,S,1170,Zakroczym (połączenie z drogą krajową nr 7),Węzeł Zakroczym
+S7,S,3910,Węzeł Zakroczym,Węzeł Modlin
+S7,S,2511,Węzeł Warszawa Lotnisko,Węzeł Zamienie
+S7,S,3471,Węzeł Zamienie,Węzeł Lesznowola
+S7,S,5628,Węzeł Lesznowola,Węzeł Antoninów
+S7,S,4622,Węzeł Antoninów,Węzeł Złotokłos
+S7,S,4816,Węzeł Złotokłos,Węzeł Tarczyn Północ
+S7,S,8391,Węzeł Chwaszczyno,Węzeł Miszewo
+S7,S,6054,Węzeł Miechów,Węzeł Szczepanowice
+S7,S,12503,Węzeł Książ,Węzeł Miechów
+S7,S,9596,Węzeł Wodzisław,Węzeł Książ
+S7,S,12370,Węzeł Szczepanowice,Węzeł Widoma
+S7,S,3354,Tarczyn Północ,Tarczyn Południe
+S7,S,4871,Węzeł Łuczyce,Węzeł Raciborowice
+S7,S,6647,Węzeł Widoma,Węzeł Łuczyce
+S74,S,5360,Węzeł Kielce Bocianek,Cedzyna (połączenie z drogą krajową nr 74)
+S79,S,1520,Węzeł Marynarska,Węzeł Warszawa Okęcie
+S79,S,3230,Węzeł Warszawa Okęcie,Węzeł Warszawa Lotnisko
+S8,S,1910,Węzeł Powązkowska (Marymoncka),Węzeł Modlińska (Wisłostrada)
+S8,S,800,Węzeł Powązkowska (Broniewskiego),Węzeł Powązkowska (Marymoncka)
+S8,S,1180,Węzeł Modlińska (Wisłostrada),Węzeł Modlińska
+S8,S,11700,Węzeł Kołaki,Węzeł Mężenin
+S8,S,5380,Węzeł Zambrów Wschód,Węzeł Kołaki
+S8,S,6210,Węzeł Zambrów Zachód,Węzeł Zambrów Wschód
+S8,S,2790,Węzeł Paszków,Węzeł Warszawa Janki (połączenie z drogą wojewódzką nr 665)
+S8,S,1560,Węzeł Warszawa Janki (połączenie z drogą wojewódzką nr 665\),Węzeł Warszawa Janki (połączenie z drogą krajową nr 7)
+S8,S,1230,Węzeł Modlińska (Marywilska),Węzeł Łabiszyńska
+S8,S,2110,Węzeł Łabiszyńska,Węzeł Głębocka
+S8,S,2120,Węzeł Głębocka,Węzeł Marki
+S8,S,1870,Węzeł Konotopa (S8),Węzeł Warszawa Zachód
+S8,S,980,Węzeł Konotopa (A2),Węzeł Konotopa (S8)
+S8,S,3890,Węzeł Bemowo (Lazurowa),Węzeł Powązkowska (Prymasa Tysiąclecia)
+S8,S,3180,Węzeł Warszawa Zachód,Węzeł Bemowo \(Warszawska\)
+S8,S,750,Węzeł Bemowo (Warszawska),Węzeł Bemowo \(Lazurowa\)
+S8,S,1000,Węzeł Modlińska,Węzeł Modlińska (Marywilska)
+S8,S,2880,Węzeł Radzymin Północ,Węzeł Wola Rasztowska
+S8,S,3700,Węzeł Mostówka,Węzeł Lucynów
+S8,S,4570,Węzeł Lucynów,Węzeł Wyszków Południe
+S8,S,3760,Węzeł Wyszków Południe,Węzeł Wyszków Północ
+S8,S,5170,Węzeł Wola Rasztowska,Węzeł Trojany
+S8,S,3530,Węzeł Niegów,Węzeł Mostówka
+S8,S,1650,Węzeł Kobierzyce,Węzeł Wrocław Południe
+S8,S,14120,Węzeł Łozina,Węzeł Oleśnica Zachód
+S8,S,8310,Węzeł Wrocław Psie Pole,Węzeł Łozina
+S8,S,5090,Węzeł Oleśnica Zachód,Węzeł Oleśnica Północ
+S8,S,2850,Węzeł Oleśnica Północ,Węzeł Oleśnica Wschód
+S8,S,8590,Węzeł Szczodrów,Węzeł Syców Zachód
+S8,S,9080,Węzeł Oleśnica Wschód,Węzeł Szczodrów
+S8,S,6210,Węzeł Syców Zachód,Węzeł Syców Wschód
+S8,S,7690,Węzeł Syców Wschód,Węzeł Bralin
+S8,S,14370,Węzeł Wieruszów,Węzeł Wieluń
+S8,S,9880,Węzeł Pabianice Południe,Węzeł Rzgów
+S8,S,7450,Węzeł Łask,Węzeł Róża
+S8,S,6530,Węzeł Róża,Węzeł Pabianice Południe
+S8,S,14140,Węzeł Kępno,Węzeł Wieruszów
+S8,S,9880,Węzeł Bralin,Węzeł Kępno
+S8,S,19030,Węzeł Wieluń,Węzeł Złoczew
+S8,S,19920,Węzeł Złoczew,Węzeł Sieradz Południe
+S8,S,3590,Węzeł Sieradz Wschód,Węzeł Zduńska Wola Zachód
+S8,S,8700,Węzeł Sieradz Południe,Węzeł Sieradz Wschód
+S8,S,11640,Węzeł Zduńska Wola Zachód,Węzeł Zduńska Wola Wschód
+S8,S,11130,Węzeł Zduńska Wola Wschód,Węzeł Łask
+S8,S,8290,Węzeł Jeżewo,Węzeł Rzędziany
+S8,S,5470,Węzeł Rzędziany,Węzeł Tykocin
+S8,S,3490,Węzeł Tykocin,Węzeł Choroszcz
+S8,S,720,Węzeł Powązkowska (Prymasa Tysiąclecia),Węzeł Powązkowska
+S8,S,6070,Węzeł Trojany,Węzeł Niegów
+S8,S,4460,Węzeł Radzymin Południe,Węzeł Radzymin Północ
+S8,S,6150,Węzeł Mszczonów Południe,Węzeł Mszczonów Północ
+S8,S,6760,Węzeł Babsk,Węzeł Kowiesy
+S8,S,1210,Węzeł Warszawa Janki (połączenie z drogą krajową nr 7),Węzeł Wypędy
+S8,S,6180,Węzeł Julianów,Węzeł Babsk
+S8,S,4450,Węzeł Tomaszów Maz. Południe,Węzeł Tomaszów Maz. Centrum
+S8,S,3190,Węzeł Tomaszów Maz. Północ,Węzeł Jakubów
+S8,S,3390,Węzeł Rawa Maz. Południe,Węzeł Rawa Maz. Północ
+S8,S,3910,Węzeł Rawa Maz. Północ,Węzeł Julianów
+S8,S,2710,Węzeł Huta Zawadzka,Węzeł Mszczonów Południe
+S8,S,3800,Węzeł Wypędy,Węzeł Opacz
+S8,S,1900,Węzeł Brok,Węzeł Ostrów Mazowiecka Południe
+S8,S,3770,Węzeł Piotrków Tryb. Północ,Węzeł Piotrków Tryb. Wschód
+S8,S,6650,Węzeł Piotrków Tryb. Wschód,Węzeł Polichno
+S8,S,4580,Węzeł Wolbórz,Węzeł Studzianki
+S8,S,3230,Węzeł Polichno,Węzeł Wolbórz
+S8,S,3540,Węzeł Studzianki,Węzeł Tomaszów Maz. Południe
+S8,S,5380,Węzeł Jakubów,Węzeł Lubochnia
+S8,S,3010,Węzeł Tomaszów Maz. Centrum,Węzeł Tomaszów Maz. Północ
+S8,S,5300,Węzeł Lubochnia,Węzeł Czerniewice
+S8,S,3330,Węzeł Czerniewice,Węzeł Wólka Jagielczyńska
+S8,S,3950,Węzeł Wólka Jagielczyńska,Węzeł Podkonice
+S8,S,5400,Węzeł Podkonice,Węzeł Rawa Maz. Południe
+S8,S,4050,Węzeł Kowiesy,Węzeł Huta Zawadzka
+S8,S,3300,Węzeł Mszczonów Północ,Węzeł Radziejowice
+S8,S,2250,Węzeł Piotrków Tryb. Zachód,Węzeł Piotrków Tryb. Północ
+S8,S,1720,Domasław (skrzyżowanie z drogą powiatową nr 1971D) - - Węzeł Kobierzyce,
+S8,S,4572,Węzeł Ostrów Mazowiecka Południe,Węzeł Ostrów Mazowiecka Północ
+S8,S,960,Węzeł Choroszcz,Choroszcz (skrzyżowanie z drogą powiatową nr 2287B)
+S8,S,4094,Węzeł Marki,Węzeł Zielonka
+S8,S,2969,Węzeł Kobyłka,Węzeł Wołomin
+S8,S,4001,Węzeł Zielonka,Węzeł Kobyłka
+S8,S,3108,Węzeł Wołomin,Węzeł Radzymin Południe
+S8,S,5095,Węzeł Żabia Wola,Węzeł Siestrzeń
+S8,S,7571,Węzeł Radziejowice,Węzeł Żabia Wola
+S8,S,4539,Węzeł Siestrzeń,Węzeł Młochów
+S8,S,3539,Węzeł Młochów,Węzeł Nadarzyn
+S8,S,2352,Węzeł Nadarzyn,Węzeł Paszków
+S8,S,5203,Węzeł Nagoszewo,Węzeł Brok
+S8,S,7070,Węzeł Dybki,Węzeł Nagoszewo
+S8,S,4316,Węzeł Knurowiec,Węzeł Poręba
+S8,S,4810,Węzeł Wyszków Północ,Węzeł Trzcianka
+S8,S,5279,Węzeł Poręba,Węzeł Dybki
+S8,S,3708,Węzeł Trzcianka,Węzeł Knurowiec
+S8,S,3708,Węzeł Sikory,Węzeł Kobylin
+S8,S,9220,Węzeł Mężenin,Węzeł Sikory
+S8,S,4525,Węzeł Kobylin,Węzeł Jeżewo
+S8,S,11181,Węzeł Szumowo,Węzeł Zambrów Zachód
+S8,S,7358,Węzeł Prosienica,Węzeł Szumowo
+S8,S,8512,Węzeł Ostrów Mazowiecka Północ,Węzeł Prosienica
+S8,S,710,Węzeł Powązkowska,Węzeł Powązkowska \(Broniewskiego\)
+S8:MF/KAS,S?ródło,5140,Węzeł Rzgów,Węzeł Łódź Południe : \)
+A1,A,10540,Węzeł Łódź Południe,Węzeł Tuszyn
+A1,A,4260,Węzeł Łódź Górna,Węzeł Łódź Południe
+A1,A,2710,Węzeł Piotrków Trybunalski Zachód,Węzeł Piotrków Trybunalski Południe
+A1,A,28340,Węzeł Kowal,Węzeł Kutno Północ
+A1,A,12540,Węzeł Toruń Południe,Węzeł Ciechocinek
+A1,A,23000,Węzeł Ciechocinek,Węzeł Włocławek Północ
+A1,A,8020,Węzeł Włocławek Północ,Węzeł Włocławek Zachód
+A1,A,20790,Węzeł Włocławek Zachód,Węzeł Kowal
+A1,A,9430,Węzeł Kutno Północ,Węzeł Kutno Wschód
+A1,A,21000,Węzeł Piątek,Węzeł Łódź Północ
+A1,A,18240,Węzeł Kutno Wschód,Węzeł Piątek
+A1,A,8110,Węzeł Łódź Wschód,Węzeł Łódź Górna
+A1,A,5490,Węzeł Brzeziny,Węzeł Łódź Wschód
+A1,A,4500,Węzeł Gliwice Sośnica,Węzeł Knurów
+A1,A,7260,Węzeł Knurów,Węzeł Dębieńsko
+A1,A,7040,Węzeł Żory,Węzeł Świerklany
+A1,A,7370,Węzeł Rybnik,Węzeł Żory
+A1,A,3770,Węzeł Dębieńsko,Węzeł Rybnik
+A1,A,14250,Węzeł Pyrzowice,Węzeł Piekary Śląskie
+A1,A,2900,Węzeł Piekary Śląskie,Węzeł Bytom
+A1,A,9100,Węzeł Bytom,Węzeł Zabrze Północ
+A1,A,4100,Węzeł Zabrze Zachód,Węzeł Gliwice Wschód
+A1,A,6200,Węzeł Zabrze Północ,Węzeł Zabrze Zachód
+A1,A,3750,Węzeł Gliwice Wschód,Węzeł Gliwice Sośnica (Drogowa Trasa Średnicowa)
+A1,A,9180,Węzeł Mszana,Węzeł Gorzyce
+A1,A,7310,Węzeł Świerklany,Węzeł Mszana
+A1,A,2090,Węzeł Gorzyce,Gorzyczki (granica państwowa)
+A1,A,2260,Węzeł Gliwice Sośnica (Drogowa Trasa Średnicowa),Węzeł Gliwice Sośnica
+A1,A,13380,Węzeł Tuszyn,Węzeł Piotrków Trybunalski Zachód
+A1,A,4525,Węzeł Mykanów,Węzeł Częstochowa Północ
+A1,A,9683,Węzeł Częstochowa Północ,Węzeł Częstochowa Jasna Góra
+A1,A,16707,Węzeł Woźniki,Węzeł Pyrzowice
+A1,A,23409,Węzeł Radomsko,Węzeł Mykanów
+A1,A,4770,Węzeł Częstochowa Blachownia,Węzeł Częstochowa Południe

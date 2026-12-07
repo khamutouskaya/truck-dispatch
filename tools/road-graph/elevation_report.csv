@@ -1,0 +1,441 @@
+from,to,road,migration,distance_km,ascent_m,descent_m,max_grade_pct,terrain,terrain_expert,toll,toll_km_osm
+Wrocław,Jelenia Góra,DK5,V15,112.1,1204,972,9.44,MOUNTAIN,HILLY,false,0.0
+Przemyśl,Sanok,DK28,V15,67.8,1587,1507,8.27,MOUNTAIN,HILLY,false,0.0
+Jelenia Góra,Wrocław,DK5,V15,113.3,973,1206,6.84,MOUNTAIN,HILLY,false,0.0
+Nowy Sącz,Wadowice,DK28,V15,112.7,2107,2128,6.53,MOUNTAIN,MOUNTAIN,false,0.0
+Sanok,Przemyśl,DK28,V15,66.7,1484,1564,6.49,MOUNTAIN,HILLY,false,0.0
+Krosno,Rzeszów,DK19,V15,57.1,879,952,6.48,MOUNTAIN,HILLY,false,0.0
+Kraków,Nowy Sącz,DK75,V15,92.6,1490,1409,6.42,MOUNTAIN,HILLY,false,0.0
+Nowy Sącz,Jasło,DK28,V15,71.5,1070,1135,6.15,MOUNTAIN,HILLY,false,0.0
+Jasło,Nowy Sącz,DK28,V15,70.9,1072,1008,6.12,MOUNTAIN,HILLY,false,0.0
+Wrocław,Wałbrzych,DK35,V15,76.2,745,450,5.94,MOUNTAIN,HILLY,false,0.0
+Wadowice,Nowy Sącz,DK28,V15,112.7,2135,2113,5.90,MOUNTAIN,MOUNTAIN,false,0.0
+Kraków,Nowy Targ,S7/DK47,V5,89.0,1710,1331,5.80,MOUNTAIN,MOUNTAIN,true,56.7
+Nowy Sącz,Kraków,DK75,V15,92.3,1440,1520,5.49,MOUNTAIN,HILLY,false,0.0
+Rzeszów,Krosno,DK19,V15,56.1,952,880,5.41,MOUNTAIN,HILLY,false,0.0
+Kraków,Wadowice,DK52,V15,47.6,581,522,5.30,MOUNTAIN,HILLY,false,0.0
+Wrocław,Kłodzko,DK8,V15,89.1,818,644,5.26,MOUNTAIN,HILLY,false,0.0
+Jelenia Góra,Legnica,DW364,V15,58.5,732,963,5.25,MOUNTAIN,FLAT,false,0.0
+Gdynia,Gdańsk,S6,V15,36.0,457,473,5.16,MOUNTAIN,FLAT,true,18.3
+Legnica,Jelenia Góra,DW364,V15,58.9,960,730,5.12,MOUNTAIN,FLAT,false,0.0
+Nowy Targ,Kraków,S7/DK47,V5,87.6,1324,1703,4.97,FLAT,MOUNTAIN,true,56.2
+Nysa,Kłodzko,DK46,V15,53.8,663,562,4.96,FLAT,HILLY,false,0.0
+Nowy Sącz,Nowy Targ,DW969,V15,77.8,1187,889,4.84,FLAT,FLAT,false,0.0
+Opole,Gliwice,A4,V5,82.9,606,547,4.81,FLAT,FLAT,true,53.9
+Kłodzko,Wrocław,DK8,V15,88.2,645,819,4.74,FLAT,HILLY,false,0.0
+Nowy Targ,Nowy Sącz,DW969,V15,78.5,886,1184,4.70,FLAT,FLAT,false,0.0
+Szczecin,Gorzów Wielkopolski,S3,V5,103.8,661,649,4.65,FLAT,FLAT,true,85.8
+Radom,Kielce,S7,V5,81.5,790,678,4.63,FLAT,HILLY,true,60.2
+Jelenia Góra,Zgorzelec,DK30,V15,68.3,798,938,4.58,FLAT,HILLY,false,0.0
+Piotrków Trybunalski,Kielce,DK74,V15,98.6,836,755,4.41,FLAT,HILLY,false,0.0
+Gdańsk,Słupsk,S6,V5,134.5,1149,1136,4.06,FLAT,FLAT,true,53.2
+Zgorzelec,Jelenia Góra,DK30,V15,68.4,938,798,3.84,FLAT,HILLY,false,0.0
+Żary,Zielona Góra,DK27,V15,45.4,405,410,3.78,FLAT,FLAT,false,0.0
+Kłodzko,Nysa,DK46,V15,53.6,556,657,3.68,FLAT,HILLY,false,0.0
+Kraków,Katowice,A4,V5,83.8,780,733,3.66,FLAT,HILLY,true,32.4
+Kielce,Radom,S7,V5,86.0,723,835,3.56,FLAT,HILLY,true,66.9
+Słupsk,Gdańsk,S6,V5,133.3,1077,1089,3.51,FLAT,FLAT,true,51.9
+Szczecinek,Stargard,DK20,V15,142.5,955,1073,3.50,FLAT,FLAT,false,0.0
+Tychy,Katowice,DK86,V15,20.8,185,187,3.48,FLAT,FLAT,false,0.0
+Wałbrzych,Wrocław,DK35,V15,76.3,444,739,3.44,FLAT,HILLY,false,0.0
+Kielce,Piotrków Trybunalski,DK74,V15,101.3,750,831,3.43,FLAT,HILLY,false,0.0
+Kraków,Kielce,S7,V5,118.5,1387,1331,3.38,FLAT,HILLY,true,40.2
+Zamość,Lublin,S17,V5,88.2,656,680,3.31,FLAT,HILLY,true,15.2
+Zielona Góra,Legnica,S3,V5,107.7,766,793,3.29,FLAT,FLAT,true,99.2
+Gdynia,Kościerzyna,DK20,V15,67.1,703,564,3.27,FLAT,FLAT,false,0.0
+Jarocin,Wrocław,DK15,V15,114.2,712,714,3.26,FLAT,FLAT,false,0.0
+Słupsk,Szczecinek,DK21/DK20,V15,102.9,746,628,3.26,FLAT,FLAT,false,0.0
+Poznań,Wrocław,S5,V5,184.9,958,920,3.24,FLAT,FLAT,true,158.2
+Grudziądz,Toruń,A1,V5,65.6,359,330,3.22,FLAT,FLAT,true,45.9
+Kostrzyn nad Odrą,Świebodzin,DW137,V15,102.1,733,670,3.21,FLAT,FLAT,false,0.0
+Bielsko-Biała,Wadowice,DK52,V15,36.1,516,561,3.16,FLAT,HILLY,false,0.0
+Tomaszów Lubelski,Zamość,DK17,V15,37.0,341,404,3.15,FLAT,HILLY,false,0.0
+Przemyśl,Jarosław,DK77,V15,33.5,293,288,3.13,FLAT,FLAT,true,19.4
+Grudziądz,Iława,DK16,V15,64.1,522,439,3.12,FLAT,FLAT,false,0.0
+Lublin,Zamość,S17,V5,87.0,696,672,3.12,FLAT,HILLY,true,15.1
+Świnoujście,Stargard,DW102/DW106,V15,124.9,911,894,3.11,FLAT,FLAT,false,0.0
+Sandomierz,Kraków,DK79,V15,169.1,1126,1098,3.10,FLAT,FLAT,false,0.0
+Toruń,Tczew,DK91,V15,141.3,770,793,3.10,FLAT,FLAT,true,85.8
+Sanok,Krosno,DK28,V15,44.8,541,552,3.08,FLAT,HILLY,false,0.0
+Kraków,Olkusz,DK94,V15,40.7,654,504,3.05,FLAT,HILLY,true,27.7
+Grudziądz,Malbork,DK55,V15,75.4,640,646,3.03,FLAT,FLAT,false,0.0
+Bielsko-Biała,Katowice,S1,V5,69.8,555,612,3.03,FLAT,HILLY,true,12.0
+Zamość,Tomaszów Lubelski,DK17,V15,37.5,398,335,2.91,FLAT,HILLY,false,0.0
+Olkusz,Katowice,DW791/DW790,V15,55.5,452,554,2.91,FLAT,FLAT,false,0.0
+Gliwice,Opole,A4,V5,82.8,541,600,2.90,FLAT,FLAT,true,53.2
+Słupsk,Koszalin,S6,V5,75.4,511,502,2.89,FLAT,FLAT,true,4.9
+Gorzów Wielkopolski,Szczecin,S3,V5,103.4,638,650,2.88,FLAT,FLAT,true,85.6
+Krosno,Sanok,DK28,V15,44.1,522,511,2.88,FLAT,HILLY,false,0.0
+Kraków,Sandomierz,DK79,V15,163.5,1091,1118,2.83,FLAT,FLAT,false,0.0
+Tczew,Toruń,DK91,V15,138.5,779,756,2.82,FLAT,FLAT,true,83.0
+Kozienice,Sandomierz,DK79,V15,111.1,728,654,2.80,FLAT,FLAT,false,0.0
+Malbork,Grudziądz,DK55,V15,74.8,641,636,2.80,FLAT,FLAT,false,0.0
+Sandomierz,Kozienice,DK79,V15,111.1,653,726,2.79,FLAT,FLAT,false,0.0
+Katowice,Kraków,A4,V5,85.0,717,764,2.79,FLAT,HILLY,true,32.3
+Tychy,Gliwice,DK44,V15,31.0,237,285,2.75,FLAT,FLAT,true,1.3
+Poznań,Zielona Góra,DK32,V15,141.8,758,692,2.75,FLAT,FLAT,false,0.0
+Kraśnik,Kielce,DK74,V15,127.7,996,927,2.74,FLAT,HILLY,false,0.0
+Grudziądz,Bydgoszcz,S5,V5,72.5,476,462,2.74,FLAT,FLAT,true,6.2
+Gorzów Wielkopolski,Świebodzin,S3,V5,69.5,463,418,2.72,FLAT,FLAT,true,59.9
+Kielce,Kraków,S7,V5,119.3,1311,1367,2.70,FLAT,HILLY,true,40.2
+Szczecinek,Kościerzyna,DK20,V15,124.7,969,945,2.70,FLAT,FLAT,false,0.0
+Wrocław,Jarocin,DK15,V15,114.5,723,722,2.68,FLAT,FLAT,false,0.0
+Gdańsk,Grudziądz,A1,V5,112.6,765,751,2.68,FLAT,FLAT,true,90.8
+Gdańsk,Gdynia,S6,V15,36.2,474,458,2.68,FLAT,FLAT,true,19.1
+Gdańsk,Kościerzyna,DK20,V15,58.1,584,430,2.68,FLAT,HILLY,false,0.0
+Jasło,Krosno,DK28,V15,26.0,312,265,2.64,FLAT,HILLY,false,0.0
+Rzeszów,Ostrowiec Świętokrzyski,DK9,V15,138.1,933,963,2.62,FLAT,FLAT,false,0.0
+Elbląg,Morąg,DW527,V17,50.4,428,318,2.62,FLAT,FLAT,false,0.0
+Wadowice,Bielsko-Biała,DK52,V15,37.2,545,500,2.61,FLAT,HILLY,false,0.0
+Lublin,Rzeszów,S19,V5,177.9,1132,1114,2.61,FLAT,HILLY,true,157.9
+Stargard,Świnoujście,DW102/DW106,V15,125.4,878,895,2.61,FLAT,FLAT,false,0.0
+Chełmno,Toruń,DW553,V17,45.6,222,245,2.60,FLAT,FLAT,false,0.0
+Słubice,Świebodzin,A2,V15,80.5,535,480,2.57,FLAT,FLAT,true,50.4
+Głogów,Żary,DK12,V15,79.4,549,489,2.57,FLAT,FLAT,false,0.0
+Katowice,Olkusz,DW791/DW790,V15,58.3,565,463,2.57,FLAT,FLAT,false,0.0
+Krosno,Jasło,DK28,V15,25.9,267,314,2.56,FLAT,HILLY,false,0.0
+Świebodzin,Zielona Góra,S3,V5,47.0,378,312,2.55,FLAT,FLAT,true,38.1
+Kraśnik,Zamość,DK74,V15,91.8,630,621,2.51,FLAT,HILLY,false,0.0
+Olkusz,Kraków,DK94,V15,41.4,512,662,2.50,FLAT,HILLY,true,27.7
+Ostrowiec Świętokrzyski,Rzeszów,DK9,V15,141.1,962,932,2.49,FLAT,FLAT,false,0.0
+Kraków,Tychy,DK44,V15,86.6,716,667,2.48,FLAT,HILLY,false,0.0
+Wrocław,Kępno,S8,V5,86.1,429,377,2.48,FLAT,FLAT,true,65.8
+Katowice,Bielsko-Biała,S1,V5,69.9,603,546,2.48,FLAT,HILLY,true,11.5
+Stargard,Szczecinek,DK20,V15,142.4,1064,946,2.48,FLAT,FLAT,false,0.0
+Kościerzyna,Gdynia,DK20,V15,66.6,554,692,2.47,FLAT,FLAT,false,0.0
+Wałcz,Stargard,DK10,V15,106.5,643,737,2.45,FLAT,FLAT,false,0.0
+Świebodzin,Kostrzyn nad Odrą,DW137,V15,102.5,672,735,2.44,FLAT,FLAT,false,0.0
+Kielce,Kraśnik,DK74,V15,126.3,885,954,2.44,FLAT,HILLY,false,0.0
+Płońsk,Ciechanów,DK50,V15,35.7,180,161,2.40,FLAT,FLAT,false,0.0
+Kostrzyn nad Odrą,Słubice,DK31,V15,32.7,154,147,2.39,FLAT,FLAT,false,0.0
+Jarosław,Tomaszów Lubelski,DW865,V15,80.6,534,475,2.37,FLAT,FLAT,false,0.0
+Legnica,Zielona Góra,S3,V5,107.8,790,764,2.37,FLAT,FLAT,true,99.5
+Nysa,Opole,DK46,V15,59.6,340,373,2.36,FLAT,FLAT,false,0.0
+Piła,Poznań,S11,V5,102.0,656,632,2.36,FLAT,FLAT,false,0.0
+Piła,Pniewy,DW182,V15,92.2,514,473,2.36,FLAT,FLAT,false,0.0
+Puławy,Radom,S12,V5,62.4,293,271,2.35,FLAT,FLAT,true,0.0
+Ostróda,Warszawa,S7,V5,212.7,1116,1113,2.33,FLAT,FLAT,true,186.4
+Tarnów,Kielce,DK73,V15,119.7,893,841,2.33,FLAT,HILLY,false,0.0
+Mrągowo,Suwałki,DW655,V15,136.0,1121,1081,2.33,FLAT,FLAT,false,0.0
+Lubliniec,Częstochowa,DK46,V15,42.0,273,276,2.32,FLAT,FLAT,false,0.0
+Wrocław,Poznań,S5,V5,183.7,903,941,2.32,FLAT,FLAT,true,157.7
+Kościerzyna,Gdańsk,DK20,V15,58.3,431,585,2.32,FLAT,HILLY,false,0.0
+Koszalin,Słupsk,S6,V5,71.1,398,408,2.32,FLAT,FLAT,true,5.2
+Stargard,Wałcz,DK10,V15,106.5,737,644,2.30,FLAT,FLAT,false,0.0
+Siedlce,Warszawa,A2,V5,101.6,503,537,2.28,FLAT,FLAT,true,43.3
+Mrągowo,Olsztyn,DK16,V15,61.3,540,555,2.27,FLAT,FLAT,false,0.0
+Częstochowa,Lubliniec,DK46,V15,42.3,274,272,2.27,FLAT,FLAT,false,0.0
+Kościerzyna,Szczecinek,DK20,V15,124.7,936,960,2.24,FLAT,FLAT,false,0.0
+Zamość,Kraśnik,DK74,V15,90.3,616,624,2.23,FLAT,HILLY,false,0.0
+Kostrzyn nad Odrą,Szczecin,DK31,V15,116.7,677,671,2.22,FLAT,FLAT,false,0.0
+Świebodzin,Poznań,A2,V5,112.8,485,485,2.22,FLAT,FLAT,true,88.6
+Świebodzin,Gorzów Wielkopolski,S3,V5,69.8,438,483,2.22,FLAT,FLAT,true,60.1
+Świebodzin,Słubice,A2,V15,81.0,492,548,2.22,FLAT,FLAT,true,50.9
+Włocławek,Płock,DK62,V15,50.1,269,225,2.20,FLAT,FLAT,false,0.0
+Iława,Ostróda,DK16,V15,34.6,262,254,2.20,FLAT,FLAT,false,0.0
+Ostróda,Toruń,DK15,V15,133.5,909,971,2.19,FLAT,FLAT,false,0.0
+Toruń,Ostróda,DK15,V15,133.7,983,922,2.18,FLAT,FLAT,false,0.0
+Gorzów Wielkopolski,Pniewy,DK24,V15,82.9,575,512,2.18,FLAT,FLAT,true,46.0
+Wadowice,Kraków,DK52,V15,48.3,528,586,2.17,FLAT,HILLY,false,0.0
+Tarnów,Rzeszów,A4,V5,85.9,434,447,2.15,FLAT,FLAT,true,73.1
+Świnoujście,Szczecin,S3,V15,108.6,678,657,2.15,FLAT,FLAT,true,54.8
+Chełmno,Grudziądz,DW534,V17,33.2,293,345,2.14,FLAT,FLAT,false,0.0
+Gorzów Wielkopolski,Wałcz,DK22,V15,110.1,723,645,2.14,FLAT,FLAT,false,0.0
+Rzeszów,Lublin,S19,V5,178.4,1108,1127,2.13,FLAT,HILLY,true,157.8
+Słubice,Kostrzyn nad Odrą,DK31,V15,33.2,153,160,2.12,FLAT,FLAT,false,0.0
+Opole,Wrocław,A4,V5,98.8,334,373,2.12,FLAT,FLAT,true,69.8
+Opole,Nysa,DK46,V15,57.5,364,332,2.12,FLAT,FLAT,false,0.0
+Stryków,Konin,A2,V5,110.8,420,498,2.12,FLAT,FLAT,true,98.5
+Koszalin,Piła,S11,V5,153.1,988,960,2.07,FLAT,FLAT,true,11.0
+Piła,Bydgoszcz,DK10,V5,88.7,569,591,2.07,FLAT,FLAT,false,0.0
+Gliwice,Tychy,DK44,V15,32.0,267,220,2.07,FLAT,FLAT,true,0.9
+Bydgoszcz,Grudziądz,S5,V5,72.2,460,474,2.07,FLAT,FLAT,true,6.2
+Katowice,Częstochowa,A1,V5,97.4,573,583,2.06,FLAT,FLAT,true,64.2
+Tomaszów Lubelski,Jarosław,DW865,V15,80.4,472,531,2.05,FLAT,FLAT,false,0.0
+Mrągowo,Ełk,DK16,V15,92.9,691,702,2.04,FLAT,FLAT,false,0.0
+Kutno,Łódź,DK91,V15,63.2,344,249,2.03,FLAT,FLAT,false,0.0
+Żary,Głogów,DK12,V15,81.3,514,574,2.02,FLAT,FLAT,false,0.0
+Grudziądz,Gdańsk,A1,V5,123.9,807,821,2.02,FLAT,FLAT,true,105.2
+Augustów,Białystok,DK8,V15,91.8,570,568,2.01,FLAT,FLAT,false,0.0
+Ełk,Białystok,DK65,V15,133.7,812,807,2.01,FLAT,FLAT,false,0.0
+Szczecinek,Słupsk,DK21/DK20,V15,103.0,627,745,2.01,FLAT,FLAT,false,0.0
+Morąg,Elbląg,DW527,V17,50.8,318,428,2.00,FLAT,FLAT,false,0.0
+Płońsk,Toruń,DK10,V15,155.8,761,811,2.00,FLAT,FLAT,false,0.0
+Bydgoszcz,Piła,DK10,V5,91.3,591,569,2.00,FLAT,FLAT,false,0.0
+Radom,Piotrków Trybunalski,DK12,V15,118.8,660,629,2.00,FLAT,FLAT,true,0.0
+Zielona Góra,Świebodzin,S3,V5,44.5,269,335,2.00,FLAT,FLAT,true,34.1
+Ełk,Mrągowo,DK16,V15,92.9,698,686,1.99,FLAT,FLAT,false,0.0
+Suwałki,Mrągowo,DW655,V15,136.0,1075,1115,1.99,FLAT,FLAT,false,0.0
+Nowy Targ,Zakopane,DK47,V15,22.4,341,116,1.98,FLAT,MOUNTAIN,false,0.0
+Człuchów,Bydgoszcz,DK25,V15,90.1,464,588,1.98,FLAT,FLAT,false,0.0
+Kutno,Płock,DK60,V15,50.1,305,312,1.98,FLAT,FLAT,false,0.0
+Bytom,Katowice,DK79,V15,15.4,120,135,1.96,FLAT,FLAT,false,0.0
+Wieluń,Radomsko,DK42,V15,73.3,364,324,1.96,FLAT,FLAT,false,0.0
+Lubliniec,Bytom,DK11,V15,43.8,322,299,1.96,FLAT,FLAT,false,0.0
+Piotrków Trybunalski,Radom,DK12,V15,116.8,632,663,1.95,FLAT,FLAT,true,0.0
+Koszalin,Szczecinek,DK11,V15,74.0,636,527,1.95,FLAT,FLAT,false,0.0
+Jarosław,Przemyśl,DK77,V15,33.3,296,302,1.92,FLAT,FLAT,true,19.3
+Grudziądz,Chełmno,DW534,V17,32.2,345,293,1.91,FLAT,FLAT,false,0.0
+Katowice,Tychy,DK86,V15,20.8,172,170,1.91,FLAT,FLAT,false,0.0
+Kępno,Ostrów Wielkopolski,DK11,V15,47.9,311,350,1.91,FLAT,FLAT,false,0.0
+Tomaszów Mazowiecki,Warszawa,DW726/DK48,V17,131.7,712,764,1.90,FLAT,FLAT,false,0.0
+Kielce,Tarnów,DK73,V15,120.0,835,887,1.90,FLAT,HILLY,false,0.0
+Jarosław,Rzeszów,A4,V15,60.6,243,252,1.89,FLAT,FLAT,true,47.2
+Siedlce,Mińsk Mazowiecki,DK92,V15,51.0,293,293,1.88,FLAT,FLAT,false,0.0
+Olsztyn,Ostróda,S51,V5,40.3,437,446,1.88,FLAT,FLAT,false,0.0
+Legnica,Wrocław,A4,V5,85.1,348,350,1.87,FLAT,FLAT,true,71.2
+Białystok,Międzyrzec Podlaski,DK19,V15,160.2,838,822,1.87,FLAT,FLAT,false,0.0
+Zielona Góra,Żary,DK27,V15,45.5,402,397,1.86,FLAT,FLAT,false,0.0
+Ciechanów,Ostróda,DW544/DW542,V17,116.2,741,748,1.86,FLAT,FLAT,false,0.0
+Białystok,Augustów,DK8,V15,89.6,559,562,1.85,FLAT,FLAT,false,0.0
+Białystok,Ełk,DK65,V15,132.8,802,807,1.85,FLAT,FLAT,false,0.0
+Bytom,Olkusz,DK94,V15,53.5,520,433,1.84,FLAT,FLAT,true,17.2
+Tychy,Kraków,DK44,V15,85.4,642,691,1.84,FLAT,HILLY,false,0.0
+Opole,Lubliniec,DK46,V15,61.3,375,278,1.84,FLAT,FLAT,false,0.0
+Kalisz,Konin,DK25,V15,56.8,208,237,1.84,FLAT,FLAT,false,0.0
+Lublin,Chełm,DK12,V15,76.3,454,463,1.83,FLAT,FLAT,false,0.0
+Koszalin,Szczecin,S6,V5,171.8,904,909,1.83,FLAT,FLAT,true,149.2
+Piotrków Trybunalski,Częstochowa,A1,V5,85.9,461,398,1.82,FLAT,FLAT,true,69.1
+Warszawa,Ostróda,S7,V5,214.4,1085,1089,1.82,FLAT,FLAT,true,186.6
+Kalisz,Ostrów Wielkopolski,DK25,V15,25.4,113,91,1.82,FLAT,FLAT,false,0.0
+Leszno,Jarocin,DK12,V15,71.2,354,325,1.80,FLAT,FLAT,false,0.0
+Pniewy,Piła,DW182,V15,91.9,471,512,1.79,FLAT,FLAT,false,0.0
+Kozienice,Warszawa,DK79,V15,95.3,528,526,1.79,FLAT,FLAT,false,0.0
+Ełk,Suwałki,S61,V15,57.0,311,260,1.78,FLAT,FLAT,true,35.5
+Tarnów,Kraków,A4,V5,83.5,456,460,1.77,FLAT,FLAT,true,62.9
+Szczecin,Świnoujście,S3,V15,109.5,668,689,1.76,FLAT,FLAT,true,55.1
+Konin,Stryków,A2,V5,114.8,528,450,1.76,FLAT,FLAT,true,101.9
+Warszawa,Stryków,A2,V5,116.2,406,363,1.76,FLAT,FLAT,true,104.3
+Legnica,Zgorzelec,A4,V15,97.9,670,580,1.75,FLAT,FLAT,true,89.9
+Zgorzelec,Legnica,A4,V15,94.3,519,610,1.75,FLAT,FLAT,true,81.3
+Lubliniec,Kluczbork,DK11,V15,54.5,327,397,1.74,FLAT,FLAT,false,0.0
+Ełk,Łomża,S61,V15,96.6,536,555,1.74,FLAT,FLAT,true,64.7
+Piła,Wałcz,DK10,V15,31.1,217,161,1.73,FLAT,FLAT,false,0.0
+Częstochowa,Katowice,A1,V5,97.5,587,577,1.72,FLAT,FLAT,true,65.3
+Mińsk Mazowiecki,Sochaczew,DK50,V15,131.5,611,674,1.72,FLAT,FLAT,true,57.9
+Wrocław,Legnica,A4,V5,91.8,360,358,1.72,FLAT,FLAT,true,77.4
+Bytom,Lubliniec,DK11,V15,43.1,297,320,1.71,FLAT,FLAT,false,0.0
+Kutno,Konin,DK92,V15,86.2,408,438,1.70,FLAT,FLAT,true,76.0
+Warszawa,Radom,S7,V5,105.4,456,413,1.70,FLAT,FLAT,true,54.9
+Łomża,Siedlce,DK63,V15,130.0,683,640,1.70,FLAT,FLAT,false,0.0
+Puławy,Nałęczów,DW874,V17,31.1,232,186,1.70,FLAT,FLAT,false,0.0
+Olsztyn,Mrągowo,DK16,V15,61.4,592,577,1.69,FLAT,FLAT,false,0.0
+Ostróda,Olsztyn,S51,V5,40.6,431,422,1.69,FLAT,FLAT,false,0.0
+Lublin,Międzyrzec Podlaski,S19,V15,100.1,497,537,1.67,FLAT,FLAT,false,0.0
+Bydgoszcz,Inowrocław,DK25,V15,43.6,229,168,1.67,FLAT,FLAT,false,0.0
+Tarnów,Jasło,DK73,V15,60.1,571,558,1.66,FLAT,HILLY,false,0.0
+Nałęczów,Puławy,DW874,V17,31.5,189,236,1.64,FLAT,FLAT,false,0.0
+Opole,Bytom,DK94,V15,88.3,645,525,1.64,FLAT,FLAT,false,0.0
+Bydgoszcz,Toruń,S10,V5,49.9,364,350,1.61,FLAT,FLAT,true,0.0
+Ostrów Wielkopolski,Kępno,DK11,V15,48.0,352,312,1.61,FLAT,FLAT,false,0.0
+Bydgoszcz,Poznań,S5,V5,139.6,578,533,1.60,FLAT,FLAT,true,109.6
+Chełm,Lublin,DK12,V15,77.4,453,444,1.60,FLAT,FLAT,false,0.0
+Lublin,Nałęczów,DW830,V17,27.5,231,235,1.60,FLAT,FLAT,false,0.0
+Olkusz,Bytom,DK94,V15,52.6,395,482,1.59,FLAT,FLAT,true,17.1
+Lublin,Warszawa,S17,V5,173.7,832,902,1.59,FLAT,FLAT,true,145.5
+Elbląg,Ostróda,S7,V5,69.7,453,345,1.58,FLAT,FLAT,true,60.7
+Białystok,Ostrów Mazowiecka,S8,V5,101.4,524,532,1.58,FLAT,FLAT,true,85.2
+Bydgoszcz,Człuchów,DK25,V15,90.0,591,466,1.57,FLAT,FLAT,false,0.0
+Mińsk Mazowiecki,Warszawa,DK92,V15,40.9,177,211,1.57,FLAT,FLAT,false,0.0
+Międzyrzec Podlaski,Białystok,DK19,V15,160.4,820,836,1.57,FLAT,FLAT,false,0.0
+Rzeszów,Jarosław,A4,V15,59.7,238,229,1.56,FLAT,FLAT,true,44.3
+Ostróda,Iława,DK16,V15,32.6,260,268,1.56,FLAT,FLAT,false,0.0
+Warszawa,Tomaszów Mazowiecki,DW726/DK48,V17,133.1,754,703,1.54,FLAT,FLAT,false,0.0
+Jarocin,Leszno,DK12,V15,71.1,322,351,1.54,FLAT,FLAT,false,0.0
+Ostróda,Ciechanów,DW544/DW542,V17,116.3,746,739,1.54,FLAT,FLAT,false,0.0
+Warszawa,Lublin,S17,V5,173.9,898,827,1.53,FLAT,FLAT,true,146.8
+Szczecin,Koszalin,S6,V5,171.6,937,932,1.52,FLAT,FLAT,true,148.8
+Szczecinek,Koszalin,DK11,V15,72.3,539,648,1.52,FLAT,FLAT,false,0.0
+Piła,Koszalin,S11,V5,151.0,942,971,1.52,FLAT,FLAT,true,11.0
+Stryków,Łódź,A1,V5,20.8,177,131,1.51,FLAT,FLAT,true,0.0
+Iława,Grudziądz,DK16,V15,64.1,437,520,1.50,FLAT,FLAT,false,0.0
+Łódź,Konin,DK72,V15,113.8,462,587,1.50,FLAT,FLAT,false,0.0
+Malbork,Starogard Gdański,DK22,V15,37.9,268,198,1.50,FLAT,FLAT,false,0.0
+Lublin,Puławy,S12,V5,53.5,293,343,1.49,FLAT,FLAT,true,37.3
+Płock,Kutno,DK60,V15,50.6,317,310,1.48,FLAT,FLAT,false,0.0
+Poznań,Piła,S11,V5,101.7,623,646,1.48,FLAT,FLAT,false,0.0
+Lubliniec,Opole,DK46,V15,62.9,279,376,1.48,FLAT,FLAT,false,0.0
+Piła,Szczecinek,DK11,V17,70.7,443,363,1.47,FLAT,FLAT,false,0.0
+Radom,Warszawa,S7,V5,104.9,419,462,1.47,FLAT,FLAT,true,54.6
+Ostróda,Elbląg,S7,V5,69.2,347,455,1.46,FLAT,FLAT,true,60.3
+Kluczbork,Wieluń,DK45,V15,43.0,252,255,1.46,FLAT,FLAT,false,0.0
+Międzyrzec Podlaski,Lublin,S19,V15,101.9,541,501,1.46,FLAT,FLAT,false,0.0
+Radom,Ostrowiec Świętokrzyski,DK9,V15,65.6,415,399,1.46,FLAT,HILLY,false,0.0
+Kalisz,Sieradz,DK12,V15,51.2,241,212,1.46,FLAT,FLAT,false,0.0
+Łódź,Kutno,DK91,V15,61.7,237,332,1.45,FLAT,FLAT,false,0.0
+Ciechanów,Warszawa,DW632,V17,100.3,451,454,1.45,FLAT,FLAT,false,0.0
+Stalowa Wola,Jarosław,DK77,V15,84.9,492,439,1.44,FLAT,FLAT,true,0.0
+Toruń,Płońsk,DK10,V15,155.2,814,764,1.44,FLAT,FLAT,false,0.0
+Wrocław,Opole,A4,V5,98.9,388,349,1.44,FLAT,FLAT,true,70.0
+Puławy,Lublin,S12,V5,54.2,358,308,1.44,FLAT,FLAT,true,37.6
+Kluczbork,Lubliniec,DK11,V15,53.4,390,320,1.44,FLAT,FLAT,false,0.0
+Częstochowa,Piotrków Trybunalski,A1,V5,83.2,401,464,1.44,FLAT,FLAT,true,67.7
+Częstochowa,Radomsko,DK91,V15,46.2,206,237,1.44,FLAT,FLAT,true,4.0
+Wieluń,Częstochowa,DK43,V15,69.8,490,419,1.43,FLAT,FLAT,false,0.0
+Sieradz,Kalisz,DK12,V15,51.4,202,231,1.43,FLAT,FLAT,false,0.0
+Człuchów,Wałcz,DK22,V15,78.2,443,491,1.43,FLAT,FLAT,false,0.0
+Ciechanów,Płońsk,DK50,V15,36.6,158,176,1.43,FLAT,FLAT,false,0.0
+Ostróda,Morąg,DW527/DW530,V17,28.5,235,233,1.42,FLAT,FLAT,false,0.0
+Toruń,Bydgoszcz,S10,V5,49.7,349,363,1.42,FLAT,FLAT,true,0.0
+Ełk,Augustów,DK16,V15,45.4,258,256,1.42,FLAT,FLAT,false,0.0
+Morąg,Ostróda,DW527/DW530,V17,29.2,234,236,1.41,FLAT,FLAT,false,0.0
+Wałcz,Gorzów Wielkopolski,DK22,V15,110.3,639,717,1.40,FLAT,FLAT,false,0.0
+Piotrków Trybunalski,Łódź,A1,V5,54.5,304,289,1.40,FLAT,FLAT,true,38.1
+Toruń,Włocławek,A1,V5,71.8,345,337,1.40,FLAT,FLAT,true,55.0
+Warszawa,Piotrków Trybunalski,S8,V5,136.4,755,681,1.39,FLAT,FLAT,true,120.2
+Częstochowa,Wieluń,DK43,V15,69.2,400,471,1.39,FLAT,FLAT,false,0.0
+Świebodzin,Pniewy,DK92,V15,64.0,355,337,1.38,FLAT,FLAT,true,58.8
+Bytom,Opole,DK94,V15,85.4,468,588,1.38,FLAT,FLAT,false,0.0
+Konin,Kutno,DK92,V15,84.9,414,384,1.37,FLAT,FLAT,true,76.1
+Jasło,Tarnów,DK73,V15,60.2,557,570,1.37,FLAT,HILLY,false,0.0
+Kępno,Wrocław,S8,V5,87.1,367,419,1.36,FLAT,FLAT,true,66.8
+Kraków,Tarnów,A4,V5,83.0,464,460,1.36,FLAT,FLAT,true,63.1
+Człuchów,Starogard Gdański,DK22,V15,88.0,457,531,1.36,FLAT,FLAT,false,0.0
+Sieradz,Piotrków Trybunalski,S8,V5,94.8,489,437,1.35,FLAT,FLAT,true,80.1
+Łódź,Piotrków Trybunalski,A1,V5,53.6,292,307,1.35,FLAT,FLAT,true,30.0
+Rzeszów,Tarnów,A4,V5,86.8,434,421,1.35,FLAT,FLAT,true,73.2
+Sochaczew,Mińsk Mazowiecki,DK50,V15,131.4,671,608,1.34,FLAT,FLAT,true,57.9
+Włocławek,Stryków,A1,V5,104.9,429,328,1.34,FLAT,FLAT,true,78.8
+Konin,Inowrocław,DK25,V15,78.1,350,333,1.34,FLAT,FLAT,false,0.0
+Starogard Gdański,Człuchów,DK22,V15,88.2,535,460,1.34,FLAT,FLAT,false,0.0
+Łódź,Stryków,A1,V5,21.7,143,189,1.33,FLAT,FLAT,true,0.0
+Szczecinek,Piła,DK11,V17,71.6,380,460,1.33,FLAT,FLAT,false,0.0
+Konin,Łódź,DK72,V15,113.8,557,432,1.32,FLAT,FLAT,false,0.0
+Ostrów Mazowiecka,Ciechanów,DK60,V15,93.0,355,359,1.32,FLAT,FLAT,false,0.0
+Gdańsk,Tczew,DK91,V15,32.8,226,207,1.32,FLAT,FLAT,true,19.2
+Bełchatów,Piotrków Trybunalski,DK74,V17,27.2,112,126,1.32,FLAT,FLAT,false,0.0
+Gliwice,Katowice,A4,V5,27.9,219,173,1.31,FLAT,FLAT,true,0.0
+Wałcz,Piła,DK10,V15,29.7,193,249,1.30,FLAT,FLAT,false,0.0
+Poznań,Września,DK92,V15,50.4,218,194,1.30,FLAT,FLAT,true,36.3
+Pniewy,Świebodzin,DK92,V15,64.3,335,353,1.29,FLAT,FLAT,true,58.9
+Konin,Poznań,A2,V5,106.1,314,314,1.29,FLAT,FLAT,true,56.7
+Jarocin,Poznań,DK11,V15,75.8,332,371,1.29,FLAT,FLAT,false,0.0
+Września,Poznań,DK92,V15,49.6,203,227,1.29,FLAT,FLAT,true,36.3
+Stargard,Szczecin,S10,V15,42.4,183,179,1.28,FLAT,FLAT,true,21.1
+Piotrków Trybunalski,Warszawa,S8,V5,135.5,640,714,1.27,FLAT,FLAT,true,119.6
+Ostrów Wielkopolski,Jarocin,DK11,V15,58.3,290,301,1.27,FLAT,FLAT,false,0.0
+Kalisz,Jarocin,DK12,V15,54.2,304,293,1.27,FLAT,FLAT,false,0.0
+Gliwice,Bytom,DK88,V15,27.7,240,179,1.26,FLAT,FLAT,false,0.0
+Piotrków Trybunalski,Sieradz,S8,V5,94.5,445,497,1.26,FLAT,FLAT,true,80.7
+Gorzów Wielkopolski,Kostrzyn nad Odrą,DK22,V15,45.4,250,268,1.26,FLAT,FLAT,false,0.0
+Warszawa,Ciechanów,DW632,V17,89.6,466,463,1.26,FLAT,FLAT,false,0.0
+Łowicz,Stryków,DK14,V15,33.9,196,123,1.25,FLAT,FLAT,false,0.0
+Ostrowiec Świętokrzyski,Radom,DK9,V15,65.0,298,315,1.25,FLAT,HILLY,false,0.0
+Warszawa,Kozienice,DK79,V15,102.1,483,484,1.25,FLAT,FLAT,false,0.0
+Ostrów Mazowiecka,Białystok,S8,V5,102.9,510,502,1.25,FLAT,FLAT,true,85.1
+Sochaczew,Płońsk,DK50,V15,54.3,251,238,1.24,FLAT,FLAT,false,0.0
+Wieluń,Kluczbork,DK45,V15,44.0,258,255,1.23,FLAT,FLAT,false,0.0
+Radomsko,Częstochowa,DK91,V15,44.5,221,190,1.22,FLAT,FLAT,true,0.0
+Gniezno,Inowrocław,DK15,V15,69.1,315,342,1.21,FLAT,FLAT,false,0.0
+Sieradz,Kępno,S8,V5,79.6,370,337,1.20,FLAT,FLAT,true,68.5
+Zielona Góra,Poznań,DK32,V15,146.5,723,789,1.20,FLAT,FLAT,false,0.0
+Kępno,Kluczbork,DK11,V15,44.3,204,190,1.20,FLAT,FLAT,false,0.0
+Siedlce,Łomża,DK63,V15,130.0,639,682,1.19,FLAT,FLAT,false,0.0
+Łomża,Ełk,S61,V15,97.3,570,551,1.19,FLAT,FLAT,true,65.1
+Stryków,Włocławek,A1,V5,112.5,347,448,1.19,FLAT,FLAT,true,98.6
+Inowrocław,Gniezno,DK15,V15,68.8,338,311,1.19,FLAT,FLAT,false,0.0
+Pniewy,Gorzów Wielkopolski,DK24,V15,82.9,514,577,1.19,FLAT,FLAT,true,45.9
+Tomaszów Mazowiecki,Radom,DK48,V17,88.4,461,470,1.19,FLAT,FLAT,false,0.0
+Bełchatów,Łódź,DW485,V17,51.0,282,280,1.19,FLAT,FLAT,false,0.0
+Kępno,Sieradz,S8,V5,82.3,370,402,1.19,FLAT,FLAT,true,72.0
+Toruń,Grudziądz,A1,V5,64.7,334,363,1.18,FLAT,FLAT,true,45.1
+Wałcz,Człuchów,DK22,V15,77.7,489,441,1.15,FLAT,FLAT,false,0.0
+Piotrków Trybunalski,Radomsko,DK91,V15,44.2,231,200,1.15,FLAT,FLAT,true,0.0
+Ciechanów,Płock,DK60,V15,83.1,303,320,1.15,FLAT,FLAT,false,0.0
+Poznań,Jarocin,DK11,V15,75.2,428,389,1.14,FLAT,FLAT,false,0.0
+Września,Jarocin,DK15,V15,49.5,254,238,1.14,FLAT,FLAT,false,0.0
+Łódź,Bełchatów,DW485,V17,49.4,273,274,1.14,FLAT,FLAT,false,0.0
+Nałęczów,Lublin,DW830,V17,27.4,225,222,1.14,FLAT,FLAT,false,0.0
+Tomaszów Mazowiecki,Piotrków Trybunalski,DW716,V17,31.2,171,149,1.14,FLAT,FLAT,false,0.0
+Radomsko,Wieluń,DK42,V15,73.5,327,367,1.13,FLAT,FLAT,false,0.0
+Jarocin,Ostrów Wielkopolski,DK11,V15,52.5,295,284,1.13,FLAT,FLAT,false,0.0
+Jarocin,Kalisz,DK12,V15,53.3,290,301,1.13,FLAT,FLAT,false,0.0
+Bytom,Gliwice,DK88,V15,24.6,121,182,1.13,FLAT,FLAT,false,0.0
+Poznań,Świebodzin,A2,V5,112.5,492,492,1.12,FLAT,FLAT,true,88.7
+Kołobrzeg,Koszalin,DK11,V15,41.6,234,210,1.11,FLAT,FLAT,false,0.0
+Kluczbork,Kępno,DK11,V15,45.3,192,206,1.10,FLAT,FLAT,false,0.0
+Płock,Ciechanów,DK60,V15,83.5,320,304,1.09,FLAT,FLAT,false,0.0
+Kluczbork,Opole,DK45,V15,44.7,217,244,1.09,FLAT,FLAT,false,0.0
+Szczecin,Kostrzyn nad Odrą,DK31,V15,116.6,707,713,1.09,FLAT,FLAT,false,0.0
+Inowrocław,Konin,DK25,V15,78.3,335,352,1.08,FLAT,FLAT,false,0.0
+Mińsk Mazowiecki,Ostrów Mazowiecka,DK50,V15,81.4,320,348,1.07,FLAT,FLAT,true,69.5
+Kozienice,Puławy,DW738,V15,38.7,222,199,1.07,FLAT,FLAT,false,0.0
+Włocławek,Kutno,DK91,V15,59.8,266,214,1.07,FLAT,FLAT,false,0.0
+Piotrków Trybunalski,Wieluń,DK74,V15,92.4,357,365,1.06,FLAT,FLAT,false,0.0
+Kostrzyn nad Odrą,Gorzów Wielkopolski,DK22,V15,45.7,266,248,1.06,FLAT,FLAT,false,0.0
+Ostrów Mazowiecka,Warszawa,S8,V5,100.3,490,496,1.05,FLAT,FLAT,true,90.6
+Suwałki,Ełk,S61,V15,58.0,254,305,1.05,FLAT,FLAT,true,35.9
+Mińsk Mazowiecki,Siedlce,DK92,V15,51.0,290,290,1.04,FLAT,FLAT,false,0.0
+Wieluń,Piotrków Trybunalski,DK74,V15,92.3,374,366,1.03,FLAT,FLAT,false,0.0
+Sieradz,Bełchatów,DW480,V17,62.5,321,256,1.03,FLAT,FLAT,false,0.0
+Stalowa Wola,Sandomierz,DK77,V15,29.7,118,92,1.03,FLAT,FLAT,false,0.0
+Pniewy,Poznań,DK92,V15,50.7,207,225,1.03,FLAT,FLAT,true,36.5
+Augustów,Ełk,DK16,V15,45.7,258,260,1.02,FLAT,FLAT,false,0.0
+Jarosław,Stalowa Wola,DK77,V15,85.1,438,491,1.02,FLAT,FLAT,true,0.0
+Katowice,Gliwice,A4,V5,27.9,152,197,1.00,FLAT,FLAT,true,0.0
+Radom,Tomaszów Mazowiecki,DK48,V17,89.5,478,469,1.00,FLAT,FLAT,false,0.0
+Łomża,Ostrów Mazowiecka,S61,V15,49.7,213,197,1.00,FLAT,FLAT,true,16.3
+Toruń,Inowrocław,DK15,V15,36.8,167,121,0.99,FLAT,FLAT,false,0.0
+Włocławek,Toruń,A1,V5,72.5,342,350,0.99,FLAT,FLAT,true,54.9
+Radom,Puławy,S12,V5,60.4,268,290,0.98,FLAT,FLAT,true,0.0
+Poznań,Konin,A2,V5,106.7,326,327,0.97,FLAT,FLAT,true,56.7
+Katowice,Bytom,DK79,V15,16.8,130,115,0.97,FLAT,FLAT,false,0.0
+Warszawa,Siedlce,A2,V5,101.4,519,485,0.96,FLAT,FLAT,true,43.3
+Opole,Kluczbork,DK45,V15,46.9,255,228,0.95,FLAT,FLAT,false,0.0
+Poznań,Bydgoszcz,S5,V5,139.7,554,599,0.95,FLAT,FLAT,true,109.5
+Stryków,Warszawa,A2,V5,115.6,380,423,0.95,FLAT,FLAT,true,104.8
+Warszawa,Ostrów Mazowiecka,S8,V5,98.4,452,446,0.94,FLAT,FLAT,true,89.4
+Szczecin,Stargard,S10,V15,47.0,216,220,0.90,FLAT,FLAT,true,25.4
+Leszno,Głogów,DK12,V15,46.0,166,165,0.90,FLAT,FLAT,false,0.0
+Starogard Gdański,Malbork,DK22,V15,38.5,201,270,0.89,FLAT,FLAT,false,0.0
+Konin,Kalisz,DK25,V15,56.7,240,211,0.89,FLAT,FLAT,false,0.0
+Poznań,Pniewy,DK92,V15,50.3,234,216,0.88,FLAT,FLAT,true,36.4
+Piotrków Trybunalski,Tomaszów Mazowiecki,DW716,V17,30.9,147,169,0.88,FLAT,FLAT,false,0.0
+Puławy,Kozienice,DW738,V15,38.7,199,222,0.86,FLAT,FLAT,false,0.0
+Bełchatów,Sieradz,DW480,V17,62.6,250,315,0.85,FLAT,FLAT,false,0.0
+Jarocin,Września,DK15,V15,50.4,246,261,0.84,FLAT,FLAT,false,0.0
+Stryków,Łowicz,DK14,V15,34.0,124,196,0.83,FLAT,FLAT,false,0.0
+Ciechanów,Ostrów Mazowiecka,DK60,V15,92.9,360,357,0.82,FLAT,FLAT,false,0.0
+Radomsko,Piotrków Trybunalski,DK91,V15,43.9,195,226,0.81,FLAT,FLAT,true,0.0
+Siedlce,Międzyrzec Podlaski,DK2,V15,43.9,174,177,0.81,FLAT,FLAT,false,0.0
+Ostrów Mazowiecka,Mińsk Mazowiecki,DK50,V15,80.5,333,306,0.81,FLAT,FLAT,true,67.1
+Inowrocław,Bydgoszcz,DK25,V15,45.5,175,236,0.80,FLAT,FLAT,false,0.0
+Malbork,Tczew,DK22,V15,20.7,89,79,0.80,FLAT,FLAT,false,0.0
+Konin,Września,DK92,V15,51.2,258,232,0.79,FLAT,FLAT,true,43.1
+Września,Konin,DK92,V15,51.1,228,253,0.79,FLAT,FLAT,true,43.1
+Ostrów Wielkopolski,Kalisz,DK25,V15,24.5,85,107,0.77,FLAT,FLAT,false,0.0
+Tczew,Gdańsk,DK91,V15,33.0,211,231,0.77,FLAT,FLAT,true,19.3
+Toruń,Chełmno,DW553,V17,45.2,242,219,0.75,FLAT,FLAT,false,0.0
+Ostrów Mazowiecka,Łomża,S61,V15,56.4,258,274,0.74,FLAT,FLAT,true,16.4
+Koszalin,Kołobrzeg,DK11,V15,42.3,209,233,0.73,FLAT,FLAT,false,0.0
+Płońsk,Sochaczew,DK50,V15,53.1,253,266,0.72,FLAT,FLAT,false,0.0
+Międzyrzec Podlaski,Siedlce,DK2,V15,41.5,167,164,0.70,FLAT,FLAT,false,0.0
+Tczew,Malbork,DK22,V15,21.9,90,100,0.70,FLAT,FLAT,false,0.0
+Kutno,Stryków,DW702,V15,48.7,191,142,0.70,FLAT,FLAT,false,0.0
+Sandomierz,Stalowa Wola,DK77,V15,29.7,93,119,0.70,FLAT,FLAT,false,0.0
+Płock,Włocławek,DK62,V15,50.1,226,270,0.69,FLAT,FLAT,false,0.0
+Łowicz,Kutno,DK92,V15,46.5,156,132,0.69,FLAT,FLAT,true,40.4
+Stryków,Kutno,DW702,V15,48.2,137,186,0.69,FLAT,FLAT,false,0.0
+Sochaczew,Warszawa,DK92,V15,57.2,285,256,0.68,FLAT,FLAT,true,0.0
+Sochaczew,Błonie,DW580,V17,35.1,133,131,0.68,FLAT,FLAT,false,0.0
+Warszawa,Mińsk Mazowiecki,DK92,V15,42.4,222,188,0.65,FLAT,FLAT,false,0.0
+Elbląg,Malbork,DK22,V15,37.3,131,119,0.65,FLAT,FLAT,false,0.0
+Piotrków Trybunalski,Bełchatów,DK74,V17,26.9,121,108,0.64,FLAT,FLAT,false,0.0
+Inowrocław,Toruń,DK15,V15,37.2,125,172,0.63,FLAT,FLAT,false,0.0
+Kutno,Włocławek,DK91,V15,59.0,217,269,0.61,FLAT,FLAT,false,0.0
+Łowicz,Sochaczew,DK92,V15,25.9,90,89,0.60,FLAT,FLAT,true,20.2
+Września,Gniezno,DK15,V15,25.9,105,86,0.55,FLAT,FLAT,false,0.0
+Błonie,Warszawa,DW719,V17,32.0,168,142,0.55,FLAT,FLAT,false,0.0
+Sochaczew,Łowicz,DK92,V15,25.7,89,89,0.54,FLAT,FLAT,true,20.1
+Warszawa,Sochaczew,DK92,V15,57.6,243,272,0.54,FLAT,FLAT,true,0.0
+Biała Podlaska,Międzyrzec Podlaski,DK2,V15,24.9,86,82,0.54,FLAT,FLAT,false,0.0
+Błonie,Sochaczew,DW580,V17,35.1,131,133,0.54,FLAT,FLAT,false,0.0
+Głogów,Leszno,DK12,V15,45.4,162,163,0.50,FLAT,FLAT,false,0.0
+Gniezno,Września,DK15,V15,24.4,71,90,0.49,FLAT,FLAT,false,0.0
+Międzyrzec Podlaski,Biała Podlaska,DK2,V15,24.8,82,86,0.49,FLAT,FLAT,false,0.0
+Kutno,Łowicz,DK92,V15,47.2,137,161,0.45,FLAT,FLAT,true,40.4
+Elbląg,Gdańsk,S7,V5,66.0,129,126,0.43,FLAT,FLAT,true,53.9
+Warszawa,Błonie,DW719,V17,31.9,140,167,0.34,FLAT,FLAT,false,0.0
+Malbork,Elbląg,DK22,V15,32.7,103,115,0.34,FLAT,FLAT,false,0.0
+Gdańsk,Elbląg,S7,V5,61.6,111,114,0.29,FLAT,FLAT,true,49.9
+Zakopane,Nowy Targ,DK47,V15,23.4,140,364,0.00,FLAT,MOUNTAIN,false,0.0

@@ -1,0 +1,18 @@
+from,to,corridor
+Warszawa,Ciechanów,S7 Warszawa–Ostróda
+Ciechanów,Ostróda,S7 Warszawa–Ostróda
+Szczecinek,Piła,S11 Koszalin–Piła
+Grudziądz,Chełmno,A1 Grudziądz–Toruń
+Chełmno,Toruń,A1 Grudziądz–Toruń
+Łódź,Bełchatów,A1 Łódź–Piotrków Trybunalski
+Bełchatów,Piotrków Trybunalski,A1 Łódź–Piotrków Trybunalski
+Bełchatów,Sieradz,S8 Piotrków Trybunalski–Sieradz
+Warszawa,Błonie,DK92 Warszawa–Sochaczew
+Błonie,Sochaczew,DK92 Warszawa–Sochaczew
+Piotrków Trybunalski,Tomaszów Mazowiecki,S8/DK12 z Piotrkowa
+Tomaszów Mazowiecki,Warszawa,S8 Piotrków Trybunalski–Warszawa
+Tomaszów Mazowiecki,Radom,DK12 Piotrków Trybunalski–Radom
+Elbląg,Morąg,S7 Elbląg–Ostróda
+Morąg,Ostróda,S7 Elbląg–Ostróda
+Lublin,Nałęczów,S12 Lublin–Puławy
+Nałęczów,Puławy,S12 Lublin–Puławy
