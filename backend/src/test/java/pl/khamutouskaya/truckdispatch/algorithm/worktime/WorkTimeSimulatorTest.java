@@ -39,7 +39,7 @@ class WorkTimeSimulatorTest {
     @Test
     void driverB_nearestDriverMustTakeDailyRestAndIsLate() {
         WorkTimeSimulation sim = WorkTimeSimulator.simulate(EIGHT,
-                new DriverWorkState(520, 40 * 60, 60), trip(38));
+                new DriverWorkState(520, 40 * 60, 60, 2, 0), trip(38));
 
         assertThat(sim.arrivalAtLoading()).isEqualTo(at(19, 38));
         assertThat(sim.restCount()).isEqualTo(1);
@@ -73,6 +73,34 @@ class WorkTimeSimulatorTest {
     }
 
     @Test
+    void driverB_withAnExtensionLeftReachesLoadingWithoutDailyRest() {
+        WorkTimeSimulation sim = WorkTimeSimulator.simulate(EIGHT,
+                new DriverWorkState(520, 40 * 60, 60), trip(38));
+
+        assertThat(sim.arrivalAtLoading()).isEqualTo(at(8, 38));
+        assertThat(sim.extensionCount()).isEqualTo(1);
+        assertThat(sim.restCount()).isEqualTo(1);
+        assertThat(sim.endState().extendedDaysThisWeek()).isEqualTo(1);
+    }
+
+    @Test
+    void ninetyHoursInTwoWeeksIsReportedSeparatelyFromTheWeeklyLimit() {
+        WorkTimeSimulation sim = WorkTimeSimulator.simulate(EIGHT,
+                new DriverWorkState(0, 40 * 60, 0, 0, 48 * 60), new TripPlan(180, 0, 0, 0));
+
+        assertThat(sim.weeklyLimitExceeded()).isFalse();
+        assertThat(sim.fortnightLimitExceeded()).isTrue();
+        assertThat(sim.endState().drivingWeekMin()).isCloseTo(43 * 60, within(EPS));
+    }
+
+    @Test
+    void remainingWeekDrivingRespectsBothLimits() {
+        assertThat(new DriverWorkState(0, 40 * 60, 0, 0, 0).remainingDrivingWeekMin()).isCloseTo(16 * 60, within(EPS));
+        assertThat(new DriverWorkState(0, 40 * 60, 0, 0, 48 * 60).remainingDrivingWeekMin())
+                .isCloseTo(2 * 60, within(EPS));
+    }
+
+    @Test
     void loadingIsWorkNotBreak() {
         WorkTimeSimulation sim = WorkTimeSimulator.simulate(EIGHT, DriverWorkState.rested(),
                 new TripPlan(240, 120, 60, 0));
@@ -84,7 +112,7 @@ class WorkTimeSimulatorTest {
 
     @Test
     void whenBothLimitsHitAtOnceOnlyDailyRestIsTaken() {
-        WorkTimeSimulation sim = WorkTimeSimulator.simulate(EIGHT, new DriverWorkState(500, 500, 230),
+        WorkTimeSimulation sim = WorkTimeSimulator.simulate(EIGHT, new DriverWorkState(500, 500, 230, 2, 0),
                 new TripPlan(60, 0, 0, 0));
 
         assertThat(sim.restCount()).isEqualTo(1);
@@ -96,7 +124,7 @@ class WorkTimeSimulatorTest {
 
     @Test
     void longTripHasBreakThenDailyRest() {
-        WorkTimeSimulation sim = WorkTimeSimulator.simulate(EIGHT, DriverWorkState.rested(),
+        WorkTimeSimulation sim = WorkTimeSimulator.simulate(EIGHT, new DriverWorkState(0, 0, 0, 2, 0),
                 new TripPlan(600, 0, 0, 0));
 
         assertThat(sim.breakCount()).isEqualTo(1);

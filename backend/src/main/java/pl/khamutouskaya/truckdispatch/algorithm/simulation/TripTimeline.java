@@ -37,32 +37,43 @@ public final class TripTimeline {
 
         GeoPoint firstNode = emptyEdges.isEmpty() ? loadingPoint : emptyEdges.getFirst().geometry().getFirst();
         double firstMileMin = FirstMile.timeMin(Polyline.distanceKm(driverPosition, firstNode));
-        timeline.drive(List.of(driverPosition, firstNode), firstMileMin, null);
+        List<Double> emptyTimes = actualTimes(emptyEdges, traffic);
+        double emptyLegLeft = firstMileMin + emptyTimes.stream().mapToDouble(Double::doubleValue).sum();
+        timeline.drive(List.of(driverPosition, firstNode), firstMileMin, null, emptyLegLeft);
+        timeline.driveLeg(emptyEdges, emptyTimes, emptyLegLeft - firstMileMin);
 
-        for (PlannedEdge edge : emptyEdges) {
-            timeline.driveEdge(edge, traffic);
-        }
         timeline.loadingStartMin = timeline.clock.timeMin();
         timeline.work(Activity.LOADING, loadingPoint, loadingMin);
-        for (PlannedEdge edge : loadedEdges) {
-            timeline.driveEdge(edge, traffic);
-        }
+        List<Double> loadedTimes = actualTimes(loadedEdges, traffic);
+        timeline.driveLeg(loadedEdges, loadedTimes, loadedTimes.stream().mapToDouble(Double::doubleValue).sum());
         timeline.work(Activity.UNLOADING, unloadingPoint, unloadingMin);
         return timeline;
     }
 
-    private void driveEdge(PlannedEdge edge, TrafficModel traffic) {
-        double actualMin = traffic.actualTimeMin(edge.edgeId(), edge.baseTimeMin());
-        actualEdgeTimeMin.put(edge.seq(), actualMin);
-        drive(edge.geometry(), actualMin, edge.seq());
+    private static List<Double> actualTimes(List<PlannedEdge> edges, TrafficModel traffic) {
+        List<Double> times = new ArrayList<>(edges.size());
+        for (PlannedEdge edge : edges) {
+            times.add(traffic.actualTimeMin(edge.edgeId(), edge.baseTimeMin()));
+        }
+        return times;
     }
 
-    private void drive(List<GeoPoint> path, double durationMin, Integer edgeSeq) {
+    private void driveLeg(List<PlannedEdge> edges, List<Double> times, double legLeftMin) {
+        for (int i = 0; i < edges.size(); i++) {
+            PlannedEdge edge = edges.get(i);
+            double actualMin = times.get(i);
+            actualEdgeTimeMin.put(edge.seq(), actualMin);
+            drive(edge.geometry(), actualMin, edge.seq(), legLeftMin);
+            legLeftMin -= actualMin;
+        }
+    }
+
+    private void drive(List<GeoPoint> path, double durationMin, Integer edgeSeq, double legLeftMin) {
         if (durationMin <= 0) {
             return;
         }
         double start = clock.timeMin();
-        List<Stop> stops = clock.drive(durationMin);
+        List<Stop> stops = clock.drive(durationMin, legLeftMin);
 
         double drivenSoFar = 0;
         double pieceStart = start;

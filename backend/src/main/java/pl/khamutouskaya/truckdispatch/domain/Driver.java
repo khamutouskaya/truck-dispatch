@@ -61,6 +61,12 @@ public class Driver {
     @Column(name = "continuous_driving_min", nullable = false)
     private int continuousDrivingMin = 0;
 
+    @Column(name = "extended_days_week", nullable = false)
+    private int extendedDaysWeek = 0;
+
+    @Column(name = "driving_time_last_week_min", nullable = false)
+    private int drivingTimeLastWeekMin = 0;
+
     @Column(name = "birth_date")
     private LocalDate birthDate;
 

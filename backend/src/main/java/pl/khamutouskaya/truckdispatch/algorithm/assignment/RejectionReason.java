@@ -13,5 +13,6 @@ public enum RejectionReason {
 
     LATE_LOADING,
     LATE_DELIVERY,
-    WEEKLY_LIMIT
+    WEEKLY_LIMIT,
+    FORTNIGHT_LIMIT
 }

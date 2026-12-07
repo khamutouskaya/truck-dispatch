@@ -53,6 +53,9 @@ public final class CandidateFilter {
         if (simulation.weeklyLimitExceeded()) {
             reasons.add(RejectionReason.WEEKLY_LIMIT);
         }
+        if (simulation.fortnightLimitExceeded()) {
+            reasons.add(RejectionReason.FORTNIGHT_LIMIT);
+        }
         return reasons;
     }
 

@@ -41,7 +41,7 @@ class CandidateScorerTest {
 
     private static Candidate driverD() {
         WorkTimeSimulation sim = new WorkTimeSimulation(EIGHT, 219, 608, 1, 0,
-                new DriverWorkState(533, 1733, 143), false);
+                new DriverWorkState(533, 1733, 143), false, 0, false);
         return new Candidate(4, "D", 20_000, 140, sim);
     }
 

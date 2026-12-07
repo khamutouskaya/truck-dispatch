@@ -9,7 +9,9 @@ public record WorkTimeSimulation(
         int breakCount,
         int restCount,
         DriverWorkState endState,
-        boolean weeklyLimitExceeded
+        boolean weeklyLimitExceeded,
+        int extensionCount,
+        boolean fortnightLimitExceeded
 ) {
 
     public LocalDateTime arrivalAtLoading() {

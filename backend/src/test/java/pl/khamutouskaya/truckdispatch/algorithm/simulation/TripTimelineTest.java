@@ -95,7 +95,7 @@ class TripTimelineTest {
 
     @Test
     void tiredDriverRestsElevenHoursOnTheRoad() {
-        TripTimeline trip = build(A, new DriverWorkState(500, 500, 0), TrafficModel.ideal());
+        TripTimeline trip = build(A, new DriverWorkState(500, 500, 0, 2, 0), TrafficModel.ideal());
 
         assertThat(trip.restCount()).isEqualTo(1);
         TripState resting = trip.stateAt(300);

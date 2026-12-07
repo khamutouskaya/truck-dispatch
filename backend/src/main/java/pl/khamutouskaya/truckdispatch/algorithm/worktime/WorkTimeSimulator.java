@@ -17,6 +17,7 @@ public final class WorkTimeSimulator {
         clock.work(trip.unloadingMin());
 
         return new WorkTimeSimulation(start, arrivalAtLoadingMin, clock.timeMin(), clock.breakCount(),
-                clock.restCount(), clock.state(), clock.weeklyLimitExceeded());
+                clock.restCount(), clock.state(), clock.weeklyLimitExceeded(), clock.extensionCount(),
+                clock.fortnightLimitExceeded());
     }
 }

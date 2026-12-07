@@ -1,6 +1,7 @@
 package pl.khamutouskaya.truckdispatch.dto;
 
 import pl.khamutouskaya.truckdispatch.algorithm.assignment.RejectionReason;
+import pl.khamutouskaya.truckdispatch.domain.RouteMode;
 
 import java.time.LocalDateTime;
 import java.util.List;
@@ -11,6 +12,8 @@ public record AssignmentDecision(
         LocalDateTime evaluatedAt,
         Long assignedDriverId,
         List<CriterionInfo> criteria,
+        RouteMode routeMode,
+        Boolean avoidTolls,
         List<RankedCandidate> ranking,
         List<RejectedDriver> rejected
 ) {
@@ -43,6 +46,7 @@ public record AssignmentDecision(
             LocalDateTime finish,
             int breakCount,
             int restCount,
+            Integer extensionCount,
             double remainingDrivingTodayMin
     ) {
     }

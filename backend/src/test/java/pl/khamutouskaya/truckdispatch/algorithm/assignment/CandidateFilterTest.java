@@ -119,10 +119,17 @@ class CandidateFilterTest {
 
     @Test
     void driverBIsLateForLoadingBecauseOfDailyRest() {
-        WorkTimeSimulation b = simulate(new DriverWorkState(520, 2400, 60), 38);
+        WorkTimeSimulation b = simulate(new DriverWorkState(520, 2400, 60, 2, 0), 38);
 
         assertThat(CandidateFilter.deadlineCheck(b, order()))
                 .containsExactly(RejectionReason.LATE_LOADING, RejectionReason.LATE_DELIVERY);
+    }
+
+    @Test
+    void ninetyHoursInTwoWeeksGivesItsOwnReason() {
+        WorkTimeSimulation tired = simulate(new DriverWorkState(0, 30 * 60, 0, 0, 55 * 60), 101);
+
+        assertThat(CandidateFilter.deadlineCheck(tired, order())).containsExactly(RejectionReason.FORTNIGHT_LIMIT);
     }
 
     @Test
