@@ -16,34 +16,29 @@ spring:
       charset: UTF-8
       force: true
 
-# Tokeny JWT: podpis HMAC-SHA256 kluczem jwt.secret (min. 32 bajty).
 jwt:
   secret: ${JWT_SECRET:dev-only-truckdispatch-secret-change-me-0123456789}
-  ttl: 8h              # czas ważności tokenu: jedna zmiana; bez refresh tokenów
+  ttl: 8h
 
-# Adresy frontendu, które mogą wywoływać API z przeglądarki (CORS); 5173 — serwer deweloperski Vite
 cors:
   allowed-origins:
     - http://localhost:5173
 
-# Wagi kryteriów algorytmu przydziału (suma = 1)
 assignment:
   weights:
-    distance-to-loading: 0.25      # K1: km do załadunku (mniej = lepiej)
-    time-to-loading: 0.30          # K2: godziny do przyjazdu na załadunek (mniej = lepiej)
-    remaining-driving-today: 0.15  # K3: zapas jazdy na dziś po zleceniu (więcej = lepiej)
-    stop-count: 0.15               # K4: liczba przerw i odpoczynków (mniej = lepiej)
-    vehicle-utilization: 0.15      # K5: masa ładunku / ładowność (więcej = lepiej)
+    distance-to-loading: 0.25
+    time-to-loading: 0.30
+    remaining-driving-today: 0.15
+    stop-count: 0.15
+    vehicle-utilization: 0.15
 
-# Symulator ruchu kierowców: przesuwa kierowców po zaplanowanych trasach i zapisuje historię GPS
 simulator:
   enabled: true
-  tick-ms: 1000        # tick co 1 s czasu rzeczywistego
-  speedup: 60          # 1 s rzeczywista = 1 min symulacji (5-godzinna trasa trwa 5 min)
-  seed: 42             # ziarno szumu — powtarzalny eksperyment
-  noise: 0.10          # rzeczywisty czas krawędzi losowo ±10%
-  # „Prawdziwe” korki — ukryte przed algorytmem; samouczenie delayFactor ma je odkryć (tylko w jednym kierunku)
+  tick-ms: 1000
+  speedup: 60
+  seed: 42
+  noise: 0.10
   congestion:
-    - { from: Warszawa, to: Stryków, factor: 1.30 }   # A2, wyjazd z Warszawy
-    - { from: Katowice, to: Kraków, factor: 1.40 }    # A4
-    - { from: Warszawa, to: Ostróda, factor: 1.25 }   # S7 w kierunku Gdańska
+    - { from: Warszawa, to: Stryków, factor: 1.30 }
+    - { from: Katowice, to: Kraków, factor: 1.40 }
+    - { from: Warszawa, to: Ostróda, factor: 1.25 }

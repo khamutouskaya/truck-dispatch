@@ -35,3 +35,6 @@ target/
 
 # Road graph generator: cached openrouteservice responses
 tools/road-graph/cache/
+tools/road-graph/cache-elevation/
+tools/road-graph/cache-free/
+tools/road-graph/cache-toll/
