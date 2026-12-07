@@ -10,9 +10,10 @@ import pl.khamutouskaya.truckdispatch.algorithm.graph.GraphEdge;
 import pl.khamutouskaya.truckdispatch.algorithm.graph.GraphNode;
 import pl.khamutouskaya.truckdispatch.algorithm.graph.RoadGraph;
 import pl.khamutouskaya.truckdispatch.algorithm.graph.Route;
+import pl.khamutouskaya.truckdispatch.domain.RouteMode;
+import pl.khamutouskaya.truckdispatch.algorithm.graph.RouteOptions;
 import pl.khamutouskaya.truckdispatch.algorithm.graph.VehicleProfile;
 import pl.khamutouskaya.truckdispatch.domain.RoadType;
-import pl.khamutouskaya.truckdispatch.domain.SurfaceQuality;
 import pl.khamutouskaya.truckdispatch.domain.Terrain;
 
 import java.util.List;
@@ -39,18 +40,18 @@ class RouteServiceTest {
                 List.of(new GraphNode(A, "A", 52.0, 20.0),
                         new GraphNode(B, "B", 52.1, 20.0),
                         new GraphNode(T, "T", 52.5, 20.0)),
-                List.of(edge(10, A, T, 60, RoadType.LOCAL),
+                List.of(edge(10, A, T, 70, RoadType.LOCAL),
                         edge(11, B, T, 50, RoadType.MOTORWAY)));
         when(roadGraphService.graph()).thenReturn(graph);
     }
 
     private static GraphEdge edge(long id, long from, long to, double km, RoadType type) {
-        return new GraphEdge(id, from, to, km, type, SurfaceQuality.GOOD, Terrain.FLAT, null, null, 1.0);
+        return new GraphEdge(id, from, to, km, type, Terrain.FLAT, null, null, 1.0, false);
     }
 
     @Test
     void driverStandingInADrivesToBBecauseMotorwayFromBIsFaster() {
-        Route route = routeService.routeFromPosition(52.0, 20.0, T, TRUCK).orElseThrow();
+        Route route = routeService.routeFromPosition(52.0, 20.0, T, TRUCK, RouteOptions.of(RouteMode.FASTEST)).orElseThrow();
 
         assertThat(route.startNodeId()).isEqualTo(B);
         assertThat(route.startOffsetMin()).isCloseTo(17.346, within(1e-3));
@@ -61,14 +62,14 @@ class RouteServiceTest {
 
     @Test
     void routeBetweenNodesHasNoFirstMile() {
-        Route route = routeService.routeBetweenNodes(A, T, TRUCK).orElseThrow();
+        Route route = routeService.routeBetweenNodes(A, T, TRUCK, RouteOptions.of(RouteMode.FASTEST)).orElseThrow();
 
         assertThat(route.startOffsetMin()).isZero();
-        assertThat(route.totalTimeMin()).isCloseTo(80.0, within(1e-9));
+        assertThat(route.totalTimeMin()).isCloseTo(60.0, within(1e-9));
     }
 
     @Test
     void returnsEmptyWhenTargetIsUnreachable() {
-        assertThat(routeService.routeBetweenNodes(T, A, TRUCK)).isEmpty();
+        assertThat(routeService.routeBetweenNodes(T, A, TRUCK, RouteOptions.of(RouteMode.FASTEST))).isEmpty();
     }
 }

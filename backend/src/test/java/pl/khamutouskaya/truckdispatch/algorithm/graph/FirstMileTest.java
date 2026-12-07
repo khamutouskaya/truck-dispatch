@@ -30,21 +30,22 @@ class FirstMileTest {
     }
 
     @Test
-    void picksThreeNearestNodesSortedByDistanceWithFirstMileTime() {
-        Map<Long, Double> sources = FirstMile.startNodes(meridianGraph(), LAT, LON, 3);
+    void picksThreeNearestNodesSortedByDistanceWithFirstMileTimeAndKm() {
+        Map<Long, RouteStart> sources = FirstMile.startNodes(meridianGraph(), LAT, LON, 3);
 
         assertThat(sources.keySet()).containsExactly(5L, 1L, 2L);
-        assertThat(sources.get(5L)).isCloseTo(5.55975 * 1.56, within(1e-3));
-        assertThat(sources.get(1L)).isCloseTo(11.11949 * 1.56, within(1e-3));
-        assertThat(sources.get(2L)).isCloseTo(22.23899 * 1.56, within(1e-3));
+        assertThat(sources.get(5L).offsetMin()).isCloseTo(5.55975 * 1.56, within(1e-3));
+        assertThat(sources.get(5L).offsetKm()).isCloseTo(5.55975 * 1.3, within(1e-3));
+        assertThat(sources.get(1L).offsetMin()).isCloseTo(11.11949 * 1.56, within(1e-3));
+        assertThat(sources.get(2L).offsetMin()).isCloseTo(22.23899 * 1.56, within(1e-3));
     }
 
     @Test
     void driverStandingOnNodeHasZeroFirstMile() {
-        Map<Long, Double> sources = FirstMile.startNodes(meridianGraph(), 52.1, LON, 3);
+        Map<Long, RouteStart> sources = FirstMile.startNodes(meridianGraph(), 52.1, LON, 3);
 
         assertThat(sources.keySet().iterator().next()).isEqualTo(1L);
-        assertThat(sources.get(1L)).isZero();
+        assertThat(sources.get(1L)).isEqualTo(RouteStart.ZERO);
     }
 
     @Test

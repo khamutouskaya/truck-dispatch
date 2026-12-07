@@ -12,6 +12,7 @@ import pl.khamutouskaya.truckdispatch.domain.OrderStatus;
 import pl.khamutouskaya.truckdispatch.domain.RoadNode;
 import pl.khamutouskaya.truckdispatch.domain.TransportOrder;
 import pl.khamutouskaya.truckdispatch.domain.Vehicle;
+import pl.khamutouskaya.truckdispatch.domain.RouteMode;
 import pl.khamutouskaya.truckdispatch.domain.VehicleType;
 import pl.khamutouskaya.truckdispatch.dto.TransportOrderRequest;
 import pl.khamutouskaya.truckdispatch.dto.TransportOrderResponse;
@@ -86,6 +87,26 @@ class TransportOrderServiceTest {
         assertThat(response.cargoWeightKg()).isEqualTo(18000);
         verify(transportOrderRepository).save(any(TransportOrder.class));
         verify(assignmentService).assign(42L);
+    }
+
+    @Test
+    void routeOptionsDefaultToShortestWithTollRoadsAndCanBeChosen() {
+        when(roadNodeRepository.findById(WARSZAWA_ID)).thenReturn(Optional.of(warszawa));
+        when(roadNodeRepository.findById(GDANSK_ID)).thenReturn(Optional.of(gdansk));
+        when(vehicleRepository.existsByTypeAndCapacityKgGreaterThanEqualAndVolumeM3GreaterThanEqual(
+                VehicleType.TILT, 18000, 70.0)).thenReturn(true);
+        when(transportOrderRepository.save(any(TransportOrder.class))).thenAnswer(invocation -> invocation.getArgument(0));
+        LocalDateTime loading = LocalDateTime.now().plusDays(1);
+        TransportOrderRequest chosen = new TransportOrderRequest(WARSZAWA_ID, GDANSK_ID, 18000, 70.0, VehicleType.TILT,
+                loading, loading.plusDays(1), null, null, RouteMode.FASTEST, true);
+
+        TransportOrderResponse byDefault = transportOrderService.create(validRequest());
+        TransportOrderResponse explicit = transportOrderService.create(chosen);
+
+        assertThat(byDefault.routeMode()).isEqualTo(RouteMode.SHORTEST);
+        assertThat(byDefault.avoidTolls()).isFalse();
+        assertThat(explicit.routeMode()).isEqualTo(RouteMode.FASTEST);
+        assertThat(explicit.avoidTolls()).isTrue();
     }
 
     @Test
@@ -253,7 +274,7 @@ class TransportOrderServiceTest {
     private TransportOrderRequest request(Long loadingId, Long unloadingId,
                                           LocalDateTime loadingDeadline, LocalDateTime deliveryDeadline) {
         return new TransportOrderRequest(loadingId, unloadingId, 18000, 70.0, VehicleType.TILT,
-                loadingDeadline, deliveryDeadline, null, null);
+                loadingDeadline, deliveryDeadline, null, null, null, null);
     }
 
     private Driver driver(long id, DriverStatus status) {

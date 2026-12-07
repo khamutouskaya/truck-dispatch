@@ -1,31 +1,24 @@
 package pl.khamutouskaya.truckdispatch.algorithm.graph;
 
 import pl.khamutouskaya.truckdispatch.domain.RoadType;
-import pl.khamutouskaya.truckdispatch.domain.SurfaceQuality;
 import pl.khamutouskaya.truckdispatch.domain.Terrain;
 
 public final class EdgeTimeCalculator {
 
     private static final double MINUTES_PER_HOUR = 60.0;
 
+    public static final double TRUCK_LIMIT_MOTORWAY_KMH = 80;
+    public static final double TRUCK_LIMIT_EXPRESSWAY_KMH = 80;
+    public static final double TRUCK_LIMIT_OTHER_ROAD_KMH = 70;
+
     private EdgeTimeCalculator() {
     }
 
     public static double baseSpeedKmh(RoadType roadType) {
         return switch (roadType) {
-            case MOTORWAY -> 80;
-            case EXPRESSWAY -> 75;
-            case NATIONAL -> 65;
-            case REGIONAL -> 55;
-            case LOCAL -> 45;
-        };
-    }
-
-    public static double surfaceFactor(SurfaceQuality surfaceQuality) {
-        return switch (surfaceQuality) {
-            case GOOD -> 1.0;
-            case AVERAGE -> 0.85;
-            case POOR -> 0.7;
+            case MOTORWAY -> TRUCK_LIMIT_MOTORWAY_KMH;
+            case EXPRESSWAY -> TRUCK_LIMIT_EXPRESSWAY_KMH;
+            case NATIONAL, REGIONAL, LOCAL -> TRUCK_LIMIT_OTHER_ROAD_KMH;
         };
     }
 
@@ -38,9 +31,11 @@ public final class EdgeTimeCalculator {
     }
 
     public static double effectiveSpeedKmh(GraphEdge edge, VehicleProfile vehicle) {
-        return baseSpeedKmh(edge.roadType())
-                * surfaceFactor(edge.surfaceQuality())
-                * terrainFactor(edge.terrain(), vehicle.loaded());
+        return effectiveSpeedKmh(edge.roadType(), edge.terrain(), vehicle.loaded());
+    }
+
+    public static double effectiveSpeedKmh(RoadType roadType, Terrain terrain, boolean loaded) {
+        return baseSpeedKmh(roadType) * terrainFactor(terrain, loaded);
     }
 
     public static double travelTimeMin(GraphEdge edge, VehicleProfile vehicle) {
@@ -48,14 +43,11 @@ public final class EdgeTimeCalculator {
     }
 
     public static double baseTravelTimeMin(GraphEdge edge, VehicleProfile vehicle) {
-        return baseTravelTimeMin(edge.distanceKm(), edge.roadType(), edge.surfaceQuality(), edge.terrain(),
-                vehicle.loaded());
+        return baseTravelTimeMin(edge.distanceKm(), edge.roadType(), edge.terrain(), vehicle.loaded());
     }
 
-    public static double baseTravelTimeMin(double distanceKm, RoadType roadType, SurfaceQuality surfaceQuality,
-                                           Terrain terrain, boolean loaded) {
-        double speedKmh = baseSpeedKmh(roadType) * surfaceFactor(surfaceQuality) * terrainFactor(terrain, loaded);
-        return distanceKm / speedKmh * MINUTES_PER_HOUR;
+    public static double baseTravelTimeMin(double distanceKm, RoadType roadType, Terrain terrain, boolean loaded) {
+        return distanceKm / effectiveSpeedKmh(roadType, terrain, loaded) * MINUTES_PER_HOUR;
     }
 
     public static boolean isClosedFor(GraphEdge edge, VehicleProfile vehicle) {

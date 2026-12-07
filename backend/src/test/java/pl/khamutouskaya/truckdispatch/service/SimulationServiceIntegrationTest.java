@@ -104,8 +104,10 @@ class SimulationServiceIntegrationTest {
         assertThat(driver.getCurrentLon()).isCloseTo(gdansk.getLon(), within(1e-9));
         assertThat(driver.getLocationSource()).isEqualTo(LocationSource.SIMULATION);
 
+        boolean needsBreak = plannedDrivingMin > 270;
         assertThat(driver.getDrivingTimeTodayMin()).isEqualTo((int) Math.round(plannedDrivingMin));
-        assertThat(driver.getContinuousDrivingMin()).isEqualTo((int) Math.round(plannedDrivingMin - 270));
+        assertThat(driver.getContinuousDrivingMin())
+                .isEqualTo((int) Math.round(needsBreak ? plannedDrivingMin - 270 : plannedDrivingMin));
 
         List<DriverLocation> track = driverLocationRepository.findByOrderIdOrderByRecordedAtAscIdAsc(order.getId());
         assertThat(track).allSatisfy(p -> assertThat(p.getSource()).isEqualTo(LocationSource.SIMULATION));
@@ -120,7 +122,7 @@ class SimulationServiceIntegrationTest {
         assertThat(order.getFinishedAt()).isEqualTo(track.getLast().getRecordedAt());
         double trackKm = Polyline.lengthKm(track.stream().map(p -> new GeoPoint(p.getLat(), p.getLon())).toList());
         assertThat(order.getActualDistanceKm()).isCloseTo(trackKm, within(1e-9)).isGreaterThan(250.0);
-        assertThat(order.getBreakCount()).isEqualTo(1);
+        assertThat(order.getBreakCount()).isEqualTo(needsBreak ? 1 : 0);
         assertThat(order.getRestCount()).isZero();
     }
 

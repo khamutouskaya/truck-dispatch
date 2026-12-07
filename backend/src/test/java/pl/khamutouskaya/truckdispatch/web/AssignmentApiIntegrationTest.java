@@ -72,7 +72,7 @@ class AssignmentApiIntegrationTest {
                 .andExpect(jsonPath("$.criteria.length()").value(5))
                 .andExpect(jsonPath("$.ranking[0].rank").value(1))
                 .andExpect(jsonPath("$.ranking[0].values.distanceToLoadingKm.normalized").exists())
-                .andExpect(jsonPath("$.rejected[?(@.driverId == 6)].reason").value("LATE_LOADING"));
+                .andExpect(jsonPath("$.rejected[?(@.driverId == 6)].reason").value("WEEKLY_LIMIT"));
 
         mockMvc.perform(get("/api/orders/{id}/candidates", id)).andExpect(status().isConflict());
         mockMvc.perform(post("/api/orders/{id}/assign", id))

@@ -84,11 +84,11 @@ public class RoadGraphService {
                 edge.getToNode().getId(),
                 edge.getDistanceKm(),
                 edge.getRoadType(),
-                edge.getSurfaceQuality(),
                 edge.getTerrain(),
                 edge.getMaxWeightT(),
                 edge.getMaxHeightM(),
-                edge.getDelayFactor()
+                edge.getDelayFactor(),
+                edge.isToll()
         );
     }
 }

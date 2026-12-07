@@ -40,7 +40,7 @@ class RoadEdgeApiIntegrationTest {
         Map<Long, RoadNode> nodes = roadNodeRepository.findAll().stream()
                 .collect(Collectors.toMap(RoadNode::getId, Function.identity()));
 
-        assertThat(edges.size()).isEqualTo(108);
+        assertThat(edges.size()).isEqualTo(440);
         long previousId = 0;
         for (JsonNode e : edges) {
             assertThat(e.get("id").asLong()).isGreaterThan(previousId);
@@ -48,10 +48,12 @@ class RoadEdgeApiIntegrationTest {
             assertThat(e.get("roadType").asString()).isNotBlank();
             assertThat(e.get("delayFactor").asDouble()).isEqualTo(1.0);
             assertThat(e.get("distanceKm").asDouble()).isPositive();
-            assertThat(e.get("surfaceQuality").asString()).isIn("GOOD", "AVERAGE", "POOR");
             assertThat(e.get("terrain").asString()).isIn("FLAT", "HILLY", "MOUNTAIN");
             assertThat(e.has("maxWeightT")).isTrue();
             assertThat(e.has("maxHeightM")).isTrue();
+            assertThat(e.get("ascentM").asDouble()).isNotNegative();
+            assertThat(e.get("descentM").asDouble()).isNotNegative();
+            assertThat(e.get("toll").isBoolean()).isTrue();
             assertThat(e.get("baseTimeEmptyMin").asDouble()).isPositive();
             assertThat(e.get("baseTimeLoadedMin").asDouble()).isGreaterThanOrEqualTo(e.get("baseTimeEmptyMin").asDouble());
 

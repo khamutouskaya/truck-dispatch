@@ -44,10 +44,6 @@ public class RoadEdge {
     private RoadType roadType;
 
     @Enumerated(EnumType.STRING)
-    @Column(name = "surface_quality", nullable = false, length = 20)
-    private SurfaceQuality surfaceQuality = SurfaceQuality.GOOD;
-
-    @Enumerated(EnumType.STRING)
     @Column(name = "terrain", nullable = false, length = 20)
     private Terrain terrain = Terrain.FLAT;
 
@@ -66,4 +62,13 @@ public class RoadEdge {
 
     @Column(name = "reference_time_min")
     private Integer referenceTimeMin;
+
+    @Column(name = "ascent_m", nullable = false)
+    private double ascentM;
+
+    @Column(name = "descent_m", nullable = false)
+    private double descentM;
+
+    @Column(name = "toll", nullable = false)
+    private boolean toll;
 }

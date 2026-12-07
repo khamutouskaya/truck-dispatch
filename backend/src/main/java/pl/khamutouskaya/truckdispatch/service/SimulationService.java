@@ -99,6 +99,7 @@ public class SimulationService {
         driver.setDrivingTimeTodayMin((int) Math.round(end.drivingTodayMin()));
         driver.setDrivingTimeWeekMin((int) Math.round(end.drivingWeekMin()));
         driver.setContinuousDrivingMin((int) Math.round(end.continuousDrivingMin()));
+        driver.setExtendedDaysWeek(end.extendedDaysThisWeek());
         recordExecution(order, timeline);
         timelineByOrderId.remove(order.getId());
         log.info("Simulation: order {} DONE, driver {} available (breaks {}, rests {})",
@@ -137,7 +138,7 @@ public class SimulationService {
     private TripTimeline buildTimeline(TransportOrder order, Driver driver, GeoPoint start) {
         PlannedRouteLoader.PlannedRoute route = plannedRouteLoader.load(order.getId());
         DriverWorkState state = new DriverWorkState(driver.getDrivingTimeTodayMin(), driver.getDrivingTimeWeekMin(),
-                driver.getContinuousDrivingMin());
+                driver.getContinuousDrivingMin(), driver.getExtendedDaysWeek(), driver.getDrivingTimeLastWeekMin());
         TrafficModel traffic = new TrafficModel(congestionByEdgeId(), properties.noise(),
                 TrafficModel.randomFor(properties.seed(), order.getId()));
 

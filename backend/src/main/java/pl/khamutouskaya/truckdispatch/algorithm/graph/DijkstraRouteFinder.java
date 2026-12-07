@@ -8,47 +8,57 @@ import java.util.HashSet;
 import java.util.List;
 import java.util.Map;
 import java.util.Optional;
+import java.util.OptionalDouble;
 import java.util.PriorityQueue;
 import java.util.Set;
 
 public final class DijkstraRouteFinder implements RouteFinder {
 
-    private record QueueEntry(long nodeId, double timeMin) {
+    private record QueueEntry(long nodeId, double cost) {
     }
 
     @Override
-    public Optional<Route> findRoute(RoadGraph graph, Map<Long, Double> sources, long target, VehicleProfile vehicle) {
+    public Optional<Route> findRoute(RoadGraph graph, Map<Long, RouteStart> sources, long target,
+                                     VehicleProfile vehicle, RouteOptions options) {
         validate(graph, sources, target);
 
-        Map<Long, Double> bestTime = new HashMap<>();
+        Map<Long, Double> bestCost = new HashMap<>();
+        Map<Long, Double> timeAt = new HashMap<>();
         Map<Long, GraphEdge> previousEdge = new HashMap<>();
         Set<Long> settled = new HashSet<>();
-        PriorityQueue<QueueEntry> queue = new PriorityQueue<>(Comparator.comparingDouble(QueueEntry::timeMin));
+        PriorityQueue<QueueEntry> queue = new PriorityQueue<>(Comparator.comparingDouble(QueueEntry::cost));
 
-        sources.forEach((nodeId, timeMin) -> {
-            bestTime.put(nodeId, timeMin);
-            queue.add(new QueueEntry(nodeId, timeMin));
+        sources.forEach((nodeId, start) -> {
+            double cost = options.startCost(start);
+            bestCost.put(nodeId, cost);
+            timeAt.put(nodeId, start.offsetMin());
+            queue.add(new QueueEntry(nodeId, cost));
         });
 
         while (!queue.isEmpty()) {
             QueueEntry entry = queue.poll();
             long current = entry.nodeId();
-            if (entry.timeMin() > bestTime.get(current)) {
+            if (entry.cost() > bestCost.get(current)) {
                 continue;
             }
             settled.add(current);
             if (current == target) {
-                return Optional.of(buildRoute(sources, target, bestTime, previousEdge, settled.size()));
+                return Optional.of(buildRoute(sources, target, timeAt, previousEdge, settled.size()));
             }
 
             for (GraphEdge edge : graph.outgoingEdges(current)) {
-                if (EdgeTimeCalculator.isClosedFor(edge, vehicle) || settled.contains(edge.toId())) {
+                if (!options.isUsable(edge, vehicle) || settled.contains(edge.toId())) {
                     continue;
                 }
-                double candidate = bestTime.get(current) + EdgeTimeCalculator.travelTimeMin(edge, vehicle);
-                Double known = bestTime.get(edge.toId());
+                OptionalDouble edgeTimeMin = options.travelTimeAt(edge, vehicle, timeAt.get(current));
+                if (edgeTimeMin.isEmpty()) {
+                    continue;
+                }
+                double candidate = bestCost.get(current) + options.cost(edge, edgeTimeMin.getAsDouble());
+                Double known = bestCost.get(edge.toId());
                 if (known == null || candidate < known) {
-                    bestTime.put(edge.toId(), candidate);
+                    bestCost.put(edge.toId(), candidate);
+                    timeAt.put(edge.toId(), timeAt.get(current) + edgeTimeMin.getAsDouble());
                     previousEdge.put(edge.toId(), edge);
                     queue.add(new QueueEntry(edge.toId(), candidate));
                 }
@@ -57,7 +67,7 @@ public final class DijkstraRouteFinder implements RouteFinder {
         return Optional.empty();
     }
 
-    static Route buildRoute(Map<Long, Double> sources, long target, Map<Long, Double> bestTime,
+    static Route buildRoute(Map<Long, RouteStart> sources, long target, Map<Long, Double> timeAt,
                             Map<Long, GraphEdge> previousEdge, int settledCount) {
         List<GraphEdge> edges = new ArrayList<>();
         long node = target;
@@ -72,21 +82,21 @@ public final class DijkstraRouteFinder implements RouteFinder {
         List<Double> entryMin = new ArrayList<>(edges.size());
         double distanceKm = 0;
         for (GraphEdge edge : edges) {
-            entryMin.add(bestTime.get(edge.fromId()));
+            entryMin.add(timeAt.get(edge.fromId()));
             distanceKm += edge.distanceKm();
         }
-        return new Route(start, target, sources.get(start), edges, entryMin, distanceKm,
-                bestTime.get(target), settledCount);
+        return new Route(start, target, sources.get(start).offsetMin(), edges, entryMin, distanceKm,
+                timeAt.get(target), settledCount);
     }
 
-    static void validate(RoadGraph graph, Map<Long, Double> sources, long target) {
+    static void validate(RoadGraph graph, Map<Long, RouteStart> sources, long target) {
         if (sources.isEmpty()) {
             throw new IllegalArgumentException("At least one source node is required");
         }
-        sources.forEach((nodeId, timeMin) -> {
+        sources.forEach((nodeId, start) -> {
             graph.node(nodeId);
-            if (timeMin == null || timeMin < 0) {
-                throw new IllegalArgumentException("Start time for node " + nodeId + " must be non-negative");
+            if (start == null) {
+                throw new IllegalArgumentException("Start offset for node " + nodeId + " is required");
             }
         });
         graph.node(target);

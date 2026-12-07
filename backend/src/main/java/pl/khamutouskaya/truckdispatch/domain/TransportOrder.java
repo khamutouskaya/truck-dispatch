@@ -59,6 +59,13 @@ public class TransportOrder {
     private Integer estimatedUnloadingMin;
 
     @Enumerated(EnumType.STRING)
+    @Column(name = "route_mode", nullable = false, length = 20)
+    private RouteMode routeMode = RouteMode.SHORTEST;
+
+    @Column(name = "avoid_tolls", nullable = false)
+    private boolean avoidTolls;
+
+    @Enumerated(EnumType.STRING)
     @Column(name = "status", nullable = false, length = 20)
     private OrderStatus status = OrderStatus.NEW;
 

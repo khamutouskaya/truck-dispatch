@@ -16,11 +16,14 @@ import org.springframework.web.bind.annotation.RequestParam;
 import org.springframework.web.bind.annotation.ResponseStatus;
 import org.springframework.web.bind.annotation.RestController;
 import pl.khamutouskaya.truckdispatch.domain.OrderStatus;
+import pl.khamutouskaya.truckdispatch.domain.RouteMode;
 import pl.khamutouskaya.truckdispatch.dto.OrderRouteResponse;
 import pl.khamutouskaya.truckdispatch.dto.OrderTrackResponse;
+import pl.khamutouskaya.truckdispatch.dto.TollComparisonResponse;
 import pl.khamutouskaya.truckdispatch.dto.TransportOrderRequest;
 import pl.khamutouskaya.truckdispatch.dto.TransportOrderResponse;
 import pl.khamutouskaya.truckdispatch.service.OrderRouteService;
+import pl.khamutouskaya.truckdispatch.service.TollComparisonService;
 import pl.khamutouskaya.truckdispatch.service.TransportOrderService;
 
 import java.util.List;
@@ -33,11 +36,21 @@ public class TransportOrderController {
 
     private final TransportOrderService transportOrderService;
     private final OrderRouteService orderRouteService;
+    private final TollComparisonService tollComparisonService;
 
     @GetMapping
     @Operation(summary = "List orders, optionally filtered by status")
     public List<TransportOrderResponse> findAll(@RequestParam(required = false) OrderStatus status) {
         return transportOrderService.findAll(status);
+    }
+
+    @GetMapping("/toll-comparison")
+    @Operation(summary = "Compare the loading → unloading route with and without toll roads before creating an order "
+            + "(reference truck 4.0 m, 14 t + cargo; withoutTolls is null when no free route exists)")
+    public TollComparisonResponse compareTolls(@RequestParam long loadingNodeId, @RequestParam long unloadingNodeId,
+                                               @RequestParam int cargoWeightKg,
+                                               @RequestParam(defaultValue = "SHORTEST") RouteMode routeMode) {
+        return tollComparisonService.compare(loadingNodeId, unloadingNodeId, cargoWeightKg, routeMode);
     }
 
     @GetMapping("/{id}")

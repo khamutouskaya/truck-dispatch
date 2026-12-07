@@ -1,7 +1,6 @@
 package pl.khamutouskaya.truckdispatch.dto;
 
 import pl.khamutouskaya.truckdispatch.domain.RoadType;
-import pl.khamutouskaya.truckdispatch.domain.SurfaceQuality;
 import pl.khamutouskaya.truckdispatch.domain.Terrain;
 
 import java.util.List;
@@ -14,10 +13,12 @@ public record RoadEdgeResponse(
         String toNodeName,
         double distanceKm,
         RoadType roadType,
-        SurfaceQuality surfaceQuality,
         Terrain terrain,
         Double maxWeightT,
         Double maxHeightM,
+        double ascentM,
+        double descentM,
+        boolean toll,
         double baseTimeEmptyMin,
         double baseTimeLoadedMin,
         double delayFactor,

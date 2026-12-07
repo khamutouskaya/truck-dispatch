@@ -1,7 +1,6 @@
 package pl.khamutouskaya.truckdispatch.algorithm.graph;
 
 import pl.khamutouskaya.truckdispatch.domain.RoadType;
-import pl.khamutouskaya.truckdispatch.domain.SurfaceQuality;
 import pl.khamutouskaya.truckdispatch.domain.Terrain;
 
 public record GraphEdge(
@@ -10,10 +9,10 @@ public record GraphEdge(
         long toId,
         double distanceKm,
         RoadType roadType,
-        SurfaceQuality surfaceQuality,
         Terrain terrain,
         Double maxWeightT,
         Double maxHeightM,
-        double delayFactor
+        double delayFactor,
+        boolean toll
 ) {
 }

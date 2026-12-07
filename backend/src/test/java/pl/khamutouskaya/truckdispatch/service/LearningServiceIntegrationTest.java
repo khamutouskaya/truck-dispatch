@@ -12,6 +12,7 @@ import pl.khamutouskaya.truckdispatch.domain.OrderRouteEdge;
 import pl.khamutouskaya.truckdispatch.domain.OrderStatus;
 import pl.khamutouskaya.truckdispatch.domain.RoadEdge;
 import pl.khamutouskaya.truckdispatch.domain.RoadNode;
+import pl.khamutouskaya.truckdispatch.domain.RouteMode;
 import pl.khamutouskaya.truckdispatch.domain.TransportOrder;
 import pl.khamutouskaya.truckdispatch.domain.VehicleType;
 import pl.khamutouskaya.truckdispatch.repository.OrderRouteEdgeRepository;
@@ -65,6 +66,7 @@ class LearningServiceIntegrationTest {
         order.setDeliveryDeadline(now.plusHours(30));
         order.setEstimatedLoadingMin(60);
         order.setEstimatedUnloadingMin(60);
+        order.setRouteMode(RouteMode.FASTEST);
         transportOrderRepository.saveAndFlush(order);
         assignmentService.assign(order.getId());
         return order;

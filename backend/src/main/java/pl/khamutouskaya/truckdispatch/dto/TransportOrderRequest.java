@@ -3,6 +3,7 @@ package pl.khamutouskaya.truckdispatch.dto;
 import jakarta.validation.constraints.NotNull;
 import jakarta.validation.constraints.Positive;
 import jakarta.validation.constraints.PositiveOrZero;
+import pl.khamutouskaya.truckdispatch.domain.RouteMode;
 import pl.khamutouskaya.truckdispatch.domain.VehicleType;
 
 import java.time.LocalDateTime;
@@ -35,6 +36,10 @@ public record TransportOrderRequest(
         Integer estimatedLoadingMin,
 
         @PositiveOrZero(message = "Estimated unloading time must not be negative")
-        Integer estimatedUnloadingMin
+        Integer estimatedUnloadingMin,
+
+        RouteMode routeMode,
+
+        Boolean avoidTolls
 ) {
 }

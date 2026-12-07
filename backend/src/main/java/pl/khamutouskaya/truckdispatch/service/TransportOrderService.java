@@ -5,6 +5,7 @@ import org.springframework.data.domain.Sort;
 import org.springframework.stereotype.Service;
 import org.springframework.transaction.annotation.Transactional;
 import pl.khamutouskaya.truckdispatch.domain.Driver;
+import pl.khamutouskaya.truckdispatch.domain.RouteMode;
 import pl.khamutouskaya.truckdispatch.domain.DriverStatus;
 import pl.khamutouskaya.truckdispatch.domain.OrderStatus;
 import pl.khamutouskaya.truckdispatch.domain.RoadNode;
@@ -180,6 +181,8 @@ public class TransportOrderService {
         order.setDeliveryDeadline(request.deliveryDeadline());
         order.setEstimatedLoadingMin(request.estimatedLoadingMin());
         order.setEstimatedUnloadingMin(request.estimatedUnloadingMin());
+        order.setRouteMode(request.routeMode() != null ? request.routeMode() : RouteMode.SHORTEST);
+        order.setAvoidTolls(Boolean.TRUE.equals(request.avoidTolls()));
     }
 
     private RoadNode getNode(Long id) {

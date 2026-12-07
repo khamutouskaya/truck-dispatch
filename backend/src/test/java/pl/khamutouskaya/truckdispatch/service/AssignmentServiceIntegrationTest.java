@@ -11,6 +11,7 @@ import pl.khamutouskaya.truckdispatch.domain.OrderRouteEdge;
 import pl.khamutouskaya.truckdispatch.domain.OrderStatus;
 import pl.khamutouskaya.truckdispatch.domain.RouteLeg;
 import pl.khamutouskaya.truckdispatch.domain.RoadNode;
+import pl.khamutouskaya.truckdispatch.domain.RouteMode;
 import pl.khamutouskaya.truckdispatch.domain.TransportOrder;
 import pl.khamutouskaya.truckdispatch.domain.VehicleType;
 import pl.khamutouskaya.truckdispatch.dto.AssignmentDecision;
@@ -90,7 +91,9 @@ class AssignmentServiceIntegrationTest {
         assertThat(decision.ranking().size() + decision.rejected().size()).isEqualTo((int) available);
 
         Map<Long, RejectionReason> reasons = reasons(decision);
-        assertThat(reasons.get(6L)).isEqualTo(RejectionReason.LATE_LOADING);
+        assertThat(reasons.get(6L)).isEqualTo(RejectionReason.WEEKLY_LIMIT);
+        assertThat(decision.rejected().stream().filter(r -> r.driverId() == 6L).findFirst().orElseThrow().reasons())
+                .doesNotContain(RejectionReason.LATE_LOADING);
         assertThat(reasons.get(8L)).isEqualTo(RejectionReason.WEEKLY_LIMIT);
         assertThat(reasons.get(2L)).isEqualTo(RejectionReason.TYPE);
         assertThat(reasons).doesNotContainKeys(9L, 10L, 11L, 12L);
@@ -106,6 +109,57 @@ class AssignmentServiceIntegrationTest {
         assertThat(fromDb.assignedDriverId()).isEqualTo(1L);
         assertThat(fromDb.criteria()).extracting(AssignmentDecision.CriterionInfo::name).containsExactly(
                 "distanceToLoadingKm", "timeToLoadingH", "remainingDrivingTodayH", "stopCount", "vehicleUtilization");
+    }
+
+    @Test
+    void shortestModeDrivesFewerKilometresThanFastestButNotFaster() {
+        TransportOrder order = newOrder(6);
+        order.setRouteMode(RouteMode.FASTEST);
+        AssignmentDecision fastest = assignmentService.evaluate(order.getId());
+        order.setRouteMode(RouteMode.SHORTEST);
+        AssignmentDecision shortest = assignmentService.evaluate(order.getId());
+
+        assertThat(fastest.routeMode()).isEqualTo(RouteMode.FASTEST);
+        assertThat(shortest.routeMode()).isEqualTo(RouteMode.SHORTEST);
+        RankedCandidate fast = fastest.ranking().getFirst();
+        RankedCandidate shortestWinner = shortest.ranking().stream()
+                .filter(c -> c.driverId() == fast.driverId()).findFirst().orElseThrow();
+        assertThat(shortestWinner.trip().loadedDistanceKm()).isLessThanOrEqualTo(fast.trip().loadedDistanceKm());
+        assertThat(shortestWinner.trip().loadedDrivingMin()).isGreaterThanOrEqualTo(fast.trip().loadedDrivingMin());
+    }
+
+    @Test
+    void orderWithoutTollRoadsGetsPlannedRouteWithoutTollEdges() {
+        TransportOrder order = newOrder(6);
+        order.setAvoidTolls(true);
+
+        AssignmentDecision decision = assignmentService.assign(order.getId());
+        List<OrderRouteEdge> route = orderRouteEdgeRepository.findByOrderIdOrderBySeq(order.getId());
+
+        assertThat(decision.avoidTolls()).isTrue();
+        assertThat(decision.assignedDriverId()).isNotNull();
+        assertThat(route).isNotEmpty().noneMatch(e -> e.getEdge().isToll());
+    }
+
+    @Test
+    void decisionSavedBeforeNewFieldsIsStillReadable() {
+        String legacy = """
+                {"orderId": 1, "evaluatedAt": "2026-12-01T10:00:00", "assignedDriverId": 1, "criteria": [],
+                 "ranking": [{"rank": 1, "driverId": 1, "driverName": "Jan Kowalski", "vehicleRegistration": "WX 12345",
+                   "score": 1.0, "assigned": true, "values": {},
+                   "trip": {"distanceToLoadingKm": 10, "firstMileKm": 2, "loadedDistanceKm": 300,
+                     "emptyDrivingMin": 12, "loadedDrivingMin": 240, "arrivalAtLoading": "2026-12-01T10:12:00",
+                     "finish": "2026-12-01T16:00:00", "breakCount": 0, "restCount": 0,
+                     "remainingDrivingTodayMin": 288}}],
+                 "rejected": []}
+                """;
+
+        AssignmentDecision decision = jsonMapper.readValue(legacy, AssignmentDecision.class);
+
+        assertThat(decision.routeMode()).isNull();
+        assertThat(decision.avoidTolls()).isNull();
+        assertThat(decision.ranking().getFirst().trip().extensionCount()).isNull();
+        assertThat(decision.ranking().getFirst().trip().restCount()).isZero();
     }
 
     @Test

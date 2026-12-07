@@ -1,16 +1,20 @@
 package pl.khamutouskaya.truckdispatch.dto;
 
 import pl.khamutouskaya.truckdispatch.algorithm.graph.RouteAlgorithm;
+import pl.khamutouskaya.truckdispatch.domain.RouteMode;
 import pl.khamutouskaya.truckdispatch.domain.RoadType;
 
 import java.util.List;
 
 public record RouteResponse(
         RouteAlgorithm algorithm,
+        RouteMode mode,
+        boolean avoidTolls,
         long vehicleId,
         boolean loaded,
         double totalTimeMin,
         double totalDistanceKm,
+        double tollDistanceKm,
         int settledNodeCount,
         List<RouteNode> nodes,
         List<RouteEdge> edges,
@@ -21,6 +25,6 @@ public record RouteResponse(
     }
 
     public record RouteEdge(long id, long fromNodeId, long toNodeId, double distanceKm, double timeMin,
-                            RoadType roadType, double delayFactor) {
+                            RoadType roadType, double delayFactor, boolean toll) {
     }
 }

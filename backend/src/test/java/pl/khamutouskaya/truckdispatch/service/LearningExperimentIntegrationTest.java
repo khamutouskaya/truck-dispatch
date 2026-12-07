@@ -10,6 +10,8 @@ import org.springframework.transaction.annotation.Transactional;
 import pl.khamutouskaya.truckdispatch.algorithm.graph.GraphEdge;
 import pl.khamutouskaya.truckdispatch.algorithm.graph.RoadGraph;
 import pl.khamutouskaya.truckdispatch.algorithm.graph.Route;
+import pl.khamutouskaya.truckdispatch.domain.RouteMode;
+import pl.khamutouskaya.truckdispatch.algorithm.graph.RouteOptions;
 import pl.khamutouskaya.truckdispatch.algorithm.graph.VehicleProfile;
 import pl.khamutouskaya.truckdispatch.domain.Driver;
 import pl.khamutouskaya.truckdispatch.domain.DriverLocation;
@@ -137,13 +139,14 @@ class LearningExperimentIntegrationTest {
         order.setDeliveryDeadline(now.plusHours(30));
         order.setEstimatedLoadingMin(0);
         order.setEstimatedUnloadingMin(0);
+        order.setRouteMode(RouteMode.FASTEST);
         return transportOrderRepository.saveAndFlush(order);
     }
 
     private String describeRoute(String from, String to) {
         RoadGraph graph = roadGraphService.graph();
         Route route = routeService.routeBetweenNodes(node(from).getId(), node(to).getId(),
-                VehicleProfile.empty(4.0, 14_500)).orElseThrow();
+                VehicleProfile.empty(4.0, 14_500), RouteOptions.of(RouteMode.FASTEST)).orElseThrow();
         String nodes = route.edges().stream().map(GraphEdge::toId).map(id -> graph.node(id).name())
                 .collect(Collectors.joining(" → ", from + " → ", ""));
         return String.format(Locale.ROOT, "%s (%.1f km, %.1f min)", nodes, route.distanceKm(), route.totalTimeMin());

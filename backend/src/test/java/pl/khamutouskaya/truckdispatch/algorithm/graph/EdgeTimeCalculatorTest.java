@@ -4,7 +4,6 @@ import org.junit.jupiter.api.Test;
 import org.junit.jupiter.params.ParameterizedTest;
 import org.junit.jupiter.params.provider.CsvSource;
 import pl.khamutouskaya.truckdispatch.domain.RoadType;
-import pl.khamutouskaya.truckdispatch.domain.SurfaceQuality;
 import pl.khamutouskaya.truckdispatch.domain.Terrain;
 
 import static org.assertj.core.api.Assertions.assertThat;
@@ -20,7 +19,7 @@ class EdgeTimeCalculatorTest {
 
     @Test
     void motorwayExampleFromDocumentation() {
-        GraphEdge a2 = edge(135, RoadType.MOTORWAY, SurfaceQuality.GOOD, Terrain.FLAT, 1.0);
+        GraphEdge a2 = edge(135, RoadType.MOTORWAY, Terrain.FLAT, 1.0);
 
         assertThat(EdgeTimeCalculator.effectiveSpeedKmh(a2, EMPTY_TRUCK)).isCloseTo(80.0, within(EPS));
         assertThat(EdgeTimeCalculator.travelTimeMin(a2, EMPTY_TRUCK)).isCloseTo(101.25, within(EPS));
@@ -28,34 +27,34 @@ class EdgeTimeCalculatorTest {
 
     @Test
     void baseTimeFromEdgeAttributesForEmptyAndLoadedTruck() {
-        assertThat(EdgeTimeCalculator.baseTravelTimeMin(80, RoadType.MOTORWAY, SurfaceQuality.GOOD, Terrain.MOUNTAIN, false))
+        assertThat(EdgeTimeCalculator.baseTravelTimeMin(80, RoadType.MOTORWAY, Terrain.MOUNTAIN, false))
                 .isCloseTo(80.0, within(EPS));
-        assertThat(EdgeTimeCalculator.baseTravelTimeMin(80, RoadType.MOTORWAY, SurfaceQuality.GOOD, Terrain.MOUNTAIN, true))
+        assertThat(EdgeTimeCalculator.baseTravelTimeMin(80, RoadType.MOTORWAY, Terrain.MOUNTAIN, true))
                 .isCloseTo(80 / (80 * 0.65) * 60, within(EPS));
     }
 
     @Test
-    void nationalRoadWithAverageSurface() {
-        GraphEdge national = edge(70, RoadType.NATIONAL, SurfaceQuality.AVERAGE, Terrain.FLAT, 1.0);
+    void nationalRoadUsesTruckLimitOutsideMotorways() {
+        GraphEdge national = edge(70, RoadType.NATIONAL, Terrain.FLAT, 1.0);
 
-        assertThat(EdgeTimeCalculator.effectiveSpeedKmh(national, EMPTY_TRUCK)).isCloseTo(55.25, within(EPS));
-        assertThat(EdgeTimeCalculator.travelTimeMin(national, EMPTY_TRUCK)).isCloseTo(70 / 55.25 * 60, within(EPS));
+        assertThat(EdgeTimeCalculator.effectiveSpeedKmh(national, EMPTY_TRUCK)).isCloseTo(70.0, within(EPS));
+        assertThat(EdgeTimeCalculator.travelTimeMin(national, EMPTY_TRUCK)).isCloseTo(60.0, within(EPS));
     }
 
     @Test
     void loadedTruckIsSlowerInMountainsButNotOnFlat() {
-        GraphEdge mountain = edge(65, RoadType.NATIONAL, SurfaceQuality.GOOD, Terrain.MOUNTAIN, 1.0);
-        GraphEdge flat = edge(65, RoadType.NATIONAL, SurfaceQuality.GOOD, Terrain.FLAT, 1.0);
+        GraphEdge mountain = edge(70, RoadType.NATIONAL, Terrain.MOUNTAIN, 1.0);
+        GraphEdge flat = edge(70, RoadType.NATIONAL, Terrain.FLAT, 1.0);
 
         assertThat(EdgeTimeCalculator.travelTimeMin(mountain, EMPTY_TRUCK)).isCloseTo(80.0, within(EPS));
-        assertThat(EdgeTimeCalculator.travelTimeMin(mountain, LOADED_TRUCK)).isCloseTo(65 / 42.25 * 60, within(EPS));
+        assertThat(EdgeTimeCalculator.travelTimeMin(mountain, LOADED_TRUCK)).isCloseTo(70 / 45.5 * 60, within(EPS));
         assertThat(EdgeTimeCalculator.travelTimeMin(flat, EMPTY_TRUCK)).isCloseTo(60.0, within(EPS));
         assertThat(EdgeTimeCalculator.travelTimeMin(flat, LOADED_TRUCK)).isCloseTo(60.0, within(EPS));
     }
 
     @Test
     void delayFactorScalesTime() {
-        GraphEdge slow = edge(135, RoadType.MOTORWAY, SurfaceQuality.GOOD, Terrain.FLAT, 1.2);
+        GraphEdge slow = edge(135, RoadType.MOTORWAY, Terrain.FLAT, 1.2);
 
         assertThat(EdgeTimeCalculator.travelTimeMin(slow, EMPTY_TRUCK)).isCloseTo(121.5, within(EPS));
         assertThat(EdgeTimeCalculator.baseTravelTimeMin(slow, EMPTY_TRUCK)).isCloseTo(101.25, within(EPS));
@@ -64,10 +63,10 @@ class EdgeTimeCalculatorTest {
     @ParameterizedTest
     @CsvSource({
             "MOTORWAY,   80",
-            "EXPRESSWAY, 75",
-            "NATIONAL,   65",
-            "REGIONAL,   55",
-            "LOCAL,      45"
+            "EXPRESSWAY, 80",
+            "NATIONAL,   70",
+            "REGIONAL,   70",
+            "LOCAL,      70"
     })
     void baseSpeedPerRoadType(RoadType roadType, double expectedKmh) {
         assertThat(EdgeTimeCalculator.baseSpeedKmh(roadType)).isEqualTo(expectedKmh);
@@ -124,12 +123,12 @@ class EdgeTimeCalculatorTest {
                 .isInstanceOf(IllegalArgumentException.class);
     }
 
-    private static GraphEdge edge(double km, RoadType type, SurfaceQuality surface, Terrain terrain, double delay) {
-        return new GraphEdge(1, 1, 2, km, type, surface, terrain, null, null, delay);
+    private static GraphEdge edge(double km, RoadType type, Terrain terrain, double delay) {
+        return new GraphEdge(1, 1, 2, km, type, terrain, null, null, delay, false);
     }
 
     private static GraphEdge limitedEdge(Double maxWeightT, Double maxHeightM) {
-        return new GraphEdge(1, 1, 2, 50, RoadType.NATIONAL, SurfaceQuality.GOOD, Terrain.FLAT,
-                maxWeightT, maxHeightM, 1.0);
+        return new GraphEdge(1, 1, 2, 50, RoadType.NATIONAL, Terrain.FLAT,
+                maxWeightT, maxHeightM, 1.0, false);
     }
 }

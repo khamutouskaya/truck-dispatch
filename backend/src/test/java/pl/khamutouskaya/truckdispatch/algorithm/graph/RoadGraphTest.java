@@ -2,7 +2,6 @@ package pl.khamutouskaya.truckdispatch.algorithm.graph;
 
 import org.junit.jupiter.api.Test;
 import pl.khamutouskaya.truckdispatch.domain.RoadType;
-import pl.khamutouskaya.truckdispatch.domain.SurfaceQuality;
 import pl.khamutouskaya.truckdispatch.domain.Terrain;
 
 import java.util.List;
@@ -105,7 +104,7 @@ class RoadGraphTest {
     }
 
     private static GraphEdge edge(long id, long from, long to) {
-        return new GraphEdge(id, from, to, 100.0, RoadType.MOTORWAY, SurfaceQuality.GOOD, Terrain.FLAT,
-                null, null, 1.0);
+        return new GraphEdge(id, from, to, 100.0, RoadType.MOTORWAY, Terrain.FLAT,
+                null, null, 1.0, false);
     }
 }

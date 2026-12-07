@@ -33,14 +33,14 @@ public class RoadEdgeService {
         return new RoadEdgeResponse(edge.getId(),
                 edge.getFromNode().getId(), edge.getFromNode().getName(),
                 edge.getToNode().getId(), edge.getToNode().getName(),
-                edge.getDistanceKm(), edge.getRoadType(), edge.getSurfaceQuality(), edge.getTerrain(),
+                edge.getDistanceKm(), edge.getRoadType(), edge.getTerrain(),
                 edge.getMaxWeightT(), edge.getMaxHeightM(),
+                edge.getAscentM(), edge.getDescentM(), edge.isToll(),
                 baseTimeMin(edge, false), baseTimeMin(edge, true),
                 edge.getDelayFactor(), line);
     }
 
     private static double baseTimeMin(RoadEdge edge, boolean loaded) {
-        return EdgeTimeCalculator.baseTravelTimeMin(edge.getDistanceKm(), edge.getRoadType(),
-                edge.getSurfaceQuality(), edge.getTerrain(), loaded);
+        return EdgeTimeCalculator.baseTravelTimeMin(edge.getDistanceKm(), edge.getRoadType(), edge.getTerrain(), loaded);
     }
 }

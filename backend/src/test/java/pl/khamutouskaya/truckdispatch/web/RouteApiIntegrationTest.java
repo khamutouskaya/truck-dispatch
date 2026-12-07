@@ -71,6 +71,18 @@ class RouteApiIntegrationTest {
         return jsonMapper.readTree(json);
     }
 
+    private JsonNode route(String from, String to, String mode, boolean avoidTolls) throws Exception {
+        String json = mockMvc.perform(get("/api/routes")
+                        .param("fromNodeId", String.valueOf(node(from).getId()))
+                        .param("toNodeId", String.valueOf(node(to).getId()))
+                        .param("vehicleId", String.valueOf(vehicleId(HIGH_VEHICLE)))
+                        .param("mode", mode)
+                        .param("avoidTolls", String.valueOf(avoidTolls)))
+                .andExpect(status().isOk())
+                .andReturn().getResponse().getContentAsString();
+        return jsonMapper.readTree(json);
+    }
+
     private static List<String> nodeNames(JsonNode route) {
         List<String> names = new ArrayList<>();
         route.get("nodes").forEach(n -> names.add(n.get("name").asString()));
@@ -120,6 +132,32 @@ class RouteApiIntegrationTest {
         assertThat(aStar.get("totalTimeMin").asDouble())
                 .isCloseTo(dijkstra.get("totalTimeMin").asDouble(), within(1e-6));
         assertThat(aStar.get("settledNodeCount").asInt()).isLessThan(dijkstra.get("settledNodeCount").asInt());
+    }
+
+    @Test
+    void avoidTollsLeavesA4ConcessionBetweenKatowiceAndKrakow() throws Exception {
+        JsonNode tolled = route("Katowice", "Kraków", "FASTEST", false);
+        JsonNode free = route("Katowice", "Kraków", "FASTEST", true);
+
+        assertThat(nodeNames(tolled)).containsExactly("Katowice", "Kraków");
+        assertThat(tolled.get("tollDistanceKm").asDouble()).isPositive();
+        assertThat(free.get("avoidTolls").asBoolean()).isTrue();
+        assertThat(free.get("tollDistanceKm").asDouble()).isZero();
+        free.get("edges").forEach(e -> assertThat(e.get("toll").asBoolean()).isFalse());
+        assertThat(nodeNames(free)).startsWith("Katowice").endsWith("Kraków").hasSizeGreaterThan(2);
+        assertThat(free.get("totalTimeMin").asDouble()).isGreaterThan(tolled.get("totalTimeMin").asDouble());
+    }
+
+    @Test
+    void shortestModeIsReportedAndNotLongerThanFastest() throws Exception {
+        JsonNode fastest = route("Szczecin", "Rzeszów", "FASTEST", false);
+        JsonNode shortest = route("Szczecin", "Rzeszów", "SHORTEST", false);
+
+        assertThat(shortest.get("mode").asString()).isEqualTo("SHORTEST");
+        assertThat(shortest.get("totalDistanceKm").asDouble())
+                .isLessThanOrEqualTo(fastest.get("totalDistanceKm").asDouble());
+        assertThat(shortest.get("totalTimeMin").asDouble())
+                .isGreaterThanOrEqualTo(fastest.get("totalTimeMin").asDouble());
     }
 
     @Test

@@ -22,7 +22,7 @@ public final class FirstMile {
         return roadKm(straightKm) / SPEED_KMH * 60.0;
     }
 
-    public static Map<Long, Double> startNodes(RoadGraph graph, double lat, double lon, int count) {
+    public static Map<Long, RouteStart> startNodes(RoadGraph graph, double lat, double lon, int count) {
         if (count <= 0) {
             throw new IllegalArgumentException("Node count must be positive");
         }
@@ -35,9 +35,10 @@ public final class FirstMile {
                 .limit(count)
                 .toList();
 
-        Map<Long, Double> sources = new LinkedHashMap<>();
+        Map<Long, RouteStart> sources = new LinkedHashMap<>();
         for (GraphNode node : nearest) {
-            sources.put(node.id(), timeMin(GeoDistance.haversineKm(lat, lon, node.lat(), node.lon())));
+            double straightKm = GeoDistance.haversineKm(lat, lon, node.lat(), node.lon());
+            sources.put(node.id(), new RouteStart(roadKm(straightKm), timeMin(straightKm)));
         }
         return sources;
     }

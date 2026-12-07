@@ -1,0 +1,61 @@
+from,to,mode,avoid_tolls,distance_km,time_min,toll_km,route
+Szczecin,Rzeszów,FASTEST,false,875.6,656.7,875.6,Szczecin → Gorzów Wielkopolski → Świebodzin → Zielona Góra → Legnica → Wrocław → Opole → Gliwice → Katowice → Kraków → Tarnów → Rzeszów
+Szczecin,Rzeszów,SHORTEST,false,810.8,668.9,478.4,Szczecin → Gorzów Wielkopolski → Pniewy → Poznań → Września → Konin → Łódź → Piotrków Trybunalski → Kielce → Tarnów → Rzeszów
+Szczecin,Rzeszów,FASTEST,true,999.5,845.8,0.0,Szczecin → Kostrzyn nad Odrą → Gorzów Wielkopolski → Wałcz → Piła → Poznań → Jarocin → Kalisz → Sieradz → Bełchatów → Piotrków Trybunalski → Tomaszów Mazowiecki → Radom → Ostrowiec Świętokrzyski → Rzeszów
+Szczecin,Rzeszów,SHORTEST,true,999.5,845.8,0.0,Szczecin → Kostrzyn nad Odrą → Gorzów Wielkopolski → Wałcz → Piła → Poznań → Jarocin → Kalisz → Sieradz → Bełchatów → Piotrków Trybunalski → Tomaszów Mazowiecki → Radom → Ostrowiec Świętokrzyski → Rzeszów
+Gdańsk,Kraków,FASTEST,false,650.2,487.7,650.2,Gdańsk → Elbląg → Ostróda → Warszawa → Radom → Kielce → Kraków
+Gdańsk,Kraków,SHORTEST,false,637.6,520.3,416.0,Gdańsk → Tczew → Toruń → Włocławek → Kutno → Łódź → Piotrków Trybunalski → Kielce → Kraków
+Gdańsk,Kraków,FASTEST,true,795.2,670.7,0.0,Gdańsk → Kościerzyna → Szczecinek → Piła → Poznań → Jarocin → Ostrów Wielkopolski → Kępno → Kluczbork → Lubliniec → Bytom → Katowice → Tychy → Kraków
+Gdańsk,Kraków,SHORTEST,true,795.2,670.7,0.0,Gdańsk → Kościerzyna → Szczecinek → Piła → Poznań → Jarocin → Ostrów Wielkopolski → Kępno → Kluczbork → Lubliniec → Bytom → Katowice → Tychy → Kraków
+Warszawa,Gdańsk,FASTEST,false,349.6,262.2,349.6,Warszawa → Ostróda → Elbląg → Gdańsk
+Warszawa,Gdańsk,SHORTEST,false,341.0,277.8,135.2,Warszawa → Ciechanów → Ostróda → Elbląg → Gdańsk
+Warszawa,Gdańsk,FASTEST,true,790.6,666.8,0.0,Warszawa → Tomaszów Mazowiecki → Piotrków Trybunalski → Bełchatów → Sieradz → Kalisz → Jarocin → Poznań → Piła → Szczecinek → Kościerzyna → Gdańsk
+Warszawa,Gdańsk,SHORTEST,true,790.6,666.8,0.0,Warszawa → Tomaszów Mazowiecki → Piotrków Trybunalski → Bełchatów → Sieradz → Kalisz → Jarocin → Poznań → Piła → Szczecinek → Kościerzyna → Gdańsk
+Poznań,Lublin,FASTEST,false,510.5,382.9,510.5,Poznań → Konin → Stryków → Warszawa → Lublin
+Poznań,Lublin,SHORTEST,false,490.6,401.9,490.6,Poznań → Września → Konin → Kutno → Łowicz → Sochaczew → Warszawa → Lublin
+Poznań,Lublin,FASTEST,true,631.3,541.1,0.0,Poznań → Jarocin → Kalisz → Sieradz → Bełchatów → Piotrków Trybunalski → Tomaszów Mazowiecki → Warszawa → Kozienice → Puławy → Nałęczów → Lublin
+Poznań,Lublin,SHORTEST,true,631.3,541.1,0.0,Poznań → Jarocin → Kalisz → Sieradz → Bełchatów → Piotrków Trybunalski → Tomaszów Mazowiecki → Warszawa → Kozienice → Puławy → Nałęczów → Lublin
+Wrocław,Białystok,FASTEST,false,599.6,449.7,599.6,Wrocław → Kępno → Sieradz → Piotrków Trybunalski → Warszawa → Ostrów Mazowiecka → Białystok
+Wrocław,Białystok,SHORTEST,false,594.5,455.5,504.8,Wrocław → Kępno → Sieradz → Bełchatów → Piotrków Trybunalski → Warszawa → Ostrów Mazowiecka → Białystok
+Wrocław,Białystok,FASTEST,true,759.4,646.6,0.0,Wrocław → Jarocin → Września → Gniezno → Inowrocław → Toruń → Ostróda → Olsztyn → Mrągowo → Ełk → Białystok
+Wrocław,Białystok,SHORTEST,true,759.4,646.6,0.0,Wrocław → Jarocin → Września → Gniezno → Inowrocław → Toruń → Ostróda → Olsztyn → Mrągowo → Ełk → Białystok
+Katowice,Olsztyn,FASTEST,false,570.7,428.0,530.1,Katowice → Częstochowa → Piotrków Trybunalski → Warszawa → Ostróda → Olsztyn
+Katowice,Olsztyn,SHORTEST,false,562.1,443.6,315.7,Katowice → Częstochowa → Piotrków Trybunalski → Warszawa → Ciechanów → Ostróda → Olsztyn
+Katowice,Olsztyn,FASTEST,true,578.5,491.5,0.0,Katowice → Bytom → Lubliniec → Kluczbork → Kępno → Ostrów Wielkopolski → Kalisz → Konin → Inowrocław → Toruń → Ostróda → Olsztyn
+Katowice,Olsztyn,SHORTEST,true,578.5,491.5,0.0,Katowice → Bytom → Lubliniec → Kluczbork → Kępno → Ostrów Wielkopolski → Kalisz → Konin → Inowrocław → Toruń → Ostróda → Olsztyn
+Łódź,Szczecin,FASTEST,false,456.5,368.8,342.7,Łódź → Konin → Poznań → Pniewy → Gorzów Wielkopolski → Szczecin
+Łódź,Szczecin,SHORTEST,false,451.2,375.7,337.4,Łódź → Konin → Września → Poznań → Pniewy → Gorzów Wielkopolski → Szczecin
+Łódź,Szczecin,FASTEST,true,678.0,581.1,0.0,Łódź → Konin → Inowrocław → Bydgoszcz → Człuchów → Wałcz → Gorzów Wielkopolski → Kostrzyn nad Odrą → Szczecin
+Łódź,Szczecin,SHORTEST,true,678.0,581.1,0.0,Łódź → Konin → Inowrocław → Bydgoszcz → Człuchów → Wałcz → Gorzów Wielkopolski → Kostrzyn nad Odrą → Szczecin
+Kraków,Zakopane,FASTEST,false,111.4,136.6,89.0,Kraków → Nowy Targ → Zakopane
+Kraków,Zakopane,SHORTEST,false,111.4,136.6,89.0,Kraków → Nowy Targ → Zakopane
+Kraków,Zakopane,FASTEST,true,192.8,208.0,0.0,Kraków → Nowy Sącz → Nowy Targ → Zakopane
+Kraków,Zakopane,SHORTEST,true,192.8,208.0,0.0,Kraków → Nowy Sącz → Nowy Targ → Zakopane
+Bydgoszcz,Kielce,FASTEST,false,399.6,310.3,301.0,Bydgoszcz → Toruń → Włocławek → Stryków → Łódź → Piotrków Trybunalski → Kielce
+Bydgoszcz,Kielce,SHORTEST,false,387.9,326.7,53.6,Bydgoszcz → Inowrocław → Konin → Łódź → Piotrków Trybunalski → Kielce
+Bydgoszcz,Kielce,FASTEST,true,410.9,352.2,0.0,Bydgoszcz → Inowrocław → Konin → Łódź → Bełchatów → Piotrków Trybunalski → Kielce
+Bydgoszcz,Kielce,SHORTEST,true,410.9,352.2,0.0,Bydgoszcz → Inowrocław → Konin → Łódź → Bełchatów → Piotrków Trybunalski → Kielce
+Zielona Góra,Warszawa,FASTEST,false,493.9,370.4,493.9,Zielona Góra → Świebodzin → Poznań → Konin → Stryków → Warszawa
+Zielona Góra,Warszawa,SHORTEST,false,463.2,397.0,316.7,Zielona Góra → Poznań → Września → Konin → Kutno → Łowicz → Sochaczew → Warszawa
+Zielona Góra,Warszawa,FASTEST,true,578.5,495.9,0.0,Zielona Góra → Poznań → Jarocin → Kalisz → Sieradz → Bełchatów → Piotrków Trybunalski → Tomaszów Mazowiecki → Warszawa
+Zielona Góra,Warszawa,SHORTEST,true,578.5,495.9,0.0,Zielona Góra → Poznań → Jarocin → Kalisz → Sieradz → Bełchatów → Piotrków Trybunalski → Tomaszów Mazowiecki → Warszawa
+Opole,Gdynia,FASTEST,false,561.5,457.2,224.8,Opole → Kluczbork → Kępno → Ostrów Wielkopolski → Kalisz → Konin → Inowrocław → Toruń → Grudziądz → Gdańsk → Gdynia
+Opole,Gdynia,SHORTEST,false,547.2,465.2,210.5,Opole → Kluczbork → Kępno → Ostrów Wielkopolski → Kalisz → Konin → Inowrocław → Toruń → Tczew → Gdańsk → Gdynia
+Opole,Gdynia,FASTEST,true,637.9,535.9,0.0,Opole → Kluczbork → Kępno → Ostrów Wielkopolski → Jarocin → Poznań → Piła → Szczecinek → Kościerzyna → Gdynia
+Opole,Gdynia,SHORTEST,true,637.9,535.9,0.0,Opole → Kluczbork → Kępno → Ostrów Wielkopolski → Jarocin → Poznań → Piła → Szczecinek → Kościerzyna → Gdynia
+Rzeszów,Suwałki,FASTEST,false,604.3,471.6,332.7,Rzeszów → Lublin → Międzyrzec Podlaski → Siedlce → Łomża → Ełk → Suwałki
+Rzeszów,Suwałki,SHORTEST,false,604.3,471.6,332.7,Rzeszów → Lublin → Międzyrzec Podlaski → Siedlce → Łomża → Ełk → Suwałki
+Rzeszów,Suwałki,FASTEST,true,868.1,739.7,0.0,Rzeszów → Ostrowiec Świętokrzyski → Radom → Tomaszów Mazowiecki → Warszawa → Ciechanów → Ostróda → Olsztyn → Mrągowo → Suwałki
+Rzeszów,Suwałki,SHORTEST,true,868.1,739.7,0.0,Rzeszów → Ostrowiec Świętokrzyski → Radom → Tomaszów Mazowiecki → Warszawa → Ciechanów → Ostróda → Olsztyn → Mrągowo → Suwałki
+Koszalin,Łódź,FASTEST,false,467.6,378.5,106.2,Koszalin → Szczecinek → Piła → Poznań → Konin → Łódź
+Koszalin,Łódź,SHORTEST,false,462.9,385.8,101.5,Koszalin → Szczecinek → Piła → Poznań → Września → Konin → Łódź
+Koszalin,Łódź,FASTEST,true,540.8,452.6,0.0,Koszalin → Szczecinek → Piła → Poznań → Jarocin → Kalisz → Sieradz → Bełchatów → Łódź
+Koszalin,Łódź,SHORTEST,true,540.8,452.6,0.0,Koszalin → Szczecinek → Piła → Poznań → Jarocin → Kalisz → Sieradz → Bełchatów → Łódź
+Wrocław,Kraków,FASTEST,false,294.6,221.0,294.6,Wrocław → Opole → Gliwice → Katowice → Kraków
+Wrocław,Kraków,SHORTEST,false,282.1,231.2,193.8,Wrocław → Opole → Bytom → Olkusz → Kraków
+Wrocław,Kraków,FASTEST,true,412.2,394.4,0.0,Wrocław → Kłodzko → Nysa → Opole → Bytom → Katowice → Tychy → Kraków
+Wrocław,Kraków,SHORTEST,true,412.2,394.4,0.0,Wrocław → Kłodzko → Nysa → Opole → Bytom → Katowice → Tychy → Kraków
+Lublin,Gdańsk,FASTEST,false,525.1,393.8,525.1,Lublin → Warszawa → Ostróda → Elbląg → Gdańsk
+Lublin,Gdańsk,SHORTEST,false,516.5,409.4,310.7,Lublin → Warszawa → Ciechanów → Ostróda → Elbląg → Gdańsk
+Lublin,Gdańsk,FASTEST,true,983.6,832.2,0.0,Lublin → Nałęczów → Puławy → Kozienice → Warszawa → Tomaszów Mazowiecki → Piotrków Trybunalski → Bełchatów → Sieradz → Kalisz → Jarocin → Poznań → Piła → Szczecinek → Kościerzyna → Gdańsk
+Lublin,Gdańsk,SHORTEST,true,983.6,832.2,0.0,Lublin → Nałęczów → Puławy → Kozienice → Warszawa → Tomaszów Mazowiecki → Piotrków Trybunalski → Bełchatów → Sieradz → Kalisz → Jarocin → Poznań → Piła → Szczecinek → Kościerzyna → Gdańsk

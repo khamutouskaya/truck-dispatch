@@ -1,0 +1,9 @@
+from,to,scenario,distance_km,time_min,toll_km,route
+Gdańsk,Toruń,A1 otwarta,190.6,143.0,190.6,Gdańsk → Grudziądz → Toruń
+Gdańsk,Toruń,A1 zamknięta,171.3,146.8,171.3,Gdańsk → Tczew → Toruń
+Gdańsk,Łódź,A1 otwarta,388.1,291.1,388.1,Gdańsk → Grudziądz → Toruń → Włocławek → Stryków → Łódź
+Gdańsk,Łódź,A1 zamknięta,368.8,295.0,368.8,Gdańsk → Tczew → Toruń → Włocławek → Stryków → Łódź
+Grudziądz,Włocławek,A1 otwarta,137.4,103.0,137.4,Grudziądz → Toruń → Włocławek
+Grudziądz,Włocławek,A1 zamknięta,149.6,120.5,71.8,Grudziądz → Chełmno → Toruń → Włocławek
+Elbląg,Bydgoszcz,A1 otwarta,184.6,150.5,72.5,Elbląg → Malbork → Grudziądz → Bydgoszcz
+Elbląg,Bydgoszcz,A1 zamknięta,184.6,150.5,72.5,Elbląg → Malbork → Grudziądz → Bydgoszcz

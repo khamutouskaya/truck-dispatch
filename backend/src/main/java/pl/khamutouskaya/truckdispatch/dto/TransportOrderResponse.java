@@ -2,6 +2,7 @@ package pl.khamutouskaya.truckdispatch.dto;
 
 import pl.khamutouskaya.truckdispatch.domain.Driver;
 import pl.khamutouskaya.truckdispatch.domain.OrderStatus;
+import pl.khamutouskaya.truckdispatch.domain.RouteMode;
 import pl.khamutouskaya.truckdispatch.domain.TransportOrder;
 import pl.khamutouskaya.truckdispatch.domain.VehicleType;
 
@@ -20,6 +21,8 @@ public record TransportOrderResponse(
         LocalDateTime deliveryDeadline,
         Integer estimatedLoadingMin,
         Integer estimatedUnloadingMin,
+        RouteMode routeMode,
+        boolean avoidTolls,
         OrderStatus status,
         Long assignedDriverId,
         String assignedDriverName,
@@ -41,6 +44,8 @@ public record TransportOrderResponse(
                 order.getDeliveryDeadline(),
                 order.getEstimatedLoadingMin(),
                 order.getEstimatedUnloadingMin(),
+                order.getRouteMode(),
+                order.isAvoidTolls(),
                 order.getStatus(),
                 driver == null ? null : driver.getId(),
                 driver == null ? null : driver.getFullName(),

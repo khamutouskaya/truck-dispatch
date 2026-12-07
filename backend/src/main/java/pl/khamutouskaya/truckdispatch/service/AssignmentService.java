@@ -11,11 +11,14 @@ import pl.khamutouskaya.truckdispatch.algorithm.assignment.CandidateScorer;
 import pl.khamutouskaya.truckdispatch.algorithm.assignment.RejectionReason;
 import pl.khamutouskaya.truckdispatch.algorithm.assignment.WeightedCriterion;
 import pl.khamutouskaya.truckdispatch.algorithm.graph.EdgeTimeCalculator;
+import pl.khamutouskaya.truckdispatch.algorithm.graph.ClosureSchedule;
 import pl.khamutouskaya.truckdispatch.algorithm.graph.FirstMile;
 import pl.khamutouskaya.truckdispatch.algorithm.graph.GeoDistance;
 import pl.khamutouskaya.truckdispatch.algorithm.graph.GraphEdge;
 import pl.khamutouskaya.truckdispatch.algorithm.graph.GraphNode;
 import pl.khamutouskaya.truckdispatch.algorithm.graph.Route;
+import pl.khamutouskaya.truckdispatch.domain.RouteMode;
+import pl.khamutouskaya.truckdispatch.algorithm.graph.RouteOptions;
 import pl.khamutouskaya.truckdispatch.algorithm.graph.VehicleProfile;
 import pl.khamutouskaya.truckdispatch.algorithm.worktime.DriverWorkState;
 import pl.khamutouskaya.truckdispatch.algorithm.worktime.TripPlan;
@@ -70,6 +73,7 @@ public class AssignmentService {
     private final RoadEdgeRepository roadEdgeRepository;
     private final RoadGraphService roadGraphService;
     private final RouteService routeService;
+    private final RoadClosureService roadClosureService;
     private final AssignmentWeightsService assignmentWeightsService;
     private final JsonMapper jsonMapper;
     private final Clock clock;
@@ -124,6 +128,7 @@ public class AssignmentService {
     private Evaluation evaluate(TransportOrder order, LocalDateTime now) {
         List<WeightedCriterion> criteria = assignmentWeightsService.currentCriteria();
         Map<Long, Vehicle> vehicleByDriverId = vehiclesByDriverId();
+        ClosureSchedule closures = roadClosureService.schedule(now);
 
         List<Candidate> candidates = new ArrayList<>();
         Map<Long, CandidateDetails> detailsByDriverId = new HashMap<>();
@@ -136,7 +141,7 @@ public class AssignmentService {
                 rejected.add(rejectedDriver(driver, vehicle, missingData));
                 continue;
             }
-            CandidateEvaluation evaluation = evaluateCandidate(driver, vehicle, order, now);
+            CandidateEvaluation evaluation = evaluateCandidate(driver, vehicle, order, now, closures);
             if (!evaluation.rejections().isEmpty()) {
                 rejected.add(rejectedDriver(driver, vehicle, evaluation.rejections()));
             } else {
@@ -158,7 +163,8 @@ public class AssignmentService {
                 .map(wc -> new CriterionInfo(wc.criterion().name(), wc.weight(), wc.criterion().higherIsBetter()))
                 .toList();
         return new Evaluation(
-                new AssignmentDecision(order.getId(), now, assignedDriverId, criterionInfos, ranking, rejected),
+                new AssignmentDecision(order.getId(), now, assignedDriverId, criterionInfos,
+                        order.getRouteMode(), order.isAvoidTolls(), ranking, rejected),
                 detailsByDriverId);
     }
 
@@ -174,7 +180,7 @@ public class AssignmentService {
     }
 
     private CandidateEvaluation evaluateCandidate(Driver driver, Vehicle vehicle, TransportOrder order,
-                                                  LocalDateTime now) {
+                                                  LocalDateTime now, ClosureSchedule closures) {
         long loadingNodeId = order.getLoadingNode().getId();
         long unloadingNodeId = order.getUnloadingNode().getId();
         double lat = driver.getCurrentLat();
@@ -184,8 +190,14 @@ public class AssignmentService {
         VehicleProfile empty = VehicleProfile.empty(vehicle.getHeightM(), vehicle.getEmptyWeightKg());
         VehicleProfile loaded = VehicleProfile.loaded(vehicle.getHeightM(), vehicle.getEmptyWeightKg(),
                 order.getCargoWeightKg());
-        Optional<Route> toLoading = routeService.routeFromPosition(lat, lon, loadingNodeId, empty);
-        Optional<Route> toUnloading = routeService.routeBetweenNodes(loadingNodeId, unloadingNodeId, loaded);
+        RouteOptions routeOptions = new RouteOptions(order.getRouteMode(), order.isAvoidTolls());
+        Optional<Route> toLoading = routeService.routeFromPosition(lat, lon, loadingNodeId, empty,
+                routeOptions.withClosures(closures.departingAt(now)));
+        LocalDateTime loadedDeparture = toLoading
+                .map(route -> now.plusSeconds(Math.round((route.totalTimeMin() + order.getLoadingMin()) * 60)))
+                .orElse(now);
+        Optional<Route> toUnloading = routeService.routeBetweenNodes(loadingNodeId, unloadingNodeId, loaded,
+                routeOptions.withClosures(closures.departingAt(loadedDeparture)));
         if (toLoading.isEmpty() || toUnloading.isEmpty()) {
             reasons.add(RejectionReason.NO_ROUTE);
             return CandidateEvaluation.rejectedFor(reasons);
@@ -194,7 +206,7 @@ public class AssignmentService {
         TripPlan plan = new TripPlan(toLoading.get().totalTimeMin(), order.getLoadingMin(),
                 toUnloading.get().totalTimeMin(), order.getUnloadingMin());
         DriverWorkState state = new DriverWorkState(driver.getDrivingTimeTodayMin(), driver.getDrivingTimeWeekMin(),
-                driver.getContinuousDrivingMin());
+                driver.getContinuousDrivingMin(), driver.getExtendedDaysWeek(), driver.getDrivingTimeLastWeekMin());
         WorkTimeSimulation simulation = WorkTimeSimulator.simulate(now, state, plan);
 
         reasons.addAll(CandidateFilter.deadlineCheck(simulation, order));
@@ -210,7 +222,8 @@ public class AssignmentService {
                 distanceToLoadingKm, simulation);
         TripSummary trip = new TripSummary(distanceToLoadingKm, firstMileKm, toUnloading.get().distanceKm(),
                 plan.emptyDrivingMin(), plan.loadedDrivingMin(), simulation.arrivalAtLoading(), simulation.finish(),
-                simulation.breakCount(), simulation.restCount(), simulation.endState().remainingDrivingTodayMin());
+                simulation.breakCount(), simulation.restCount(), simulation.extensionCount(),
+                simulation.endState().remainingDrivingTodayMin());
         CandidateDetails details = new CandidateDetails(vehicle.getRegistrationNumber(), trip,
                 toLoading.get(), empty, toUnloading.get(), loaded);
         return new CandidateEvaluation(candidate, details, List.of());
