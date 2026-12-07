@@ -1,0 +1,6 @@
+wariant,K1,K2,K3,K4,K5,lambda_max,CI,CR,spojna
+wagi domyślne systemu,0.250,0.300,0.150,0.150,0.150,,,,
+priorytety przewoźnika (przyjęte),0.281,0.307,0.130,0.141,0.141,5.0198,0.0050,0.0044,tak
+K2 wyraźnie ważniejsze od K1,0.243,0.351,0.127,0.139,0.139,5.0554,0.0139,0.0124,tak
+K3 ważniejsze od K4 i K5,0.275,0.309,0.174,0.121,0.121,5.1448,0.0362,0.0323,tak
+wszystkie kryteria równie ważne,0.200,0.200,0.200,0.200,0.200,5.0000,0.0000,0.0000,tak

@@ -1,0 +1,145 @@
+order,loading,unloading,cargo_kg,type,candidates,winner_default,km_default,h_default,winner_ahp,km_ahp,h_ahp,same
+1,Kutno,Piła,11000,TANKER,3,Krzysztof Wiśniewski,61.7,0.88,Krzysztof Wiśniewski,61.7,0.88,tak
+2,Katowice,Włocławek,9000,TANKER,3,Robert Pawlak,3.4,0.07,Robert Pawlak,3.4,0.07,tak
+3,Kluczbork,Tczew,2000,CONTAINER,6,Emil Grabowski,193.9,2.70,Emil Grabowski,193.9,2.70,tak
+4,Starogard Gdański,Włocławek,4000,FLATBED,2,Marek Majewski,315.6,5.51,Marek Majewski,315.6,5.51,tak
+5,Krosno,Lublin,22000,FLATBED,2,Oliwer Sadowski,100.9,2.55,Oliwer Sadowski,100.9,2.55,tak
+6,Nysa,Świebodzin,12000,REFRIGERATOR,2,Piotr Nowak,236.2,3.37,Piotr Nowak,236.2,3.37,tak
+7,Ełk,Puławy,3000,REFRIGERATOR,1,Bartosz Mazur,257.4,4.01,Bartosz Mazur,257.4,4.01,tak
+8,Inowrocław,Opole,10000,CONTAINER,5,Tadeusz Walczak,47.5,0.70,Tadeusz Walczak,47.5,0.70,tak
+9,Sochaczew,Jelenia Góra,8000,CONTAINER,6,Emil Grabowski,83.6,1.33,Emil Grabowski,83.6,1.33,tak
+10,Opole,Września,7000,FLATBED,5,Gabriel Szewczyk,104.1,1.72,Gabriel Szewczyk,104.1,1.72,tak
+11,Kielce,Wieluń,5000,FLATBED,3,Arkadiusz Rutkowski,3.4,0.07,Arkadiusz Rutkowski,3.4,0.07,tak
+12,Kraśnik,Sanok,13000,REFRIGERATOR,3,Piotr Nowak,244.8,3.29,Piotr Nowak,244.8,3.29,tak
+13,Kozienice,Rzeszów,17000,TILT,4,Fabian Duda,41.3,0.83,Fabian Duda,41.3,0.83,tak
+14,Tczew,Chełm,16000,TILT,3,Mateusz Jakubowski,52.1,1.04,Mateusz Jakubowski,52.1,1.04,tak
+15,Kraków,Bełchatów,8000,TILT,12,Cezary Krawczyk,4.0,0.08,Cezary Krawczyk,4.0,0.08,tak
+16,Głogów,Słupsk,5000,TANKER,2,Krzysztof Wiśniewski,331.6,5.49,Krzysztof Wiśniewski,331.6,5.49,tak
+17,Jarocin,Wrocław,4000,FLATBED,3,Tomasz Wójcik,114.5,1.64,Tomasz Wójcik,114.5,1.64,tak
+18,Grudziądz,Września,2000,FLATBED,3,Tomasz Wójcik,361.8,5.80,Tomasz Wójcik,361.8,5.80,tak
+19,Świebodzin,Kępno,9000,TILT,12,Igor Wieczorek,114.2,1.46,Igor Wieczorek,114.2,1.46,tak
+20,Tomaszów Lubelski,Katowice,8000,REFRIGERATOR,5,Oskar Jaworski,128.5,1.70,Oskar Jaworski,128.5,1.70,tak
+21,Krosno,Jelenia Góra,5000,CONTAINER,2,Janusz Marciniak,88.7,1.63,Janusz Marciniak,88.7,1.63,tak
+22,Stargard,Gliwice,10000,CONTAINER,5,Andrzej Kowalczyk,239.3,3.24,Andrzej Kowalczyk,239.3,3.24,tak
+23,Łódź,Krosno,18000,TILT,11,Jan Kowalski,137.0,1.71,Jan Kowalski,137.0,1.71,tak
+24,Wałcz,Jarocin,22000,CONTAINER,5,Andrzej Kowalczyk,132.8,1.72,Andrzej Kowalczyk,132.8,1.72,tak
+26,Kraków,Kalisz,6000,TILT,12,Cezary Krawczyk,4.0,0.08,Cezary Krawczyk,4.0,0.08,tak
+27,Kraśnik,Płock,12000,FLATBED,2,Arkadiusz Rutkowski,129.7,1.87,Arkadiusz Rutkowski,129.7,1.87,tak
+28,Pniewy,Kostrzyn nad Odrą,8000,CONTAINER,6,Andrzej Kowalczyk,50.3,0.72,Andrzej Kowalczyk,50.3,0.72,tak
+29,Ostrów Mazowiecka,Szczecinek,20000,FLATBED,1,Arkadiusz Rutkowski,288.1,4.38,Arkadiusz Rutkowski,288.1,4.38,tak
+30,Toruń,Bydgoszcz,14000,FLATBED,3,Tomasz Wójcik,297.1,4.24,Tomasz Wójcik,297.1,4.24,tak
+31,Gorzów Wielkopolski,Piotrków Trybunalski,8000,REFRIGERATOR,2,Ireneusz Pietrzak,279.4,4.27,Ireneusz Pietrzak,279.4,4.27,tak
+32,Zakopane,Inowrocław,14000,REFRIGERATOR,2,Piotr Nowak,111.4,2.02,Piotr Nowak,111.4,2.02,tak
+33,Białystok,Suwałki,5000,TANKER,2,Łukasz Zalewski,208.2,3.00,Łukasz Zalewski,208.2,3.00,tak
+34,Wadowice,Toruń,14000,FLATBED,4,Arkadiusz Rutkowski,170.3,2.47,Dariusz Piotrowski,45.7,0.91,nie
+35,Nowy Sącz,Gniezno,3000,TILT,10,Cezary Krawczyk,96.6,1.84,Cezary Krawczyk,96.6,1.84,tak
+36,Zamość,Elbląg,6000,REFRIGERATOR,5,Oskar Jaworski,91.0,1.17,Oskar Jaworski,91.0,1.17,tak
+37,Kraków,Gliwice,16000,TILT,12,Cezary Krawczyk,4.0,0.08,Cezary Krawczyk,4.0,0.08,tak
+38,Stryków,Zakopane,17000,TILT,11,Jan Kowalski,116.2,1.45,Jan Kowalski,116.2,1.45,tak
+39,Międzyrzec Podlaski,Puławy,16000,TILT,8,Patryk Malinowski,104.1,1.33,Patryk Malinowski,104.1,1.33,tak
+40,Zielona Góra,Częstochowa,20000,TILT,8,Karol Wróblewski,110.7,1.41,Karol Wróblewski,110.7,1.41,tak
+41,Szczecinek,Tomaszów Lubelski,9000,TILT,5,Hubert Tomaszewski,74.1,1.08,Hubert Tomaszewski,74.1,1.08,tak
+42,Biała Podlaska,Grudziądz,7000,CONTAINER,6,Emil Grabowski,301.4,4.98,Emil Grabowski,301.4,4.98,tak
+43,Morąg,Konin,8000,TILT,13,Paweł Kamiński,112.0,1.49,Bogdan Michalak,52.5,1.05,nie
+44,Tomaszów Lubelski,Tomaszów Mazowiecki,12000,FLATBED,2,Arkadiusz Rutkowski,259.0,4.47,Arkadiusz Rutkowski,259.0,4.47,tak
+45,Kościerzyna,Mrągowo,21000,TILT,3,Mateusz Jakubowski,127.5,1.72,Mateusz Jakubowski,127.5,1.72,tak
+46,Jasło,Łódź,12000,TANKER,2,Robert Pawlak,230.7,3.02,Robert Pawlak,230.7,3.02,tak
+47,Nowy Sącz,Suwałki,7000,TILT,6,Cezary Krawczyk,96.6,1.84,Cezary Krawczyk,96.6,1.84,tak
+48,Częstochowa,Zielona Góra,19000,TANKER,4,Robert Pawlak,100.1,1.52,Robert Pawlak,100.1,1.52,tak
+49,Nowy Sącz,Warszawa,12000,CONTAINER,1,Janusz Marciniak,64.4,1.29,Janusz Marciniak,64.4,1.29,tak
+50,Płock,Tczew,18000,TILT,11,Jan Kowalski,172.7,2.47,Jan Kowalski,172.7,2.47,tak
+51,Kielce,Wałbrzych,12000,CONTAINER,3,Janusz Marciniak,123.1,1.78,Janusz Marciniak,123.1,1.78,tak
+52,Człuchów,Zamość,10000,TILT,3,Hubert Tomaszewski,106.4,1.68,Hubert Tomaszewski,106.4,1.68,tak
+53,Kraków,Łowicz,13000,TANKER,3,Robert Pawlak,88.4,1.13,Robert Pawlak,88.4,1.13,tak
+54,Radomsko,Opole,19000,TILT,3,Jan Kowalski,180.6,2.34,Jan Kowalski,180.6,2.34,tak
+55,Zamość,Kutno,7000,TILT,4,Patryk Malinowski,91.0,1.17,Patryk Malinowski,91.0,1.17,tak
+56,Lublin,Ostróda,7000,REFRIGERATOR,6,Oskar Jaworski,4.0,0.08,Oskar Jaworski,4.0,0.08,tak
+57,Radom,Kościerzyna,12000,CONTAINER,6,Emil Grabowski,174.3,2.42,Emil Grabowski,174.3,2.42,tak
+58,Ełk,Mińsk Mazowiecki,22000,CONTAINER,6,Kamil Wróbel,330.0,4.43,Kamil Wróbel,330.0,4.43,tak
+59,Nowy Targ,Ostrów Wielkopolski,12000,TANKER,2,Robert Pawlak,177.4,2.83,Robert Pawlak,177.4,2.83,tak
+60,Bełchatów,Gdańsk,12000,CONTAINER,6,Emil Grabowski,53.3,0.78,Emil Grabowski,53.3,0.78,tak
+61,Rzeszów,Gliwice,4000,TILT,5,Patryk Malinowski,181.9,2.30,Patryk Malinowski,181.9,2.30,tak
+62,Ostrów Mazowiecka,Słupsk,11000,TILT,11,Jan Kowalski,98.4,1.23,Jan Kowalski,98.4,1.23,tak
+63,Warszawa,Olsztyn,19000,TILT,7,Jan Kowalski,0.0,0.00,Jan Kowalski,0.0,0.00,tak
+64,Morąg,Bełchatów,4000,TANKER,3,Krzysztof Wiśniewski,316.3,5.23,Krzysztof Wiśniewski,316.3,5.23,tak
+65,Grudziądz,Gorzów Wielkopolski,8000,TILT,13,Paweł Kamiński,125.0,1.56,Paweł Kamiński,125.0,1.56,tak
+66,Piła,Kępno,22000,FLATBED,3,Tomasz Wójcik,285.2,3.57,Tomasz Wójcik,285.2,3.57,tak
+67,Kluczbork,Lublin,2000,TILT,8,Grzegorz Michalski,131.1,2.37,Grzegorz Michalski,131.1,2.37,tak
+68,Koszalin,Jelenia Góra,18000,TILT,4,Hubert Tomaszewski,146.4,2.11,Hubert Tomaszewski,146.4,2.11,tak
+69,Wałbrzych,Nowy Sącz,17000,TILT,11,Karol Wróblewski,59.1,1.18,Karol Wróblewski,59.1,1.18,tak
+70,Nysa,Kostrzyn nad Odrą,2000,REFRIGERATOR,2,Marcin Lewandowski,158.6,2.35,Marcin Lewandowski,158.6,2.35,tak
+71,Starogard Gdański,Międzyrzec Podlaski,6000,REFRIGERATOR,4,Edward Baran,181.9,2.51,Edward Baran,181.9,2.51,tak
+72,Łomża,Biała Podlaska,10000,TILT,5,Wojciech Stępień,99.3,1.99,Wojciech Stępień,99.3,1.99,tak
+74,Rzeszów,Konin,14000,TILT,10,Cezary Krawczyk,172.1,2.18,Cezary Krawczyk,172.1,2.18,tak
+75,Gdańsk,Poznań,19000,TILT,9,Mateusz Jakubowski,69.4,0.89,Mateusz Jakubowski,69.4,0.89,tak
+76,Biała Podlaska,Wieluń,5000,FLATBED,1,Arkadiusz Rutkowski,324.3,4.87,Arkadiusz Rutkowski,324.3,4.87,tak
+77,Warszawa,Iława,16000,REFRIGERATOR,3,Bartosz Mazur,5.3,0.11,Bartosz Mazur,5.3,0.11,tak
+78,Ostróda,Gdańsk,9000,TILT,12,Bogdan Michalak,44.2,0.58,Bogdan Michalak,44.2,0.58,tak
+79,Olkusz,Opole,8000,TILT,8,Sebastian Witkowski,63.4,0.94,Sebastian Witkowski,63.4,0.94,tak
+80,Wałbrzych,Tomaszów Lubelski,12000,TILT,9,Grzegorz Michalski,80.9,1.55,Grzegorz Michalski,80.9,1.55,tak
+81,Olkusz,Ostróda,13000,REFRIGERATOR,3,Piotr Nowak,40.7,0.58,Piotr Nowak,40.7,0.58,tak
+82,Gliwice,Malbork,18000,TILT,8,Sebastian Witkowski,33.0,0.45,Sebastian Witkowski,33.0,0.45,tak
+83,Głogów,Koszalin,4000,FLATBED,1,Tomasz Wójcik,231.6,3.31,Tomasz Wójcik,231.6,3.31,tak
+84,Piła,Sandomierz,19000,TILT,10,Igor Wieczorek,106.3,1.36,Hubert Tomaszewski,3.4,0.07,nie
+85,Słupsk,Chełm,21000,TILT,9,Hubert Tomaszewski,177.1,2.55,Hubert Tomaszewski,177.1,2.55,tak
+86,Świebodzin,Tomaszów Mazowiecki,10000,TILT,12,Karol Wróblewski,155.2,1.97,Igor Wieczorek,114.2,1.46,nie
+87,Koszalin,Wadowice,3000,FLATBED,1,Marek Majewski,175.5,2.97,Marek Majewski,175.5,2.97,tak
+89,Słubice,Zgorzelec,14000,TILT,4,Igor Wieczorek,195.2,2.47,Igor Wieczorek,195.2,2.47,tak
+90,Leszno,Słupsk,13000,TILT,10,Grzegorz Michalski,190.3,2.75,Igor Wieczorek,150.9,2.18,nie
+91,Jarosław,Olkusz,12000,CONTAINER,1,Janusz Marciniak,149.0,1.89,Janusz Marciniak,149.0,1.89,tak
+92,Pniewy,Ostrów Wielkopolski,11000,FLATBED,3,Marek Majewski,190.6,3.31,Marek Majewski,190.6,3.31,tak
+93,Łowicz,Biała Podlaska,3000,FLATBED,4,Arkadiusz Rutkowski,214.9,3.70,Arkadiusz Rutkowski,214.9,3.70,tak
+94,Kozienice,Zakopane,11000,TILT,11,Fabian Duda,41.3,0.83,Fabian Duda,41.3,0.83,tak
+95,Zgorzelec,Przemyśl,5000,TILT,3,Grzegorz Michalski,180.4,2.87,Grzegorz Michalski,180.4,2.87,tak
+96,Ostrowiec Świętokrzyski,Malbork,3000,TANKER,2,Krzysztof Wiśniewski,236.0,3.28,Krzysztof Wiśniewski,236.0,3.28,tak
+97,Sieradz,Wieluń,18000,FLATBED,5,Gabriel Szewczyk,176.3,2.39,Gabriel Szewczyk,176.3,2.39,tak
+98,Tarnów,Kalisz,12000,REFRIGERATOR,4,Piotr Nowak,82.2,1.03,Piotr Nowak,82.2,1.03,tak
+99,Koszalin,Zakopane,19000,TANKER,1,Krzysztof Wiśniewski,459.3,7.13,Krzysztof Wiśniewski,459.3,7.13,tak
+100,Ostrowiec Świętokrzyski,Kraków,5000,TILT,11,Fabian Duda,69.0,1.01,Fabian Duda,69.0,1.01,tak
+101,Gniezno,Chełm,17000,TILT,12,Igor Wieczorek,56.6,1.13,Igor Wieczorek,56.6,1.13,tak
+102,Zgorzelec,Szczecin,6000,TILT,3,Karol Wróblewski,101.3,1.29,Karol Wróblewski,101.3,1.29,tak
+103,Ostrów Mazowiecka,Siedlce,11000,TANKER,3,Łukasz Zalewski,136.3,1.97,Łukasz Zalewski,136.3,1.97,tak
+104,Nysa,Ostróda,7000,TILT,7,Grzegorz Michalski,147.4,2.56,Grzegorz Michalski,147.4,2.56,tak
+106,Stryków,Ełk,5000,REFRIGERATOR,5,Bartosz Mazur,121.5,1.56,Bartosz Mazur,121.5,1.56,tak
+107,Warszawa,Kalisz,7000,REFRIGERATOR,7,Bartosz Mazur,5.3,0.11,Bartosz Mazur,5.3,0.11,tak
+108,Sandomierz,Głogów,9000,CONTAINER,5,Janusz Marciniak,249.6,3.44,Janusz Marciniak,249.6,3.44,tak
+109,Głogów,Zamość,10000,CONTAINER,2,Damian Ostrowski,130.2,1.88,Damian Ostrowski,130.2,1.88,tak
+110,Malbork,Kłodzko,5000,TILT,11,Leszek Nowakowski,58.4,1.60,Leszek Nowakowski,58.4,1.60,tak
+111,Radom,Leszno,21000,CONTAINER,2,Emil Grabowski,174.3,2.42,Emil Grabowski,174.3,2.42,tak
+112,Lubliniec,Warszawa,9000,TILT,13,Sebastian Witkowski,63.9,1.03,Sebastian Witkowski,63.9,1.03,tak
+113,Września,Stargard,17000,CONTAINER,5,Andrzej Kowalczyk,50.4,0.72,Andrzej Kowalczyk,50.4,0.72,tak
+115,Jelenia Góra,Wałbrzych,2000,TANKER,3,Henryk Król,116.7,2.98,Henryk Król,116.7,2.98,tak
+116,Kołobrzeg,Jasło,5000,CONTAINER,3,Kamil Wróbel,256.0,3.30,Kamil Wróbel,256.0,3.30,tak
+117,Gorzów Wielkopolski,Wadowice,17000,FLATBED,3,Marek Majewski,107.7,1.38,Marek Majewski,107.7,1.38,tak
+118,Nysa,Koszalin,22000,TILT,11,Grzegorz Michalski,147.4,2.56,Grzegorz Michalski,147.4,2.56,tak
+119,Kłodzko,Kołobrzeg,6000,TANKER,2,Henryk Król,93.7,2.54,Henryk Król,93.7,2.54,tak
+120,Ostrowiec Świętokrzyski,Września,8000,TILT,11,Fabian Duda,69.0,1.01,Fabian Duda,69.0,1.01,tak
+121,Mrągowo,Szczecin,22000,TILT,4,Mateusz Jakubowski,175.1,2.32,Mateusz Jakubowski,175.1,2.32,tak
+122,Kołobrzeg,Kutno,22000,TILT,3,Hubert Tomaszewski,188.7,2.71,Hubert Tomaszewski,188.7,2.71,tak
+123,Poznań,Mrągowo,6000,FLATBED,3,Tomasz Wójcik,183.5,2.29,Tomasz Wójcik,183.5,2.29,tak
+124,Szczecinek,Kościerzyna,6000,TILT,11,Hubert Tomaszewski,74.1,1.08,Hubert Tomaszewski,74.1,1.08,tak
+125,Wrocław,Płock,2000,TILT,8,Grzegorz Michalski,4.7,0.09,Grzegorz Michalski,4.7,0.09,tak
+126,Ostrowiec Świętokrzyski,Radom,19000,TILT,10,Fabian Duda,69.0,1.01,Fabian Duda,69.0,1.01,tak
+127,Jarocin,Augustów,16000,TILT,12,Igor Wieczorek,79.8,1.17,Igor Wieczorek,79.8,1.17,tak
+128,Włocławek,Wieluń,22000,TILT,10,Jan Kowalski,188.8,2.70,Jan Kowalski,188.8,2.70,tak
+129,Poznań,Białystok,10000,CONTAINER,5,Andrzej Kowalczyk,0.0,0.00,Andrzej Kowalczyk,0.0,0.00,tak
+130,Sieradz,Stalowa Wola,19000,TANKER,3,Krzysztof Wiśniewski,112.0,1.60,Krzysztof Wiśniewski,112.0,1.60,tak
+131,Tychy,Nałęczów,15000,TILT,8,Sebastian Witkowski,16.5,0.33,Sebastian Witkowski,16.5,0.33,tak
+132,Kluczbork,Włocławek,2000,REFRIGERATOR,4,Marcin Lewandowski,113.3,1.71,Marcin Lewandowski,113.3,1.71,tak
+134,Kościerzyna,Lublin,16000,CONTAINER,5,Kamil Wróbel,61.9,0.91,Kamil Wróbel,61.9,0.91,tak
+135,Zielona Góra,Malbork,16000,TILT,12,Karol Wróblewski,110.7,1.41,Karol Wróblewski,110.7,1.41,tak
+136,Bielsko-Biała,Kutno,22000,TILT,4,Sebastian Witkowski,75.0,0.98,Sebastian Witkowski,75.0,0.98,tak
+137,Tarnów,Ciechanów,20000,TILT,6,Cezary Krawczyk,86.2,1.11,Cezary Krawczyk,86.2,1.11,tak
+138,Gliwice,Zielona Góra,9000,TILT,10,Sebastian Witkowski,33.0,0.45,Sebastian Witkowski,33.0,0.45,tak
+139,Sandomierz,Włocławek,21000,CONTAINER,5,Janusz Marciniak,249.6,3.44,Janusz Marciniak,249.6,3.44,tak
+140,Tomaszów Lubelski,Bełchatów,15000,TILT,10,Patryk Malinowski,128.5,1.70,Patryk Malinowski,128.5,1.70,tak
+141,Września,Malbork,11000,TILT,12,Igor Wieczorek,54.9,1.10,Igor Wieczorek,54.9,1.10,tak
+142,Ełk,Sieradz,17000,TILT,11,Bogdan Michalak,158.2,2.28,Bogdan Michalak,158.2,2.28,tak
+143,Sandomierz,Legnica,12000,FLATBED,2,Arkadiusz Rutkowski,286.2,4.65,Arkadiusz Rutkowski,286.2,4.65,tak
+144,Tczew,Świebodzin,11000,TILT,11,Paweł Kamiński,32.8,0.47,Paweł Kamiński,32.8,0.47,tak
+145,Puławy,Piła,17000,CONTAINER,5,Emil Grabowski,234.7,3.17,Emil Grabowski,234.7,3.17,tak
+146,Łowicz,Piotrków Trybunalski,18000,TILT,11,Jan Kowalski,83.3,1.19,Jan Kowalski,83.3,1.19,tak
+147,Wrocław,Augustów,13000,TANKER,3,Henryk Król,4.6,0.09,Henryk Król,4.6,0.09,tak
+148,Bielsko-Biała,Białystok,4000,FLATBED,4,Dariusz Piotrowski,82.9,2.20,Dariusz Piotrowski,82.9,2.20,tak
+149,Bytom,Stalowa Wola,8000,FLATBED,5,Gabriel Szewczyk,85.0,1.45,Gabriel Szewczyk,85.0,1.45,tak
+150,Człuchów,Chełm,15000,TILT,8,Hubert Tomaszewski,106.4,1.68,Hubert Tomaszewski,106.4,1.68,tak
