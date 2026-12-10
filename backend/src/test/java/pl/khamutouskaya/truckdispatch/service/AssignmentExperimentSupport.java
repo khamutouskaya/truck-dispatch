@@ -26,7 +26,7 @@ final class AssignmentExperimentSupport {
     static final int ORDER_COUNT = 150;
     static final long SEED = 20261204L;
     static final String[] CRITERIA = {"distanceToLoadingKm", "timeToLoadingH", "remainingDrivingTodayH",
-            "stopCount", "vehicleUtilization"};
+            "stopTimeH", "vehicleUtilization"};
     static final boolean[] HIGHER_IS_BETTER = {false, false, true, false, true};
     static final double[] DEFAULT_WEIGHTS = {DefaultCriteria.K1_WEIGHT, DefaultCriteria.K2_WEIGHT,
             DefaultCriteria.K3_WEIGHT, DefaultCriteria.K4_WEIGHT, DefaultCriteria.K5_WEIGHT};
@@ -34,7 +34,17 @@ final class AssignmentExperimentSupport {
     private static final VehicleType[] TYPES = {VehicleType.TILT, VehicleType.TILT, VehicleType.TILT,
             VehicleType.REFRIGERATOR, VehicleType.CONTAINER, VehicleType.FLATBED, VehicleType.TANKER};
 
-    record ExperimentOrder(int number, TransportOrder order, List<RankedCandidate> candidates) {
+    static final String REST_HEADER = "sr_odpoczynki_11h,proc_zlecen_z_odpoczynkiem,sr_h_do_konca_zlecenia";
+
+    record ExperimentOrder(int number, TransportOrder order, List<RankedCandidate> candidates,
+                           LocalDateTime evaluatedAt) {
+    }
+
+    record RestKpi(double rests, double ordersWithRestPercent, double hoursToFinish) {
+
+        String csv() {
+            return String.format(java.util.Locale.ROOT, "%.2f,%.1f,%.2f", rests, ordersWithRestPercent, hoursToFinish);
+        }
     }
 
     record Kpi(double km, double hours, double remainingH, double stops, double utilization) {
@@ -86,8 +96,9 @@ final class AssignmentExperimentSupport {
         List<ExperimentOrder> orders = new ArrayList<>();
         for (int i = 1; i <= ORDER_COUNT; i++) {
             TransportOrder order = randomOrder(orderRepository, nodes, random, now);
+            LocalDateTime evaluatedAt = LocalDateTime.now();
             AssignmentDecision decision = assignmentService.evaluate(order.getId());
-            orders.add(new ExperimentOrder(i, order, decision.ranking()));
+            orders.add(new ExperimentOrder(i, order, decision.ranking(), evaluatedAt));
         }
         return orders;
     }
@@ -161,6 +172,20 @@ final class AssignmentExperimentSupport {
         }
         int n = winners.size();
         return new Kpi(sum[0] / n, sum[1] / n, sum[2] / n, sum[3] / n, sum[4] / n);
+    }
+
+    static RestKpi restKpi(List<ExperimentOrder> orders, List<RankedCandidate> winners) {
+        double rests = 0;
+        double withRest = 0;
+        double toFinish = 0;
+        for (int i = 0; i < winners.size(); i++) {
+            AssignmentDecision.TripSummary trip = winners.get(i).trip();
+            rests += trip.restCount();
+            withRest += trip.restCount() > 0 ? 1 : 0;
+            toFinish += java.time.Duration.between(orders.get(i).evaluatedAt(), trip.finish()).toMinutes() / 60.0;
+        }
+        int n = winners.size();
+        return new RestKpi(rests / n, 100.0 * withRest / n, toFinish / n);
     }
 
     static List<RankedCandidate> winners(List<ExperimentOrder> orders, double[] weights) {

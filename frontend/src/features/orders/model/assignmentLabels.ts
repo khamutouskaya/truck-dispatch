@@ -18,7 +18,8 @@ const criterionLabels: Record<string, CriterionLabel> = {
     format: (km) => `${formatDecimal(km, 0)} km`,
   },
   timeToLoadingH: { code: 'K2', label: 'Czas do załadunku', format: hoursToText },
-  remainingDrivingTodayH: { code: 'K3', label: 'Zapas jazdy na dziś', format: hoursToText },
+  remainingDrivingTodayH: { code: 'K3', label: 'Zapas jazdy bez noclegu', format: hoursToText },
+  stopTimeH: { code: 'K4', label: 'Czas przerw i odpoczynków', format: hoursToText },
   stopCount: { code: 'K4', label: 'Przerwy i odpoczynki', format: (count) => formatDecimal(count, 0) },
   vehicleUtilization: { code: 'K5', label: 'Wykorzystanie ładowności', format: formatPercent },
 }

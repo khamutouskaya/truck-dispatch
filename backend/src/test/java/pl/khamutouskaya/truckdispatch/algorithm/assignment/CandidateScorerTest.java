@@ -63,14 +63,14 @@ class CandidateScorerTest {
         assertThat(a.rawValues().get("distanceToLoadingKm")).isEqualTo(135.0);
         assertThat(a.rawValues().get("timeToLoadingH")).isCloseTo(101 / 60.0, within(EPS));
         assertThat(a.rawValues().get("remainingDrivingTodayH")).isCloseTo(95 / 60.0, within(EPS));
-        assertThat(a.rawValues().get("stopCount")).isEqualTo(1.0);
+        assertThat(a.rawValues().get("stopTimeH")).isEqualTo(0.75);
         assertThat(a.rawValues().get("vehicleUtilization")).isCloseTo(0.75, within(EPS));
         assertThat(e.rawValues().get("remainingDrivingTodayH")).isCloseTo(166 / 60.0, within(EPS));
 
         assertThat(a.normalizedValues()).containsEntry("distanceToLoadingKm", 1.0)
                 .containsEntry("timeToLoadingH", 1.0)
                 .containsEntry("remainingDrivingTodayH", 0.0)
-                .containsEntry("stopCount", 1.0)
+                .containsEntry("stopTimeH", 1.0)
                 .containsEntry("vehicleUtilization", 1.0);
     }
 
@@ -86,6 +86,26 @@ class CandidateScorerTest {
 
         assertThat(scoreOf(ranking, "D").normalizedValues().get("vehicleUtilization")).isEqualTo(1.0);
         assertThat(scoreOf(ranking, "A").normalizedValues().get("vehicleUtilization")).isEqualTo(0.0);
+    }
+
+    @Test
+    void dailyRestOnTheWayLeavesNoDrivingReserveAndCostsElevenHours() {
+        Candidate withoutRest = new Candidate(1, "withoutRest", 24_000, 100, new WorkTimeSimulation(EIGHT, 60, 600,
+                1, 0, new DriverWorkState(480, 1200, 60), false, 0, false));
+        Candidate withRest = new Candidate(2, "withRest", 24_000, 100, new WorkTimeSimulation(EIGHT, 60, 1680,
+                0, 1, new DriverWorkState(300, 1200, 300), false, 0, false));
+
+        List<CandidateScore> byReserve = CandidateScorer.rank(List.of(withRest, withoutRest), ORDER,
+                DefaultCriteria.withWeights(0, 0, 1, 0, 0));
+        assertThat(byReserve.getFirst().candidate().driverName()).isEqualTo("withoutRest");
+        assertThat(scoreOf(byReserve, "withoutRest").rawValues().get("remainingDrivingTodayH")).isEqualTo(1.0);
+        assertThat(scoreOf(byReserve, "withRest").rawValues().get("remainingDrivingTodayH")).isEqualTo(0.0);
+
+        List<CandidateScore> byStops = CandidateScorer.rank(List.of(withRest, withoutRest), ORDER,
+                DefaultCriteria.withWeights(0, 0, 0, 1, 0));
+        assertThat(byStops.getFirst().candidate().driverName()).isEqualTo("withoutRest");
+        assertThat(scoreOf(byStops, "withoutRest").rawValues().get("stopTimeH")).isEqualTo(0.75);
+        assertThat(scoreOf(byStops, "withRest").rawValues().get("stopTimeH")).isEqualTo(11.0);
     }
 
     @Test

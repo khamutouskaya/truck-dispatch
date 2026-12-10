@@ -2,7 +2,7 @@ package pl.khamutouskaya.truckdispatch.algorithm.assignment;
 
 import pl.khamutouskaya.truckdispatch.algorithm.assignment.criterion.DistanceToLoadingCriterion;
 import pl.khamutouskaya.truckdispatch.algorithm.assignment.criterion.RemainingDrivingTodayCriterion;
-import pl.khamutouskaya.truckdispatch.algorithm.assignment.criterion.StopCountCriterion;
+import pl.khamutouskaya.truckdispatch.algorithm.assignment.criterion.StopTimeCriterion;
 import pl.khamutouskaya.truckdispatch.algorithm.assignment.criterion.TimeToLoadingCriterion;
 import pl.khamutouskaya.truckdispatch.algorithm.assignment.criterion.VehicleUtilizationCriterion;
 
@@ -28,7 +28,7 @@ public final class DefaultCriteria {
                 new WeightedCriterion(new DistanceToLoadingCriterion(), k1),
                 new WeightedCriterion(new TimeToLoadingCriterion(), k2),
                 new WeightedCriterion(new RemainingDrivingTodayCriterion(), k3),
-                new WeightedCriterion(new StopCountCriterion(), k4),
+                new WeightedCriterion(new StopTimeCriterion(), k4),
                 new WeightedCriterion(new VehicleUtilizationCriterion(), k5));
     }
 }

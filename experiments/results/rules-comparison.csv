@@ -1,5 +1,5 @@
-regula,sr_km_do_zaladunku,sr_h_do_zaladunku,sr_zapas_h,sr_przerwy_odpoczynki,sr_wykorzystanie,najgorszy_w,najlepszy_w
-algorytm autorski (K1–K5),132.9,2.00,4.15,1.47,0.532,,zapas jazdy h; przerwy+odpoczynki; wykorzystanie
-najbliższy kierowca (K1),127.9,1.94,3.72,1.47,0.523,zapas jazdy h,km do załadunku
-najwcześniejszy przyjazd (K2),129.0,1.93,3.77,1.47,0.525,,h do załadunku; przerwy+odpoczynki
-losowy kierowca,280.6,4.36,3.75,1.90,0.518,km do załadunku; h do załadunku; przerwy+odpoczynki; wykorzystanie,
+regula,sr_km_do_zaladunku,sr_h_do_zaladunku,sr_zapas_bez_noclegu_h,sr_h_postoju,sr_wykorzystanie,najgorszy_w,najlepszy_w,sr_odpoczynki_11h,proc_zlecen_z_odpoczynkiem,sr_h_do_konca_zlecenia
+algorytm autorski (K1–K5),136.0,2.06,1.41,4.49,0.524,,zapas jazdy h; h postoju,0.33,33.3,13.89
+najbliższy kierowca (K1),127.9,1.94,1.29,5.52,0.523,,km do załadunku,0.43,43.1,14.80
+najwcześniejszy przyjazd (K2),129.0,1.93,1.27,5.58,0.525,,h do załadunku; wykorzystanie,0.44,43.8,14.87
+losowy kierowca,280.4,4.32,0.63,7.40,0.518,km do załadunku; h do załadunku; zapas jazdy h; h postoju; wykorzystanie,,0.58,58.3,18.73

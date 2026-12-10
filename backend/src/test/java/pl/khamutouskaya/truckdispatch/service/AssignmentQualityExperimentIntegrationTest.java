@@ -14,6 +14,7 @@ import pl.khamutouskaya.truckdispatch.repository.RoadNodeRepository;
 import pl.khamutouskaya.truckdispatch.repository.TransportOrderRepository;
 import pl.khamutouskaya.truckdispatch.service.AssignmentExperimentSupport.ExperimentOrder;
 import pl.khamutouskaya.truckdispatch.service.AssignmentExperimentSupport.Kpi;
+import pl.khamutouskaya.truckdispatch.service.AssignmentExperimentSupport.RestKpi;
 
 import java.io.IOException;
 import java.io.UncheckedIOException;
@@ -32,7 +33,9 @@ import static org.assertj.core.api.Assertions.assertThat;
 import static pl.khamutouskaya.truckdispatch.service.AssignmentExperimentSupport.CRITERIA;
 import static pl.khamutouskaya.truckdispatch.service.AssignmentExperimentSupport.DEFAULT_WEIGHTS;
 import static pl.khamutouskaya.truckdispatch.service.AssignmentExperimentSupport.HIGHER_IS_BETTER;
+import static pl.khamutouskaya.truckdispatch.service.AssignmentExperimentSupport.REST_HEADER;
 import static pl.khamutouskaya.truckdispatch.service.AssignmentExperimentSupport.average;
+import static pl.khamutouskaya.truckdispatch.service.AssignmentExperimentSupport.restKpi;
 import static pl.khamutouskaya.truckdispatch.service.AssignmentExperimentSupport.value;
 import static pl.khamutouskaya.truckdispatch.service.AssignmentExperimentSupport.winner;
 import static pl.khamutouskaya.truckdispatch.service.AssignmentExperimentSupport.winners;
@@ -42,10 +45,10 @@ import static pl.khamutouskaya.truckdispatch.service.AssignmentExperimentSupport
 @TestInstance(TestInstance.Lifecycle.PER_CLASS)
 class AssignmentQualityExperimentIntegrationTest {
 
-    private static final String KPI_HEADER = "sr_km_do_zaladunku,sr_h_do_zaladunku,sr_zapas_h,sr_przerwy_odpoczynki,"
+    private static final String KPI_HEADER = "sr_km_do_zaladunku,sr_h_do_zaladunku,sr_zapas_bez_noclegu_h,sr_h_postoju,"
             + "sr_wykorzystanie";
     private static final String[] KPI_NAMES = {"km do załadunku", "h do załadunku", "zapas jazdy h",
-            "przerwy+odpoczynki", "wykorzystanie"};
+            "h postoju", "wykorzystanie"};
     private static final double STEP = 0.05;
     private static final double SHIFT = 0.05;
 
@@ -84,24 +87,34 @@ class AssignmentQualityExperimentIntegrationTest {
         rules.put("losowy kierowca", c -> c.get(random.nextInt(c.size())));
 
         Map<String, Kpi> results = new LinkedHashMap<>();
+        Map<String, RestKpi> rest = new LinkedHashMap<>();
         for (Map.Entry<String, Function<List<RankedCandidate>, RankedCandidate>> rule : rules.entrySet()) {
             List<RankedCandidate> chosen = orders.stream().map(o -> rule.getValue().apply(o.candidates())).toList();
             results.put(rule.getKey(), average(chosen));
+            rest.put(rule.getKey(), restKpi(orders, chosen));
         }
 
-        StringBuilder csv = new StringBuilder("regula," + KPI_HEADER + ",najgorszy_w,najlepszy_w\n");
+        StringBuilder csv = new StringBuilder("regula," + KPI_HEADER + ",najgorszy_w,najlepszy_w," + REST_HEADER
+                + "\n");
         StringBuilder table = new StringBuilder(String.format(Locale.ROOT,
                 "%n=== Algorytm autorski vs proste reguły (%d zleceń) ===%n%-32s %9s %8s %8s %8s %8s  %s%n",
-                orders.size(), "reguła", "km", "h", "zapas h", "stopy", "wykorz.", "najgorszy w / najlepszy w"));
+                orders.size(), "reguła", "km", "h", "zapas h", "postój h", "wykorz.", "najgorszy w / najlepszy w"));
         for (Map.Entry<String, Kpi> entry : results.entrySet()) {
             Kpi k = entry.getValue();
             String worst = extremes(results, entry.getKey(), true);
             String best = extremes(results, entry.getKey(), false);
-            csv.append(String.format(Locale.ROOT, "%s,%.1f,%.2f,%.2f,%.2f,%.3f,%s,%s%n", entry.getKey(), k.km(),
-                    k.hours(), k.remainingH(), k.stops(), k.utilization(), worst, best));
+            csv.append(String.format(Locale.ROOT, "%s,%.1f,%.2f,%.2f,%.2f,%.3f,%s,%s,%s%n", entry.getKey(), k.km(),
+                    k.hours(), k.remainingH(), k.stops(), k.utilization(), worst, best, rest.get(entry.getKey()).csv()));
             table.append(String.format(Locale.ROOT, "%-32s %9.1f %8.2f %8.2f %8.2f %8.3f  %s / %s%n", entry.getKey(),
                     k.km(), k.hours(), k.remainingH(), k.stops(), k.utilization(), worst.isEmpty() ? "—" : worst,
                     best.isEmpty() ? "—" : best));
+        }
+        table.append(String.format(Locale.ROOT, "%n%-32s %10s %12s %12s%n", "reguła", "odp. 11 h",
+                "% z odp.", "h do końca"));
+        for (Map.Entry<String, RestKpi> entry : rest.entrySet()) {
+            RestKpi r = entry.getValue();
+            table.append(String.format(Locale.ROOT, "%-32s %10.2f %12.1f %12.2f%n", entry.getKey(), r.rests(),
+                    r.ordersWithRestPercent(), r.hoursToFinish()));
         }
         System.out.println(table);
         Files.writeString(AssignmentExperimentSupport.resultsDir().resolve("rules-comparison.csv"), csv.toString(),
@@ -127,7 +140,8 @@ class AssignmentQualityExperimentIntegrationTest {
     @Test
     void noOtherWeightsAreBetterInEveryIndicator() throws IOException {
         List<double[]> grid = weightGrid();
-        List<Kpi> kpis = grid.stream().map(w -> average(winners(orders, w))).toList();
+        List<List<RankedCandidate>> chosenByGrid = grid.stream().map(w -> winners(orders, w)).toList();
+        List<Kpi> kpis = chosenByGrid.stream().map(AssignmentExperimentSupport::average).toList();
         Kpi defaults = average(winners(orders, DEFAULT_WEIGHTS));
 
         boolean[] onFront = new boolean[grid.size()];
@@ -147,13 +161,15 @@ class AssignmentQualityExperimentIntegrationTest {
             }
         }
 
-        StringBuilder csv = new StringBuilder("K1,K2,K3,K4,K5," + KPI_HEADER + ",front_pareto,wagi_domyslne\n");
+        StringBuilder csv = new StringBuilder("K1,K2,K3,K4,K5," + KPI_HEADER + ",front_pareto,wagi_domyslne,"
+                + REST_HEADER + "\n");
         for (int i = 0; i < grid.size(); i++) {
             double[] w = grid.get(i);
             Kpi k = kpis.get(i);
-            csv.append(String.format(Locale.ROOT, "%.2f,%.2f,%.2f,%.2f,%.2f,%.1f,%.2f,%.2f,%.2f,%.3f,%s,%s%n",
+            csv.append(String.format(Locale.ROOT, "%.2f,%.2f,%.2f,%.2f,%.2f,%.1f,%.2f,%.2f,%.2f,%.3f,%s,%s,%s%n",
                     w[0], w[1], w[2], w[3], w[4], k.km(), k.hours(), k.remainingH(), k.stops(), k.utilization(),
-                    onFront[i] ? "tak" : "nie", sameWeights(w, DEFAULT_WEIGHTS) ? "tak" : "nie"));
+                    onFront[i] ? "tak" : "nie", sameWeights(w, DEFAULT_WEIGHTS) ? "tak" : "nie",
+                    restKpi(orders, chosenByGrid.get(i)).csv()));
         }
         StringBuilder dominating = new StringBuilder("K1,K2,K3,K4,K5," + KPI_HEADER + "\n");
         for (int i : dominatingDefaults) {
@@ -163,7 +179,7 @@ class AssignmentQualityExperimentIntegrationTest {
                     w[0], w[1], w[2], w[3], w[4], k.km(), k.hours(), k.remainingH(), k.stops(), k.utilization()));
         }
         System.out.printf(Locale.ROOT, "%n=== Przegląd wag (krok %.2f): %d zestawów, front Pareto: %d ===%n"
-                        + "wagi domyślne: km %.1f, h %.2f, zapas %.2f, stopy %.2f, wykorzystanie %.3f%n"
+                        + "wagi domyślne: km %.1f, h %.2f, zapas %.2f, postój h %.2f, wykorzystanie %.3f%n"
                         + "zestawów lepszych od domyślnych we wszystkich wskaźnikach: %d%n",
                 STEP, grid.size(), frontSize, defaults.km(), defaults.hours(), defaults.remainingH(), defaults.stops(),
                 defaults.utilization(), dominatingDefaults.size());
@@ -219,16 +235,17 @@ class AssignmentQualityExperimentIntegrationTest {
         csv.append(String.format(Locale.ROOT, "wszystkie_losowo,±%.2f,,,,,,%.1f/%.1f/%.1f (mediana/p90/max),,,,,%n",
                 SHIFT, changes[500], changes[899], changes[999]));
 
-        StringBuilder sweep = new StringBuilder("kryterium,waga," + KPI_HEADER + ",inny_zwyciezca_proc\n");
+        StringBuilder sweep = new StringBuilder("kryterium,waga," + KPI_HEADER + ",inny_zwyciezca_proc,"
+                + REST_HEADER + "\n");
         for (int c = 0; c < CRITERIA.length; c++) {
             for (int step = 0; step <= 10; step++) {
                 double weight = step / 10.0;
                 double[] w = shifted(DEFAULT_WEIGHTS, c, weight);
                 List<RankedCandidate> chosen = winners(orders, w);
                 Kpi k = average(chosen);
-                sweep.append(String.format(Locale.ROOT, "%s,%.1f,%.1f,%.2f,%.2f,%.2f,%.3f,%.1f%n", CRITERIA[c], weight,
+                sweep.append(String.format(Locale.ROOT, "%s,%.1f,%.1f,%.2f,%.2f,%.2f,%.3f,%.1f,%s%n", CRITERIA[c], weight,
                         k.km(), k.hours(), k.remainingH(), k.stops(), k.utilization(),
-                        100.0 * changedCount(base, chosen) / base.size()));
+                        100.0 * changedCount(base, chosen) / base.size(), restKpi(orders, chosen).csv()));
             }
         }
         System.out.println(table);

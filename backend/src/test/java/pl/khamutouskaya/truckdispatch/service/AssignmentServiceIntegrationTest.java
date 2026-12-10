@@ -108,7 +108,7 @@ class AssignmentServiceIntegrationTest {
         AssignmentDecision fromDb = jsonMapper.readValue(history.getFirst().getDetails(), AssignmentDecision.class);
         assertThat(fromDb.assignedDriverId()).isEqualTo(1L);
         assertThat(fromDb.criteria()).extracting(AssignmentDecision.CriterionInfo::name).containsExactly(
-                "distanceToLoadingKm", "timeToLoadingH", "remainingDrivingTodayH", "stopCount", "vehicleUtilization");
+                "distanceToLoadingKm", "timeToLoadingH", "remainingDrivingTodayH", "stopTimeH", "vehicleUtilization");
     }
 
     @Test

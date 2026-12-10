@@ -67,9 +67,12 @@ class WeightsComparisonExperimentIntegrationTest {
         }
 
         String summary = "wagi,K1,K2,K3,K4,K5,zlecenia_z_kandydatami,inny_zwyciezca,sr_km_do_zaladunku,"
-                + "sr_h_do_zaladunku,sr_zapas_h,sr_przerwy_odpoczynki,sr_wykorzystanie\n"
-                + row("domyślne", DEFAULT_WEIGHTS, orders.size(), 0, AssignmentExperimentSupport.average(byDefault))
-                + row("AHP", ahp, orders.size(), different, AssignmentExperimentSupport.average(byAhp));
+                + "sr_h_do_zaladunku,sr_zapas_bez_noclegu_h,sr_h_postoju,sr_wykorzystanie,"
+                + AssignmentExperimentSupport.REST_HEADER + "\n"
+                + row("domyślne", DEFAULT_WEIGHTS, orders.size(), 0, AssignmentExperimentSupport.average(byDefault),
+                AssignmentExperimentSupport.restKpi(orders, byDefault))
+                + row("AHP", ahp, orders.size(), different, AssignmentExperimentSupport.average(byAhp),
+                AssignmentExperimentSupport.restKpi(orders, byAhp));
         System.out.printf(Locale.ROOT, "%n=== Wagi domyślne vs AHP (%d zleceń, %d z kandydatami) ===%n%s"
                         + "Inny zwycięzca: %d z %d (%.1f%%)%n", all.size(), orders.size(), summary, different,
                 orders.size(), 100.0 * different / orders.size());
@@ -80,9 +83,10 @@ class WeightsComparisonExperimentIntegrationTest {
                 csv.toString(), StandardCharsets.UTF_8);
     }
 
-    private static String row(String name, double[] w, int feasible, int different, Kpi k) {
-        return String.format(Locale.ROOT, "%s,%.3f,%.3f,%.3f,%.3f,%.3f,%d,%d,%.1f,%.2f,%.2f,%.2f,%.3f%n", name,
+    private static String row(String name, double[] w, int feasible, int different, Kpi k,
+                              AssignmentExperimentSupport.RestKpi rest) {
+        return String.format(Locale.ROOT, "%s,%.3f,%.3f,%.3f,%.3f,%.3f,%d,%d,%.1f,%.2f,%.2f,%.2f,%.3f,%s%n", name,
                 w[0], w[1], w[2], w[3], w[4], feasible, different, k.km(), k.hours(), k.remainingH(), k.stops(),
-                k.utilization());
+                k.utilization(), rest.csv());
     }
 }

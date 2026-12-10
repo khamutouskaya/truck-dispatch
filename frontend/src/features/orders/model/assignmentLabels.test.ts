@@ -6,6 +6,7 @@ describe('criterionLabel', () => {
     expect(criterionLabel('distanceToLoadingKm').format(412.6)).toBe('413 km')
     expect(criterionLabel('timeToLoadingH').format(5.5)).toBe('5 h 30 min')
     expect(criterionLabel('remainingDrivingTodayH').format(0.25)).toBe('15 min')
+    expect(criterionLabel('stopTimeH').format(11.75)).toBe('11 h 45 min')
     expect(criterionLabel('stopCount').format(2)).toBe('2')
     expect(criterionLabel('vehicleUtilization').format(0.625)).toMatch(/^63\s?%$/)
   })

@@ -26,6 +26,10 @@ public record WorkTimeSimulation(
         return breakCount + restCount;
     }
 
+    public double stopTimeMin() {
+        return breakCount * WorkTimeRules.BREAK_MIN + restCount * WorkTimeRules.DAILY_REST_MIN;
+    }
+
     private static LocalDateTime plusMinutes(LocalDateTime time, double minutes) {
         return time.plusSeconds(Math.round(minutes * 60));
     }

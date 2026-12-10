@@ -4,16 +4,16 @@ import pl.khamutouskaya.truckdispatch.algorithm.assignment.Candidate;
 import pl.khamutouskaya.truckdispatch.algorithm.assignment.Criterion;
 import pl.khamutouskaya.truckdispatch.domain.TransportOrder;
 
-public class StopCountCriterion implements Criterion {
+public class StopTimeCriterion implements Criterion {
 
     @Override
     public String name() {
-        return "stopCount";
+        return "stopTimeH";
     }
 
     @Override
     public double rawValue(Candidate candidate, TransportOrder order) {
-        return candidate.simulation().stopCount();
+        return candidate.simulation().stopTimeMin() / 60.0;
     }
 
     @Override

@@ -27,13 +27,13 @@ export const weightLabels: Record<WeightKey, WeightLabel> = {
   },
   remainingDrivingToday: {
     code: 'K3',
-    label: 'Zapas jazdy na dziś',
-    description: 'Ile czasu jazdy zostanie kierowcy po zleceniu — więcej = lepiej',
+    label: 'Zapas jazdy bez noclegu',
+    description: 'Ile czasu jazdy zostanie kierowcy po zleceniu; 0, jeśli w trasie musi odpocząć 11 h — więcej = lepiej',
   },
   stopCount: {
     code: 'K4',
-    label: 'Przerwy i odpoczynki',
-    description: 'Liczba przerw 45 min i odpoczynków 11 h w trakcie zlecenia — mniej = lepiej',
+    label: 'Czas przerw i odpoczynków',
+    description: 'Godziny postoju w trakcie zlecenia: przerwa 45 min, odpoczynek 11 h — mniej = lepiej',
   },
   vehicleUtilization: {
     code: 'K5',

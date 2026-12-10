@@ -13,6 +13,9 @@ public class RemainingDrivingTodayCriterion implements Criterion {
 
     @Override
     public double rawValue(Candidate candidate, TransportOrder order) {
+        if (candidate.simulation().restCount() > 0) {
+            return 0;
+        }
         return candidate.simulation().endState().remainingDrivingTodayMin() / 60.0;
     }
 
